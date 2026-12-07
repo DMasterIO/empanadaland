@@ -163,6 +163,23 @@ Limitaciones: la construcción reemplaza todo en su área (≈ 80×26×10 bloque
 
 Cada regalo, al romperlo, suelta su botín normal (pan de pascua, cola de mono, papas duquesas, pavo, ornamentos, esmeraldas...). Quien abre más regalos gana pavo navideño, champaña y esmeraldas. Limitaciones: se esconden a la vista sobre la superficie (no hay cuartos secretos todavía), el conteo solo cubre regalos rotos por jugadores, y la plaza reemplaza lo que haya en su área.
 
+### Eventos de verano
+![Playa (render isométrico del plano; no es una captura del juego)](docs/playa.png)
+
+*Render del plano de la playa (`tools/render_playa.py`); en el juego los bloques usan texturas vanilla y los quitasoles son los bloques del mod.*
+
+Se construye con el mar **a tu derecha**: párate en la arena mirando a lo largo de la costa.
+
+| Comando | Quién | Qué hace |
+|---|---|---|
+| `/evento construir playa` | operadores | Construye una playa: franja de arena con 10 quitasoles y toallas de colores, torre de salvavidas con bandera de Chile y una bahía cerrada de 61×23 bloques (5 de profundidad) con boyas de partida, mitad y meta (aplana el terreno) |
+| `/evento surf abrir` / `iniciar` / `cancelar` | operadores | Abre inscripciones, cuenta regresiva de 5 s y largada, cancela |
+| `/evento surf inscribirse` / `salir` / `estado` | todos | Inscripción y estado |
+
+**Carrera de surf (natación con tabla):** hay que cruzar la meta nadando y con la **tabla de surf en la mano** (da Gracia del delfín II durante la carrera, aunque la temporada de verano no esté activa). Se anuncian posiciones y tiempos; termina cuando llegan todos o a los 4 minutos. Premios: 1º, 2º y 3º reciben melvin, humitas y esmeraldas; todos los que llegan, ensalada chilena. La ubicación de la playa se guarda en `empanadaland_eventos.json`.
+
+Limitaciones: solo Java; la playa reemplaza lo que haya en su área (≈ 69×40×16 bloques) y no se puede deshacer; la partida no impide la salida falsa; solo hay una playa activa; no se probó dentro del juego.
+
 ## Zona de spawn segura (administración)
 
 Define un área (tu spawn decorado) donde los jugadores pueden **usar** cofres, puertas, botones, mesas de crafteo, etc., pero no romper ni colocar bloques. Es lo mismo que hacías con bloques de comandos y modo aventura, pero integrado y persistente por mundo.
