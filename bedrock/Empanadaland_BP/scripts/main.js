@@ -1,5 +1,6 @@
 // Empanadaland 1.1.0 - efectos de comidas/tragos, bono del conjunto huaso y brasas de la parrilla.
 import { world, system, EquipmentSlot } from "@minecraft/server";
+import "./zona_spawn.js";
 
 const EFFECTS = {
   "empanadaland:empanada_pino": [

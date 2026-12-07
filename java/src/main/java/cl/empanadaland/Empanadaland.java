@@ -5,6 +5,7 @@ import cl.empanadaland.item.ModArmorMaterial;
 import cl.empanadaland.item.ModItems;
 import cl.empanadaland.item.ModTabs;
 import cl.empanadaland.loot.ModLoot;
+import cl.empanadaland.spawn.SpawnZones;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.resources.Identifier;
@@ -31,6 +32,7 @@ public class Empanadaland implements ModInitializer {
 		ModItems.initialize();
 		ModTabs.initialize();
 		ModLoot.initialize();
+		SpawnZones.initialize();
 		ServerTickEvents.END_SERVER_TICK.register(server -> {
 			if (server.getTickCount() % 20 != 0) return;
 			for (ServerPlayer player : server.getPlayerList().getPlayers()) applyHuasoBonuses(player);

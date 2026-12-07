@@ -128,6 +128,7 @@ def build(bp, rp, imgs, armor_a, armor_b, icon):
     fx = {f"{MOD_ID}:{t[0]}": [[e, s * 20, a] for (e, s, a) in t[5]] for t in FOODS + DRINKS}
     js = f'''// Empanadaland 1.1.0 - efectos de comidas/tragos, bono del conjunto huaso y brasas de la parrilla.
 import {{ world, system, EquipmentSlot }} from "@minecraft/server";
+import "./zona_spawn.js";
 
 const EFFECTS = {json.dumps(fx, indent=2)};
 
@@ -164,3 +165,4 @@ system.beforeEvents.startup.subscribe(({{ blockComponentRegistry }}) => {{
 }});
 '''
     wt(f"{bp}/scripts/main.js", js)
+    shutil.copyfile(os.path.join(os.path.dirname(os.path.abspath(__file__)), "bedrock_zona_spawn.js"), f"{bp}/scripts/zona_spawn.js")
