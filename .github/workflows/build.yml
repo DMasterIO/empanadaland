@@ -25,6 +25,10 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
       - run: chmod +x gradlew
       - run: ./gradlew build --no-daemon
+      - name: DIAG
+        if: always()
+        run: |
+          for j in $(find ~/.gradle ~/.cache -name '*.jar' -size +5M 2>/dev/null | head -20); do echo "JAR $j"; unzip -l $j 2>/dev/null | grep -E "/(Consumables?|UniformGenerator|ApplyStatusEffectsConsumeEffect|CreativeModeTab|FabricCreativeModeTab|CreativeModeTabs?)(\\$[A-Za-z]+)?\\.class" | awk '{print $4}'; done
       - uses: actions/upload-artifact@v4
         with:
           name: empanadaland-fabric-jar
