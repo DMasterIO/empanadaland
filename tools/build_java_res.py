@@ -45,7 +45,7 @@ def build(root):
         wj(f"{D}/recipe/{r['id']}.json", o)
     # idiomas
     for code, idx in (("es_cl", 1), ("en_us", 2)):
-        L = {"itemGroup.empanadaland.main": CREATIVE_TAB[0 if idx == 1 else 1]}
+        L = {f"tag.item.{MOD_ID}.repairs_huaso_armor": "Repara armadura de huaso" if idx == 1 else "Repairs Huaso Armor", "itemGroup.empanadaland.main": CREATIVE_TAB[0 if idx == 1 else 1]}
         for t in INTERMEDIATES + EXTRAS + FOODS + DRINKS + ARMOR: L[f"item.{MOD_ID}.{t[0]}"] = t[idx]
         for t in BLOCKS: L[f"block.{MOD_ID}.{t[0]}"] = t[idx]
         wj(f"{A}/lang/{code}.json", L)
