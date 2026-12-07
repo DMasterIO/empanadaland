@@ -8,7 +8,7 @@ Mod / add-on chileno para **Minecraft Java (Fabric)** y **Minecraft Bedrock**: c
 
 | Edición | Versión |
 |---|---|
-| Java | Minecraft **26.3**, Fabric Loader 0.20.1, Fabric API 0.169.0+26.3, Fabric Loom 1.19, Gradle 9.4, **Java 25** |
+| Java | Minecraft **26.3**, Fabric Loader 0.20.1, Fabric API 0.169.0+26.3, Fabric Loom 1.19, Gradle 9.9, **Java 25** |
 | Bedrock | Bedrock **26.x** (`min_engine_version` 1.21.100, `format_version` 1.21.100, `@minecraft/server` 2.0.0) |
 
 > ⚠️ Minecraft 26.4 está en pre-lanzamiento; al salir como estable bastará con cambiar `minecraft_version` y `fabric_api_version` en `java/gradle.properties`.
