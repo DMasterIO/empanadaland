@@ -11,7 +11,6 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
-import net.minecraft.world.level.material.PushReaction;
 
 public final class ModBlocks {
 	public static final Block BANDERA_CHILE = register("bandera_chile", ChileFlagBlock::new,
@@ -45,7 +44,7 @@ public final class ModBlocks {
 	private static Block registerCrop(String name, Function<BlockBehaviour.Properties, Block> factory) {
 		ResourceKey<Block> key = ResourceKey.create(Registries.BLOCK, Empanadaland.id(name));
 		BlockBehaviour.Properties props = BlockBehaviour.Properties.of().noCollision().randomTicks().instabreak()
-				.sound(SoundType.CROP).pushReaction(PushReaction.DESTROY);
+				.sound(SoundType.CROP);
 		return Registry.register(BuiltInRegistries.BLOCK, key, factory.apply(props.setId(key)));
 	}
 
