@@ -168,6 +168,7 @@ def build(bp, rp, imgs, armor_a, armor_b, icon, swim_b):
     fx = {f"{MOD_ID}:{t[0]}": [[e, s * 20, a] for (e, s, a) in t[5]] for t in ALL_FOODS + ALL_DRINKS}
     js = f'''// Empanadaland 1.2.0 - efectos de comidas/tragos, bono del conjunto huaso, brasas de la parrilla y temporadas chilenas.
 import {{ world, system, EquipmentSlot, ItemStack }} from "@minecraft/server";
+import "./zona_spawn.js";
 
 const EFFECTS = {json.dumps(fx, indent=2)};
 
@@ -207,6 +208,7 @@ system.beforeEvents.startup.subscribe(({{ blockComponentRegistry }}) => {{
         {"id": a[0], "nombre": a[1], "inicio": [int(a[3][:2]), int(a[3][3:])], "fin": [int(a[4][:2]), int(a[4][3:])], "restringir": a[5], "saludo": a[6]}
         for a in SEASONS], ensure_ascii=False, indent=2)).replace("__ITEMS__", json.dumps({f"{MOD_ID}:{k}": v for k, v in SEASON_OF.items()}, indent=2)).replace("__MOD__", MOD_ID)
     wt(f"{bp}/scripts/main.js", js)
+    shutil.copyfile(os.path.join(os.path.dirname(os.path.abspath(__file__)), "bedrock_zona_spawn.js"), f"{bp}/scripts/zona_spawn.js")
 
 
 SEASON_JS = r"""

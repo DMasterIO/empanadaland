@@ -10,6 +10,7 @@ import cl.empanadaland.event.GiftHunt;
 import cl.empanadaland.event.RaceManager;
 import cl.empanadaland.season.SeasonCondition;
 import cl.empanadaland.season.Seasons;
+import cl.empanadaland.spawn.SpawnZones;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.fabricmc.fabric.api.resource.conditions.v1.ResourceConditions;
@@ -48,6 +49,7 @@ public class Empanadaland implements ModInitializer {
 		ModItems.initialize();
 		ModTabs.initialize();
 		ModLoot.initialize();
+		SpawnZones.initialize();
 		ServerTickEvents.END_SERVER_TICK.register(server -> {
 			int tick = server.getTickCount();
 			RaceManager.tick(server);
