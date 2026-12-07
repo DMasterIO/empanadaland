@@ -11,8 +11,11 @@ SUMMARY="${GITHUB_STEP_SUMMARY:-/dev/stdout}"
 echo "::add-mask::$EXAROTON_TOKEN"
 
 api() { # metodo ruta [args curl...]
-  local m="$1" p="$2"; shift 2
-  curl -sS --fail-with-body -X "$m" -H "Authorization: Bearer $EXAROTON_TOKEN" "$@" "$API$p"
+  local m="$1" p="$2" out code; shift 2
+  out=$(mktemp)
+  code=$(curl -sS -o "$out" -w '%{http_code}' -X "$m" -H "Authorization: Bearer $EXAROTON_TOKEN" "$@" "$API$p") || { echo "::error::curl falló en $m $p" >&2; return 1; }
+  if [ "$code" -ge 400 ]; then echo "::error::exaroton $m $p -> HTTP $code: $(head -c 400 "$out")" >&2; return 1; fi
+  cat "$out"
 }
 status() { api GET "/servers/$ID" | jq -r '.data.status'; }
 wait_status() { # estado_deseado timeout_s
@@ -45,12 +48,9 @@ if ! echo "$SW" | grep -qi fabric || ! echo "$SW" | grep -q "$MC"; then
   fi
 fi
 
-# 3. Fabric API desde Modrinth
-FAPI_URL=$(curl -sS -G "https://api.modrinth.com/v2/project/fabric-api/version" \
-  --data-urlencode "game_versions=[\"$MC\"]" --data-urlencode 'loaders=["fabric"]' \
-  | jq -r --arg v "$FAPI" '[.[] | select(.version_number==$v)][0].files[0].url // empty')
-[ -n "$FAPI_URL" ] || fail "No encontré Fabric API $FAPI para $MC en Modrinth."
-curl -sSL -o fabric-api.jar "$FAPI_URL"
+# 3. Fabric API desde el Maven oficial de Fabric
+FAPI_URL="https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api/${FAPI//+/%2B}/fabric-api-${FAPI//+/%2B}.jar"
+curl -sSL --fail-with-body -A "empanadaland-ci" -o fabric-api.jar "$FAPI_URL" || fail "No pude descargar Fabric API $FAPI ($FAPI_URL)."
 
 # 4. Detener, subir mods
 S=$(status)
@@ -58,7 +58,7 @@ if [ "$S" != 0 ] && [ "$S" != 7 ]; then
   api GET "/servers/$ID/stop/" >/dev/null || true
   wait_status 0 300 || fail "El servidor no se detuvo."
 fi
-echo "eula=true" | api PUT "/servers/$ID/files/data/eula.txt/" -H 'Content-Type: application/octet-stream' --data-binary @- >/dev/null
+echo "eula=true" | api PUT "/servers/$ID/files/data/eula.txt/" -H "Content-Type: application/octet-stream" --data-binary @- >/dev/null || echo "::warning::No pude escribir eula.txt (se acepta desde el panel de exaroton)"
 for old in $(api GET "/servers/$ID/files/info/mods/" | jq -r '.data.children[]? | select(.name|test("^(empanadaland|fabric-api)")) | .name'); do
   api DELETE "/servers/$ID/files/data/mods/$old/" >/dev/null
 done
@@ -81,5 +81,5 @@ OK=1
   ERR=$(grep -vE "server.properties|NoSuchFileException|UnixException|^\s+at " server.log | grep -E "Couldn't parse|Failed to load|Parsing error|Error loading|Exception|ERROR" || true)
   [ -z "$ERR" ] && echo "- ✅ Sin errores en el log" || { OK=0; echo "- ❌ Errores en el log:"; echo '```'; echo "$ERR" | head -30; echo '```'; }
   echo; echo "<details><summary>Log del servidor</summary>"; echo; echo '```'; tail -n 150 server.log; echo '```'; echo "</details>"
-} >> "$SUMMARY"
+} | tee -a "$SUMMARY"
 [ "$OK" = 1 ]
