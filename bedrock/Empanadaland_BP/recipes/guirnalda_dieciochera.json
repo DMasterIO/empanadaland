@@ -1,0 +1,33 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "empanadaland:guirnalda_dieciochera"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "PPP",
+      "BWR"
+    ],
+    "key": {
+      "P": {
+        "item": "minecraft:paper"
+      },
+      "B": {
+        "item": "minecraft:blue_wool"
+      },
+      "W": {
+        "item": "minecraft:white_wool"
+      },
+      "R": {
+        "item": "minecraft:red_wool"
+      }
+    },
+    "result": {
+      "item": "empanadaland:guirnalda_dieciochera",
+      "count": 2
+    }
+  }
+}

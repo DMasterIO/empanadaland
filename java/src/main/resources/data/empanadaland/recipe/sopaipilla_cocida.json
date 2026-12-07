@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smelting",
+  "category": "food",
+  "ingredient": "empanadaland:masa_sopaipilla",
+  "result": {
+    "id": "empanadaland:sopaipilla_cocida"
+  },
+  "experience": 0.35,
+  "cookingtime": 200
+}

@@ -1,0 +1,91 @@
+{
+  "textures": {
+    "string": "empanadaland:block/guirnalda_cordel",
+    "garland": "empanadaland:block/guirnalda_banderines",
+    "particle": "empanadaland:block/guirnalda_cordel"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        13,
+        7.5
+      ],
+      "to": [
+        16,
+        14,
+        8.5
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#string"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#string"
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#string"
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#string"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        5,
+        7.75
+      ],
+      "to": [
+        16,
+        14,
+        8.25
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#garland"
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": "#garland"
+        }
+      }
+    }
+  ]
+}

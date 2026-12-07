@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "W W",
+    "WLW",
+    "WLW"
+  ],
+  "key": {
+    "W": "#minecraft:wool",
+    "L": "minecraft:leather"
+  },
+  "result": {
+    "id": "empanadaland:manta_huaso",
+    "count": 1
+  }
+}

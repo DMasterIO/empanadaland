@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "empanadaland:masa_empanada",
+    "minecraft:milk_bucket"
+  ],
+  "result": {
+    "id": "empanadaland:empanada_queso",
+    "count": 2
+  }
+}

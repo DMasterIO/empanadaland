@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "PPP",
+    "BWR"
+  ],
+  "key": {
+    "P": "minecraft:paper",
+    "B": "minecraft:blue_wool",
+    "W": "minecraft:white_wool",
+    "R": "minecraft:red_wool"
+  },
+  "result": {
+    "id": "empanadaland:guirnalda_dieciochera",
+    "count": 2
+  }
+}

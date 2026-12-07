@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "empanadaland:block/bandera_chile",
+      "y": 0
+    },
+    "facing=east": {
+      "model": "empanadaland:block/bandera_chile",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "empanadaland:block/bandera_chile",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "empanadaland:block/bandera_chile",
+      "y": 270
+    }
+  }
+}

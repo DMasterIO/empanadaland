@@ -1,0 +1,26 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "empanadaland:mote_con_huesillo"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "ingredients": [
+      {
+        "item": "empanadaland:mote_cocido"
+      },
+      {
+        "item": "empanadaland:huesillos_hidratados"
+      },
+      {
+        "item": "minecraft:honey_bottle"
+      }
+    ],
+    "result": {
+      "item": "empanadaland:mote_con_huesillo",
+      "count": 1
+    }
+  }
+}

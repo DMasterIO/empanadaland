@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smelting",
+  "category": "food",
+  "ingredient": "empanadaland:harina",
+  "result": {
+    "id": "empanadaland:harina_tostada"
+  },
+  "experience": 0.35,
+  "cookingtime": 200
+}

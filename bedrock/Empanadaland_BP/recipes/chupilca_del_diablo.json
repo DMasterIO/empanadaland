@@ -1,0 +1,23 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "empanadaland:chupilca_del_diablo"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "ingredients": [
+      {
+        "item": "empanadaland:botella_vino_tinto"
+      },
+      {
+        "item": "empanadaland:harina_tostada"
+      }
+    ],
+    "result": {
+      "item": "empanadaland:chupilca_del_diablo",
+      "count": 1
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_furnace": {
+    "description": {
+      "identifier": "empanadaland:sopaipilla_cocida"
+    },
+    "tags": [
+      "furnace",
+      "smoker"
+    ],
+    "input": "empanadaland:masa_sopaipilla",
+    "output": "empanadaland:sopaipilla_cocida"
+  }
+}

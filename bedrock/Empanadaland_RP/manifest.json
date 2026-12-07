@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Empanadaland RP 1.1.0",
+    "description": "Resource pack: texturas 16x16, modelos y traducciones.",
+    "uuid": "e6e8d69c-94f3-5ec4-bb12-3476fc96414c",
+    "version": [
+      1,
+      1,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      100
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "895571a4-407a-53fc-b82b-d164813ca77e",
+      "version": [
+        1,
+        1,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "205b458d-a9f3-57a3-a610-a3067136e8f1",
+      "version": [
+        1,
+        1,
+        0
+      ]
+    }
+  ]
+}

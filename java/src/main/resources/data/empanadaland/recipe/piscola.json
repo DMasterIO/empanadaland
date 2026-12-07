@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "empanadaland:botella_pisco",
+    "minecraft:cocoa_beans",
+    "minecraft:ice"
+  ],
+  "result": {
+    "id": "empanadaland:piscola",
+    "count": 1
+  }
+}
