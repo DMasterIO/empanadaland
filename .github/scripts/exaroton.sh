@@ -58,7 +58,7 @@ if [ "$S" != 0 ] && [ "$S" != 7 ]; then
   api GET "/servers/$ID/stop/" >/dev/null || true
   wait_status 0 300 || fail "El servidor no se detuvo."
 fi
-echo "eula=true" | api PUT "/servers/$ID/files/data/eula.txt/" -H 'Content-Type: application/octet-stream' --data-binary @- >/dev/null
+echo "eula=true" | api PUT "/servers/$ID/files/data/eula.txt/" -H "Content-Type: application/octet-stream" --data-binary @- >/dev/null || echo "::warning::No pude escribir eula.txt (se acepta desde el panel de exaroton)"
 for old in $(api GET "/servers/$ID/files/info/mods/" | jq -r '.data.children[]? | select(.name|test("^(empanadaland|fabric-api)")) | .name'); do
   api DELETE "/servers/$ID/files/data/mods/$old/" >/dev/null
 done
