@@ -5,7 +5,7 @@
 set -euo pipefail
 JAR="$1"; MC="$2"; FAPI="$3"
 API="https://api.exaroton.com/v1"
-SERVER_NAME="${SERVER_NAME:-empanadaland}"
+SERVER_NAME="${SERVER_NAME:-empanadaland-gHIC}"
 SUMMARY="${GITHUB_STEP_SUMMARY:-/dev/stdout}"
 : "${EXAROTON_TOKEN:?Falta el secreto EXAROTON_TOKEN}"
 echo "::add-mask::$EXAROTON_TOKEN"
@@ -25,7 +25,7 @@ fail() { echo "❌ $*" | tee -a "$SUMMARY"; exit 1; }
 # 1. Resolver servidor
 ID="${EXAROTON_SERVER_ID:-}"
 if [ -z "$ID" ]; then
-  ID=$(api GET /servers/ | jq -r --arg n "$SERVER_NAME" '.data[] | select(.name==$n) | .id' | head -1)
+  ID=$(api GET /servers/ | jq -r --arg n "$SERVER_NAME" '.data[] | select(.name==$n or (.address|ascii_downcase|startswith(($n|ascii_downcase)+"."))) | .id' | head -1)
 fi
 [ -n "$ID" ] || fail "No encontré un servidor llamado '$SERVER_NAME'. Créalo en exaroton (Fabric $MC) o define EXAROTON_SERVER_ID."
 echo "::add-mask::$ID"
