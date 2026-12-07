@@ -89,6 +89,39 @@ Cadena: trigo → **harina** → **masa de empanada** / **masa de sopaipilla** (
 
 Aparecen en cofres de aldeas, puestos de saqueadores, minas abandonadas, mazmorras, mansiones, naufragios y tesoros enterrados (Java). La parrilla emite luz, humo y brasas.
 
+## Zona de spawn segura (administración)
+
+Define un área (tu spawn decorado) donde los jugadores pueden **usar** cofres, puertas, botones, mesas de crafteo, etc., pero no romper ni colocar bloques. Es lo mismo que hacías con bloques de comandos y modo aventura, pero integrado y persistente por mundo.
+
+Dentro de la zona:
+- **aventura**: quien está en supervivencia pasa a aventura al entrar y vuelve a supervivencia al salir (los operadores, creativo y espectador no se tocan).
+- **hostiles**: los monstruos hostiles se eliminan sin botín; los pasivos no se tocan.
+- **danio**: los jugadores no reciben daño (PvP, caídas, fuego, lava; el vacío y `/kill` siguen funcionando) y los jugadores no pueden golpear mobs pasivos.
+
+**Java (Fabric)** – requiere nivel de operador:
+
+```
+/zonaspawn crear <nombre> <x1 y1 z1> <x2 y2 z2>
+/zonaspawn aqui <nombre> <radio>              # cubo centrado en ti
+/zonaspawn lista
+/zonaspawn opcion <nombre> <aventura|hostiles|danio> <true|false>
+/zonaspawn eliminar <nombre>
+```
+
+Se guarda en `<mundo>/empanadaland_zonas.json`.
+
+**Bedrock** – mismo comportamiento con `/scriptevent` (solo operadores):
+
+```
+/scriptevent empanadaland:zona crear <nombre> <x1> <y1> <z1> <x2> <y2> <z2>
+/scriptevent empanadaland:zona aqui <nombre> <radio>
+/scriptevent empanadaland:zona lista
+/scriptevent empanadaland:zona opcion <nombre> <aventura|hostiles|danio> <true|false>
+/scriptevent empanadaland:zona eliminar <nombre>
+```
+
+Limitaciones: no se evitan explosiones ni propagación de fuego provocadas por fuentes externas (los creepers hostiles sí se eliminan y en aventura nadie puede colocar TNT, lava ni fuego). En Bedrock la protección de daño usa Resistencia máxima en lugar de cancelar el evento.
+
 ## Comandos `/give`
 ```
 /give @s empanadaland:harina
