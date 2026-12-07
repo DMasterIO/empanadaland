@@ -2,7 +2,7 @@
 
 Mod / add-on chileno para **Minecraft Java (Fabric)** y **Minecraft Bedrock**: cadena de crafteo, comidas típicas, tragos dieciocheros, equipamiento de huaso y bloques ornamentales.
 
-> Catálogo visual autocontenido: [`catalogo_empanadaland.html`](catalogo_empanadaland.html)
+> Catálogo visual autocontenido: [`CATALOGO.md`](CATALOGO.md)
 
 ## Versiones objetivo (verificadas en diciembre de 2026)
 
@@ -139,7 +139,7 @@ cd bedrock && zip -r ../Empanadaland-1.1.0.mcaddon Empanadaland_BP Empanadaland_
 ### Regenerar texturas y recursos
 ```bash
 pip install pillow
-python3 tools/generate.py   # reescribe texturas, JSON de Java y Bedrock y el catálogo
+python3 tools/generate.py   # reescribe texturas, JSON de Java y Bedrock y CATALOGO.md
 ```
 
 ### CI

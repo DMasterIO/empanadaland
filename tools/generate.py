@@ -3,7 +3,7 @@
 import os, sys
 sys.path.insert(0, os.path.dirname(__file__))
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
-import textures, build_java_res, build_bedrock, build_catalog
+import textures, build_java_res, build_bedrock, build_catalog_md
 from data import MOD_ID
 from PIL import Image
 
@@ -16,5 +16,5 @@ for d, im in (("humanoid", a), ("humanoid_leggings", b), ("humanoid_baby", a)):
 icon = imgs["item/empanada_pino"].resize((128, 128), Image.NEAREST)
 icon.save(f"{ROOT}/java/src/main/resources/assets/{MOD_ID}/icon.png")
 build_bedrock.build(f"{ROOT}/bedrock/Empanadaland_BP", f"{ROOT}/bedrock/Empanadaland_RP", imgs, a, b, icon)
-build_catalog.build(f"{ROOT}/catalogo_empanadaland.html", imgs, a)
+os.chdir(ROOT)
 print("OK")
