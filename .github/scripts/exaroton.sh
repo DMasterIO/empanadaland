@@ -81,5 +81,5 @@ OK=1
   ERR=$(grep -vE "server.properties|NoSuchFileException|UnixException|^\s+at " server.log | grep -E "Couldn't parse|Failed to load|Parsing error|Error loading|Exception|ERROR" || true)
   [ -z "$ERR" ] && echo "- ✅ Sin errores en el log" || { OK=0; echo "- ❌ Errores en el log:"; echo '```'; echo "$ERR" | head -30; echo '```'; }
   echo; echo "<details><summary>Log del servidor</summary>"; echo; echo '```'; tail -n 150 server.log; echo '```'; echo "</details>"
-} >> "$SUMMARY"
+} | tee -a "$SUMMARY"
 [ "$OK" = 1 ]
