@@ -4,6 +4,8 @@ import cl.empanadaland.block.FacingDecorBlock;
 import cl.empanadaland.block.ModBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -24,6 +26,11 @@ public final class Hipodromo {
 	private static final int FULL = Block.UPDATE_ALL;
 
 	private Hipodromo() {}
+
+	/** Bloque vanilla por nombre (lana y concreto de colores). */
+	private static Block named(String path) {
+		return BuiltInRegistries.BLOCK.getValue(Identifier.withDefaultNamespace(path));
+	}
 
 	/** Construye el hipódromo. {@code ground} es el bloque del suelo (y=0) en el punto de partida. */
 	public static void build(ServerLevel level, BlockPos ground, Direction fwd) {
@@ -65,10 +72,10 @@ public final class Hipodromo {
 			for (int v = -HALF_WIDTH; v <= HALF_WIDTH; v++) f.set(u, v, 0, dirt, TERRAIN);
 		}
 		for (int v = -HALF_WIDTH; v <= HALF_WIDTH; v++) {
-			f.set(START_LINE, v, 0, Blocks.WHITE_CONCRETE.defaultBlockState(), TERRAIN);
+			f.set(START_LINE, v, 0, named("white_concrete").defaultBlockState(), TERRAIN);
 			boolean white = (v & 1) == 0;
-			f.set(FINISH_LINE, v, 0, (white ? Blocks.WHITE_CONCRETE : Blocks.BLACK_CONCRETE).defaultBlockState(), TERRAIN);
-			f.set(FINISH_LINE + 1, v, 0, (white ? Blocks.BLACK_CONCRETE : Blocks.WHITE_CONCRETE).defaultBlockState(), TERRAIN);
+			f.set(FINISH_LINE, v, 0, (white ? named("white_concrete") : named("black_concrete")).defaultBlockState(), TERRAIN);
+			f.set(FINISH_LINE + 1, v, 0, (white ? named("black_concrete") : named("white_concrete")).defaultBlockState(), TERRAIN);
 		}
 	}
 
@@ -89,8 +96,8 @@ public final class Hipodromo {
 		}
 		for (int v = -HALF_WIDTH; v <= HALF_WIDTH; v++) {
 			BlockState wool;
-			if (start) wool = (v < -2 ? Blocks.BLUE_WOOL : v > 2 ? Blocks.RED_WOOL : Blocks.WHITE_WOOL).defaultBlockState();
-			else wool = ((v & 1) == 0 ? Blocks.WHITE_WOOL : Blocks.BLACK_WOOL).defaultBlockState();
+			if (start) wool = (v < -2 ? named("blue_wool") : v > 2 ? named("red_wool") : named("white_wool")).defaultBlockState();
+			else wool = ((v & 1) == 0 ? named("white_wool") : named("black_wool")).defaultBlockState();
 			f.set(u, v, 4, wool, FULL);
 		}
 	}
@@ -105,7 +112,7 @@ public final class Hipodromo {
 					BlockState s = planks;
 					if (k == 0) {   // frente de la tribuna: franjas tricolor
 						int seg = ((u - u0) / 4) % 3;
-						s = (seg == 0 ? Blocks.BLUE_WOOL : seg == 1 ? Blocks.WHITE_WOOL : Blocks.RED_WOOL).defaultBlockState();
+						s = (seg == 0 ? named("blue_wool") : seg == 1 ? named("white_wool") : named("red_wool")).defaultBlockState();
 					}
 					f.set(u, v, y, s, TERRAIN);
 				}
