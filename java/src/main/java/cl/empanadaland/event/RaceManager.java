@@ -17,12 +17,12 @@ import java.util.UUID;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -165,9 +165,9 @@ public final class RaceManager {
 
 	private static boolean isMount(Entity e) {
 		if (e == null) return false;
-		EntityType<?> t = e.getType();
-		return t == EntityType.HORSE || t == EntityType.DONKEY || t == EntityType.MULE || t == EntityType.CAMEL
-				|| t == EntityType.SKELETON_HORSE || t == EntityType.ZOMBIE_HORSE;
+		String id = BuiltInRegistries.ENTITY_TYPE.getKey(e.getType()).getPath();
+		return id.equals("horse") || id.equals("donkey") || id.equals("mule") || id.equals("camel")
+				|| id.equals("skeleton_horse") || id.equals("zombie_horse");
 	}
 
 	private static void update(MinecraftServer server, Racer r, ServerPlayer p, long now) {
@@ -227,7 +227,7 @@ public final class RaceManager {
 
 	private static void give(ServerPlayer p, Item item, int count) {
 		ItemStack stack = new ItemStack(item, count);
-		if (!p.getInventory().add(stack)) p.drop(stack, false);
+		if (!p.getInventory().add(stack)) net.minecraft.world.Containers.dropItemStack(p.level(), p.getX(), p.getY(), p.getZ(), stack);
 	}
 
 	public static ServerLevel trackLevel(MinecraftServer server) {
