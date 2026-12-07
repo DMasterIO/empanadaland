@@ -2,6 +2,7 @@ package cl.empanadaland.event;
 
 import cl.empanadaland.Empanadaland;
 import com.mojang.brigadier.CommandDispatcher;
+import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.context.CommandContext;
 import java.util.function.Predicate;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
@@ -15,6 +16,8 @@ import net.minecraft.server.permissions.PermissionLevel;
 
 /**
  * /evento construir hipodromo        (admin) construye el hipódromo donde estás, hacia donde miras
+ * /evento construir plaza_navidena  (admin) plaza con gran árbol, regalos y estufas
+ * /evento navidad regalos <n> [radio]  (admin) búsqueda de regalos; pista|estado (todos); cancelar (admin)
  * /evento carrera abrir|iniciar|cancelar   (admin)
  * /evento carrera inscribirse|salir|estado (todos)
  */
@@ -32,7 +35,27 @@ public final class EventCommands {
 	private static void registerAll(CommandDispatcher<CommandSourceStack> d) {
 		d.register(Commands.literal("evento")
 				.then(Commands.literal("construir").requires(ADMIN)
-						.then(Commands.literal("hipodromo").executes(EventCommands::buildTrack)))
+						.then(Commands.literal("hipodromo").executes(EventCommands::buildTrack))
+						.then(Commands.literal("plaza_navidena").executes(EventCommands::buildPlaza)))
+				.then(Commands.literal("navidad")
+						.then(Commands.literal("regalos").requires(ADMIN)
+								.then(Commands.argument("cantidad", IntegerArgumentType.integer(1, 100))
+										.executes(c -> hunt(c, IntegerArgumentType.getInteger(c, "cantidad"), 40))
+										.then(Commands.argument("radio", IntegerArgumentType.integer(10, 150))
+												.executes(c -> hunt(c, IntegerArgumentType.getInteger(c, "cantidad"), IntegerArgumentType.getInteger(c, "radio"))))))
+						.then(Commands.literal("pista").executes(c -> {
+							String msg = GiftHunt.hint(c.getSource().getPlayerOrException());
+							c.getSource().sendSuccess(() -> Component.literal(msg), false);
+							return 1;
+						}))
+						.then(Commands.literal("estado").executes(c -> {
+							c.getSource().sendSuccess(() -> Component.literal(GiftHunt.status()), false);
+							return 1;
+						}))
+						.then(Commands.literal("cancelar").requires(ADMIN).executes(c -> {
+							GiftHunt.cancel(c.getSource().getServer());
+							return 1;
+						})))
 				.then(Commands.literal("carrera")
 						.then(Commands.literal("abrir").requires(ADMIN).executes(c -> result(c, RaceManager.open(c.getSource().getServer()), "Inscripciones abiertas.")))
 						.then(Commands.literal("iniciar").requires(ADMIN).executes(c -> result(c, RaceManager.start(c.getSource().getServer()), "Cuenta regresiva iniciada.")))
@@ -63,6 +86,19 @@ public final class EventCommands {
 			return 0;
 		}
 		c.getSource().sendSuccess(() -> Component.literal(ok), false);
+		return 1;
+	}
+
+	private static int hunt(CommandContext<CommandSourceStack> c, int count, int radius) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+		ServerPlayer p = c.getSource().getPlayerOrException();
+		return result(c, GiftHunt.start(c.getSource().getLevel(), p.blockPosition(), count, radius), "Regalos escondidos.");
+	}
+
+	private static int buildPlaza(CommandContext<CommandSourceStack> c) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+		CommandSourceStack src = c.getSource();
+		ServerPlayer p = src.getPlayerOrException();
+		PlazaNavidena.build(src.getLevel(), p.blockPosition().below());
+		src.sendSuccess(() -> Component.literal("Plaza navideña construida (radio " + PlazaNavidena.RADIUS + ") centrada en tu posición."), true);
 		return 1;
 	}
 

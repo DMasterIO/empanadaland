@@ -153,6 +153,16 @@ Reglas: hay que cruzar la meta **montado** (caballo, burro, mula o camello), por
 
 Limitaciones: la construcción reemplaza todo en su área (≈ 80×26×10 bloques), no se puede deshacer (haz copia del mundo); la largada no impide la salida falsa; solo hay un hipódromo activo (construir otro reemplaza al anterior); no existe en Bedrock.
 
+### Eventos de Navidad
+| Comando | Quién | Qué hace |
+|---|---|---|
+| `/evento construir plaza_navidena` | operadores | Construye una plaza de radio 12 centrada en ti: piso de piedra, gran árbol de abeto con luces y adornos, 8 regalos, 8 arbolitos, 4 estufas a parafina y guirnaldas (aplana el terreno) |
+| `/evento navidad regalos <cantidad> [radio]` | operadores | **Búsqueda de regalos**: esconde regalos alrededor tuyo (radio por defecto 40) durante 10 minutos |
+| `/evento navidad pista` | todos | Distancia aproximada al regalo más cercano |
+| `/evento navidad estado` / `cancelar` | todos / operadores | Estado / cancelar |
+
+Cada regalo, al romperlo, suelta su botín normal (pan de pascua, cola de mono, papas duquesas, pavo, ornamentos, esmeraldas...). Quien abre más regalos gana pavo navideño, champaña y esmeraldas. Limitaciones: se esconden a la vista sobre la superficie (no hay cuartos secretos todavía), el conteo solo cubre regalos rotos por jugadores, y la plaza reemplaza lo que haya en su área.
+
 ## Comandos `/give`
 ```
 /give @s empanadaland:harina

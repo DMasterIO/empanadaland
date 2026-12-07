@@ -28,7 +28,7 @@ public final class Hipodromo {
 	private Hipodromo() {}
 
 	/** Bloque vanilla por nombre (lana y concreto de colores). */
-	private static Block named(String path) {
+	static Block named(String path) {
 		return BuiltInRegistries.BLOCK.getValue(Identifier.withDefaultNamespace(path));
 	}
 
