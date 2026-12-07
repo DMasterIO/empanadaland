@@ -5,7 +5,7 @@ import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.fabricmc.fabric.api.resource.conditions.v1.ResourceCondition;
 import net.fabricmc.fabric.api.resource.conditions.v1.ResourceConditionType;
-import net.minecraft.core.HolderGetter;
+import net.minecraft.resources.RegistryOps;
 
 /** Condición de carga para recetas: {@code {"condition": "empanadaland:season_active", "season": "navidad"}}. */
 public record SeasonCondition(String season) implements ResourceCondition {
@@ -22,7 +22,7 @@ public record SeasonCondition(String season) implements ResourceCondition {
 	}
 
 	@Override
-	public boolean test(HolderGetter.Provider registryInfo) {
+	public boolean test(RegistryOps.RegistryInfoLookup registryInfo) {
 		return Seasons.isAvailable(season);
 	}
 }
