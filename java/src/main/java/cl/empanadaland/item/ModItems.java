@@ -60,6 +60,8 @@ public final class ModItems {
 			p -> p.humanoidArmor(ModArmorMaterial.HUASO, ArmorType.HELMET));
 	public static final Item MANTA_HUASO = register("manta_huaso",
 			p -> p.humanoidArmor(ModArmorMaterial.HUASO, ArmorType.CHESTPLATE));
+	public static final Item PANTALON_HUASO = register("pantalon_huaso",
+			p -> p.humanoidArmor(ModArmorMaterial.HUASO, ArmorType.LEGGINGS));
 	public static final Item ESPUELAS = register("espuelas",
 			p -> p.humanoidArmor(ModArmorMaterial.HUASO, ArmorType.BOOTS));
 

@@ -1,0 +1,28 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "empanadaland:pantalon_huaso"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "LLL",
+      "W W",
+      "W W"
+    ],
+    "key": {
+      "L": {
+        "item": "minecraft:leather"
+      },
+      "W": {
+        "tag": "minecraft:wool"
+      }
+    },
+    "result": {
+      "item": "empanadaland:pantalon_huaso",
+      "count": 1
+    }
+  }
+}

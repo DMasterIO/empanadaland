@@ -60,7 +60,7 @@ def build(bp, rp, imgs, armor_a, armor_b, icon):
         wj(f"{bp}/items/{i}.json", item_base(i, "items", "itemGroup.name.potion", {"minecraft:max_stack_size": 16,
             "minecraft:use_animation": "drink", "minecraft:use_modifiers": {"use_duration": 1.6, "movement_modifier": 0.35},
             "minecraft:food": {"nutrition": nut, "saturation_modifier": sat, "can_always_eat": True, "using_converts_to": "minecraft:glass_bottle"}}))
-    SLOT = {"head": ("slot.armor.head", "armor_head", "helmet", "helmet_layer_visible"), "chest": ("slot.armor.chest", "armor_torso", "chestplate", "chest_layer_visible"), "feet": ("slot.armor.feet", "armor_feet", "boots", "boot_layer_visible")}
+    SLOT = {"head": ("slot.armor.head", "armor_head", "helmet", "helmet_layer_visible"), "chest": ("slot.armor.chest", "armor_torso", "chestplate", "chest_layer_visible"), "legs": ("slot.armor.legs", "armor_legs", "leggings", "leg_layer_visible"), "feet": ("slot.armor.feet", "armor_feet", "boots", "boot_layer_visible")}
     for (i, es, en, jslot, slot, prot, dur) in ARMOR:
         s, ench, geo, var = SLOT[slot]
         wj(f"{bp}/items/{i}.json", item_base(i, "equipment", f"itemGroup.name.{geo}", {"minecraft:max_stack_size": 1,
@@ -69,7 +69,7 @@ def build(bp, rp, imgs, armor_a, armor_b, icon):
             "minecraft:repairable": {"repair_items": [{"items": ["minecraft:leather"], "repair_amount": "context.other->query.remaining_durability + 0.25 * context.other->query.max_durability"}]}}))
         wj(f"{rp}/attachables/{i}.json", {"format_version": "1.10.0", "minecraft:attachable": {"description": {
             "identifier": f"{MOD_ID}:{i}", "materials": {"default": "armor", "enchanted": "armor_enchanted"},
-            "textures": {"default": "textures/models/armor/huaso_1", "enchanted": "textures/misc/enchanted_item_glint"},
+            "textures": {"default": "textures/models/armor/huaso_" + ("2" if slot == "legs" else "1"), "enchanted": "textures/misc/enchanted_item_glint"},
             "geometry": {"default": f"geometry.humanoid.armor.{geo}"}, "scripts": {"parent_setup": f"variable.{var} = 0.0;"},
             "render_controllers": ["controller.render.armor"]}}})
     # --- bloques
@@ -141,7 +141,7 @@ const eq = (p, slot) => p.getComponent("minecraft:equippable")?.getEquipment(slo
 system.runInterval(() => {{
   for (const p of world.getAllPlayers()) {{
     const feet = eq(p, EquipmentSlot.Feet) === "{MOD_ID}:espuelas";
-    const full = eq(p, EquipmentSlot.Head) === "{MOD_ID}:chupalla" && eq(p, EquipmentSlot.Chest) === "{MOD_ID}:manta_huaso" && feet;
+    const full = eq(p, EquipmentSlot.Head) === "{MOD_ID}:chupalla" && eq(p, EquipmentSlot.Chest) === "{MOD_ID}:manta_huaso" && eq(p, EquipmentSlot.Legs) === "{MOD_ID}:pantalon_huaso" && feet;
     if (full) {{
       p.addEffect("speed", 60, {{ amplifier: 1, showParticles: false }});
       p.addEffect("resistance", 60, {{ amplifier: 0, showParticles: false }});

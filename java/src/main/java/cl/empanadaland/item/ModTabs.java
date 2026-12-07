@@ -33,7 +33,7 @@ public final class ModTabs {
 					out.accept(ModItems.SOPAIPILLA_PEBRE);
 					out.accept(ModItems.PISCOLA); out.accept(ModItems.TERREMOTO);
 					out.accept(ModItems.MOTE_CON_HUESILLO); out.accept(ModItems.CHUPILCA_DEL_DIABLO);
-					out.accept(ModItems.CHUPALLA); out.accept(ModItems.MANTA_HUASO); out.accept(ModItems.ESPUELAS);
+					out.accept(ModItems.CHUPALLA); out.accept(ModItems.MANTA_HUASO); out.accept(ModItems.PANTALON_HUASO); out.accept(ModItems.ESPUELAS);
 					out.accept(ModBlocks.BANDERA_CHILE.asItem());
 					out.accept(ModBlocks.GUIRNALDA_DIECIOCHERA.asItem());
 					out.accept(ModBlocks.PARRILLA.asItem());

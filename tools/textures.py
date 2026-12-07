@@ -97,6 +97,10 @@ def spurs():
     k.rect(5, 3, 9, 3, PAL["dbrown"])
     k.ell(13, 11, 2, 2, PAL["iron"]); k.p(13, 11, PAL["dark"]); k.p(15, 11, PAL["iron"]); k.p(13, 9, PAL["iron"]); k.p(13, 13, PAL["iron"])
     k.rect(6, 7, 8, 7, PAL["iron"]); return k
+def trousers():
+    k = Cv(); k.rect(3, 2, 12, 4, PAL["dbrown"]); k.rect(3, 5, 7, 14, PAL["brown"]); k.rect(8, 5, 12, 14, PAL["brown"])
+    k.rect(7, 5, 8, 9, (0, 0, 0, 0)); k.rect(3, 9, 7, 10, PAL["red"]); k.rect(8, 9, 12, 10, PAL["red"]); k.rect(3, 13, 12, 14, PAL["white"])
+    k.p(7, 3, PAL["yellow"]); k.p(8, 3, PAL["yellow"]); return k
 def skewer():
     k = Cv(); k.line(1, 14, 14, 1, PAL["brown"])
     for (x, y, col) in [(4, 11, PAL["meat"]), (7, 8, PAL["red"]), (10, 5, PAL["cream"]), (12, 3, PAL["meat"])]:
@@ -136,7 +140,7 @@ ITEMS = {
     "terremoto": lambda: glass(PAL["cream"], PAL["white"], [(6, 8, PAL["red"]), (9, 10, PAL["red"])]),
     "mote_con_huesillo": lambda: glass(PAL["amber"], None, [(6, 9, PAL["orange"]), (8, 11, PAL["orange"]), (9, 7, PAL["white"]), (7, 6, PAL["white"])]),
     "chupilca_del_diablo": lambda: glass(PAL["purple"], None, [(6, 6, PAL["red"]), (9, 9, PAL["wine"])]),
-    "chupalla": hat, "manta_huaso": manta, "espuelas": spurs,
+    "chupalla": hat, "manta_huaso": manta, "pantalon_huaso": trousers, "espuelas": spurs,
 }
 
 def block_tex():
@@ -204,7 +208,14 @@ def armor_layers():
         for xx in range(0, 16):
             if yy >= 26: a.p(xx, yy, PAL["brown"] if (xx + yy) % 6 else PAL["dbrown"])
     for xx in (2, 6, 10, 14): a.p(xx, 30, PAL["iron"]); a.p(xx, 31, PAL["dark"])
-    # leggings (sin uso gráfico real: capa transparente salvo cinturón mínimo)
+    # leggings: piernas (0,16)-(16,32) y cintura (16,16)-(40,32) cuero con franja roja y cinturón
+    for yy in range(16, 32):
+        for xx in range(0, 16):
+            col = PAL["brown"] if (xx + yy) % 7 else PAL["dbrown"]
+            if (yy - 16) % 8 == 5: col = PAL["red"]
+            b.p(xx, yy, col)
+    for yy in range(16, 20):
+        for xx in range(16, 40): b.p(xx, yy, PAL["dbrown"] if yy != 19 else PAL["yellow"])
     return a, b
 
 def write_all(java_tex, bedrock_tex):

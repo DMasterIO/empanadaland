@@ -45,9 +45,10 @@ Texturas 16×16 en `java/src/main/resources/assets/empanadaland/textures/`.
 |---|---|---|---|
 | <img src='java/src/main/resources/assets/empanadaland/textures/item/chupalla.png' width='32'> | Chupalla | `empanadaland:chupalla` | 2 |
 | <img src='java/src/main/resources/assets/empanadaland/textures/item/manta_huaso.png' width='32'> | Manta de huaso | `empanadaland:manta_huaso` | 6 |
+| <img src='java/src/main/resources/assets/empanadaland/textures/item/pantalon_huaso.png' width='32'> | Pantalón de huaso | `empanadaland:pantalon_huaso` | 4 |
 | <img src='java/src/main/resources/assets/empanadaland/textures/item/espuelas.png' width='32'> | Espuelas | `empanadaland:espuelas` | 2 |
 
-> **Bono de conjunto:** Conjunto completo: Resistencia I y Velocidad II mientras lo llevas puesto. Las Espuelas dan Velocidad I por sí solas.
+> **Bono de conjunto:** Conjunto completo (chupalla, manta, pantalón y espuelas): Resistencia I y Velocidad II mientras lo llevas puesto. Las Espuelas dan Velocidad I por sí solas.
 
 ## 5. Bloques ornamentales
 
@@ -85,6 +86,7 @@ Texturas 16×16 en `java/src/main/resources/assets/empanadaland/textures/`.
 | **Chupilca del diablo** ×1 | Mesa de crafteo (sin forma) | **Botella de vino tinto** + **Harina tostada** |
 | **Chupalla** ×1 | Mesa de crafteo (con forma; `·` = vacío) | `WWW / WLW` con `W`=Trigo, `L`=Cuero |
 | **Manta de huaso** ×1 | Mesa de crafteo (con forma; `·` = vacío) | `W·W / WLW / WLW` con `W`=Lana (cualquier color), `L`=Cuero |
+| **Pantalón de huaso** ×1 | Mesa de crafteo (con forma; `·` = vacío) | `LLL / W·W / W·W` con `L`=Cuero, `W`=Lana (cualquier color) |
 | **Espuelas** ×1 | Mesa de crafteo (con forma; `·` = vacío) | `L·L / I·I` con `L`=Cuero, `I`=Lingote de hierro |
 | **Bandera de Chile** ×1 | Mesa de crafteo (con forma; `·` = vacío) | `BWW / BRR / S··` con `B`=Lana azul, `W`=Lana blanca, `R`=Lana roja, `S`=Palo |
 | **Guirnalda dieciochera** ×2 | Mesa de crafteo (con forma; `·` = vacío) | `PPP / BWR` con `P`=Papel, `B`=Lana azul, `W`=Lana blanca, `R`=Lana roja |

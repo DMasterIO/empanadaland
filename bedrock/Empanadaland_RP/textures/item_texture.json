@@ -74,6 +74,9 @@
     "empanadaland_manta_huaso": {
       "textures": "textures/items/empanadaland_manta_huaso"
     },
+    "empanadaland_pantalon_huaso": {
+      "textures": "textures/items/empanadaland_pantalon_huaso"
+    },
     "empanadaland_espuelas": {
       "textures": "textures/items/empanadaland_espuelas"
     }

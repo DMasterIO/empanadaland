@@ -38,12 +38,13 @@ public class Empanadaland implements ModInitializer {
 		LOGGER.info("¡Empanadaland 1.1.0 cargado! Buen provecho.");
 	}
 
-	/** Espuelas: Velocidad I. Conjunto completo de huaso: Resistencia I + Velocidad II. */
+	/** Espuelas: Velocidad I. Conjunto completo de huaso (4 piezas): Resistencia I + Velocidad II. */
 	private static void applyHuasoBonuses(ServerPlayer p) {
 		boolean head = p.getItemBySlot(EquipmentSlot.HEAD).is(ModItems.CHUPALLA);
 		boolean chest = p.getItemBySlot(EquipmentSlot.CHEST).is(ModItems.MANTA_HUASO);
+		boolean legs = p.getItemBySlot(EquipmentSlot.LEGS).is(ModItems.PANTALON_HUASO);
 		boolean feet = p.getItemBySlot(EquipmentSlot.FEET).is(ModItems.ESPUELAS);
-		if (head && chest && feet) {
+		if (head && chest && legs && feet) {
 			p.addEffect(new MobEffectInstance(MobEffects.SPEED, 60, 1, true, false, false));
 			p.addEffect(new MobEffectInstance(MobEffects.RESISTANCE, 60, 0, true, false, false));
 		} else if (feet) {

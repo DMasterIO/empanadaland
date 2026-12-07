@@ -142,7 +142,7 @@ const eq = (p, slot) => p.getComponent("minecraft:equippable")?.getEquipment(slo
 system.runInterval(() => {
   for (const p of world.getAllPlayers()) {
     const feet = eq(p, EquipmentSlot.Feet) === "empanadaland:espuelas";
-    const full = eq(p, EquipmentSlot.Head) === "empanadaland:chupalla" && eq(p, EquipmentSlot.Chest) === "empanadaland:manta_huaso" && feet;
+    const full = eq(p, EquipmentSlot.Head) === "empanadaland:chupalla" && eq(p, EquipmentSlot.Chest) === "empanadaland:manta_huaso" && eq(p, EquipmentSlot.Legs) === "empanadaland:pantalon_huaso" && feet;
     if (full) {
       p.addEffect("speed", 60, { amplifier: 1, showParticles: false });
       p.addEffect("resistance", 60, { amplifier: 0, showParticles: false });

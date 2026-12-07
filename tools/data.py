@@ -40,6 +40,7 @@ DRINKS = [
 ARMOR = [
     ("chupalla", "Chupalla", "Chupalla", "HELMET", "head", 2, 110),
     ("manta_huaso", "Manta de huaso", "Huaso Blanket", "CHESTPLATE", "chest", 6, 160),
+    ("pantalon_huaso", "Pantalón de huaso", "Huaso Trousers", "LEGGINGS", "legs", 4, 150),
     ("espuelas", "Espuelas", "Spurs", "BOOTS", "feet", 2, 130),
 ]
 BLOCKS = [
@@ -52,7 +53,7 @@ CREATIVE_TAB = ("Empanadaland", "Empanadaland")
 EFFECT_ES = {"regeneration": "Regeneración", "absorption": "Absorción", "saturation": "Saturación",
              "speed": "Velocidad", "jump_boost": "Salto mejorado", "nausea": "Náusea",
              "strength": "Fuerza", "resistance": "Resistencia"}
-SET_BONUS_ES = "Conjunto completo: Resistencia I y Velocidad II mientras lo llevas puesto. Las Espuelas dan Velocidad I por sí solas."
+SET_BONUS_ES = "Conjunto completo (chupalla, manta, pantalón y espuelas): Resistencia I y Velocidad II mientras lo llevas puesto. Las Espuelas dan Velocidad I por sí solas."
 
 # Recetas neutrales. tipo: shapeless | shaped | smelting
 # ingredientes con "#wool" = cualquier lana
@@ -89,6 +90,7 @@ RECIPES = [
     # armadura
     sh("chupalla", ["WWW", "WLW"], {"W": V("wheat"), "L": V("leather")}, M("chupalla")),
     sh("manta_huaso", ["W W", "WLW", "WLW"], {"W": "#wool", "L": V("leather")}, M("manta_huaso")),
+    sh("pantalon_huaso", ["LLL", "W W", "W W"], {"L": V("leather"), "W": "#wool"}, M("pantalon_huaso")),
     sh("espuelas", ["L L", "I I"], {"L": V("leather"), "I": V("iron_ingot")}, M("espuelas")),
     # bloques
     sh("bandera_chile", ["BWW", "BRR", "S  "], {"B": V("blue_wool"), "W": V("white_wool"), "R": V("red_wool"), "S": V("stick")}, M("bandera_chile")),
@@ -99,7 +101,7 @@ RECIPES = [
 # Loot de cofres (Java): (item, peso). Bloques y comidas.
 LOOT_ITEMS = [("empanada_pino", 8), ("empanada_queso", 8), ("anticucho", 5), ("sopaipilla_pebre", 5),
               ("pastel_choclo", 2), ("harina", 6), ("botella_pisco", 3), ("botella_vino_tinto", 3),
-              ("chupalla", 2), ("manta_huaso", 1), ("espuelas", 2),
+              ("chupalla", 2), ("manta_huaso", 1), ("pantalon_huaso", 1), ("espuelas", 2),
               ("bandera_chile", 4), ("guirnalda_dieciochera", 5), ("parrilla", 2)]
 
 # Modelos de bloque: elementos (from,to en 0..16), textura por elemento, caras con uv completo
