@@ -98,29 +98,36 @@ Dentro de la zona:
 - **hostiles**: los monstruos hostiles se eliminan sin botín; los pasivos no se tocan.
 - **danio**: los jugadores no reciben daño (PvP, caídas, fuego, lava; el vacío y `/kill` siguen funcionando) y los jugadores no pueden golpear mobs pasivos.
 
-**Java (Fabric)** – requiere nivel de operador:
+### Cómo usarla (Java / Fabric)
+
+Hay que ser operador (nivel 2 o más). Escribe en el chat del juego:
+
+1. **Crear la zona**, de una de estas dos formas:
+   - Rápida: párate en el centro de tu spawn y escribe `/zonaspawn aqui spawn 30`. Crea la zona `spawn` con 30 bloques hacia cada lado (también arriba y abajo). Cambia el 30 por el radio que necesites.
+   - Con esquinas exactas: `/zonaspawn crear spawn 100 60 100 140 90 140`. Son las coordenadas X Y Z de dos esquinas opuestas; puedes usar `~ ~ ~` para tu posición.
+2. Listo: la zona funciona sola desde ese momento.
+3. **Ajustar opciones** (opcional): `/zonaspawn opcion spawn danio false` (opciones: `aventura`, `hostiles`, `danio`; valores `true` o `false`).
+4. **Revisar o borrar**: `/zonaspawn lista` muestra las zonas; `/zonaspawn eliminar spawn` borra la zona.
+
+Para probarla usa una cuenta que no sea operador, porque los operadores no cambian de modo. Las zonas se guardan en `<mundo>/empanadaland_zonas.json`.
+
+### Bedrock
+
+Mismo comportamiento con `/scriptevent` (solo operadores):
 
 ```
-/zonaspawn crear <nombre> <x1 y1 z1> <x2 y2 z2>
-/zonaspawn aqui <nombre> <radio>              # cubo centrado en ti
-/zonaspawn lista
-/zonaspawn opcion <nombre> <aventura|hostiles|danio> <true|false>
-/zonaspawn eliminar <nombre>
-```
-
-Se guarda en `<mundo>/empanadaland_zonas.json`.
-
-**Bedrock** – mismo comportamiento con `/scriptevent` (solo operadores):
-
-```
-/scriptevent empanadaland:zona crear <nombre> <x1> <y1> <z1> <x2> <y2> <z2>
-/scriptevent empanadaland:zona aqui <nombre> <radio>
+/scriptevent empanadaland:zona aqui spawn 30
+/scriptevent empanadaland:zona crear spawn x1 y1 z1 x2 y2 z2
 /scriptevent empanadaland:zona lista
-/scriptevent empanadaland:zona opcion <nombre> <aventura|hostiles|danio> <true|false>
-/scriptevent empanadaland:zona eliminar <nombre>
+/scriptevent empanadaland:zona opcion spawn danio false
+/scriptevent empanadaland:zona eliminar spawn
 ```
 
-Limitaciones: no se evitan explosiones ni propagación de fuego provocadas por fuentes externas (los creepers hostiles sí se eliminan y en aventura nadie puede colocar TNT, lava ni fuego). En Bedrock la protección de daño usa Resistencia máxima en lugar de cancelar el evento.
+En Bedrock las coordenadas deben ser números (no se acepta `~`).
+
+### Limitaciones
+
+No se evitan explosiones ni propagación de fuego provocadas por fuentes externas (los creepers hostiles sí se eliminan y en aventura nadie puede colocar TNT, lava ni fuego). En Bedrock la protección de daño usa Resistencia máxima en lugar de cancelar el evento.
 
 ## Comandos `/give`
 ```
