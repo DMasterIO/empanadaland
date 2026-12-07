@@ -1,6 +1,5 @@
 package cl.empanadaland.block;
 
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.Direction;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.block.Block;
@@ -37,7 +36,4 @@ public abstract class FacingDecorBlock extends Block {
 	protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
 		builder.add(FACING);
 	}
-
-	@Override
-	protected abstract MapCodec<? extends Block> codec();
 }

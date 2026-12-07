@@ -17,7 +17,7 @@ public final class ModTabs {
 	private ModTabs() {}
 
 	public static void initialize() {
-		CreativeModeTab tab = CreativeModeTab.builder()
+		CreativeModeTab tab = CreativeModeTab.builder(CreativeModeTab.Row.TOP, 0)
 				.title(Component.translatable("itemGroup.empanadaland.main"))
 				.icon(() -> new ItemStack(ModItems.EMPANADA_PINO))
 				.displayItems((params, out) -> {
