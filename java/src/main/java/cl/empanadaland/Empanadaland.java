@@ -8,6 +8,7 @@ import cl.empanadaland.loot.ModLoot;
 import cl.empanadaland.event.EventCommands;
 import cl.empanadaland.event.GiftHunt;
 import cl.empanadaland.event.RaceManager;
+import cl.empanadaland.event.SurfRace;
 import cl.empanadaland.season.SeasonCondition;
 import cl.empanadaland.season.Seasons;
 import cl.empanadaland.spawn.SpawnZones;
@@ -53,6 +54,7 @@ public class Empanadaland implements ModInitializer {
 		ServerTickEvents.END_SERVER_TICK.register(server -> {
 			int tick = server.getTickCount();
 			RaceManager.tick(server);
+			SurfRace.tick(server);
 			GiftHunt.tick(server);
 			if (tick % 1200 == 0) checkSeasonChange(server);
 			if (tick % 20 != 0) return;

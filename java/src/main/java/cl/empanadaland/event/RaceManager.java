@@ -2,19 +2,11 @@ package cl.empanadaland.event;
 
 import cl.empanadaland.Empanadaland;
 import cl.empanadaland.item.ModItems;
-import com.google.gson.Gson;
-import com.google.gson.JsonObject;
-import com.google.gson.JsonParser;
-import java.io.IOException;
-import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
-import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
-import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -46,7 +38,6 @@ public final class RaceManager {
 		Racer(UUID id, String name) { this.id = id; this.name = name; }
 	}
 
-	private static final Path FILE = FabricLoader.getInstance().getGameDir().resolve("empanadaland_eventos.json");
 	private static final int COUNTDOWN_TICKS = 100;        // 5 s
 	private static final int MAX_RACE_TICKS = 20 * 240;    // 4 min
 
@@ -62,31 +53,13 @@ public final class RaceManager {
 	// ---------- hipódromo (persistencia) ----------
 
 	public static void load() {
-		if (!Files.exists(FILE)) return;
-		try {
-			JsonObject o = JsonParser.parseString(Files.readString(FILE, StandardCharsets.UTF_8)).getAsJsonObject().getAsJsonObject("hipodromo");
-			track = new Track(o.get("dimension").getAsString(), new BlockPos(o.get("x").getAsInt(), o.get("y").getAsInt(), o.get("z").getAsInt()),
-					Direction.valueOf(o.get("direccion").getAsString()));
-		} catch (Exception e) {
-			Empanadaland.LOGGER.warn("No se pudo leer {}: {}", FILE, e.toString());
-		}
+		EventStore.Place p = EventStore.load("hipodromo");
+		if (p != null) track = new Track(p.dimension(), p.start(), p.forward());
 	}
 
 	public static void setTrack(Track t) {
 		track = t;
-		JsonObject o = new JsonObject();
-		o.addProperty("dimension", t.dimension());
-		o.addProperty("x", t.start().getX());
-		o.addProperty("y", t.start().getY());
-		o.addProperty("z", t.start().getZ());
-		o.addProperty("direccion", t.forward().name());
-		JsonObject root = new JsonObject();
-		root.add("hipodromo", o);
-		try {
-			Files.writeString(FILE, new Gson().toJson(root), StandardCharsets.UTF_8);
-		} catch (IOException e) {
-			Empanadaland.LOGGER.warn("No se pudo guardar {}: {}", FILE, e.toString());
-		}
+		EventStore.save("hipodromo", new EventStore.Place(t.dimension(), t.start(), t.forward()));
 		reset();
 	}
 

@@ -16,6 +16,8 @@ import net.minecraft.server.permissions.PermissionLevel;
 
 /**
  * /evento construir hipodromo        (admin) construye el hipódromo donde estás, hacia donde miras
+ * /evento construir playa        (admin) playa con bahía, quitasoles y boyas (mar a tu derecha)
+ * /evento surf abrir|iniciar|cancelar (admin) · inscribirse|salir|estado (todos)
  * /evento construir plaza_navidena  (admin) plaza con gran árbol, regalos y estufas
  * /evento navidad regalos <n> [radio]  (admin) búsqueda de regalos; pista|estado (todos); cancelar (admin)
  * /evento carrera abrir|iniciar|cancelar   (admin)
@@ -29,6 +31,7 @@ public final class EventCommands {
 
 	public static void register() {
 		RaceManager.load();
+		SurfRace.load();
 		CommandRegistrationCallback.EVENT.register((dispatcher, buildContext, selection) -> registerAll(dispatcher));
 	}
 
@@ -36,7 +39,29 @@ public final class EventCommands {
 		d.register(Commands.literal("evento")
 				.then(Commands.literal("construir").requires(ADMIN)
 						.then(Commands.literal("hipodromo").executes(EventCommands::buildTrack))
-						.then(Commands.literal("plaza_navidena").executes(EventCommands::buildPlaza)))
+						.then(Commands.literal("plaza_navidena").executes(EventCommands::buildPlaza))
+						.then(Commands.literal("playa").executes(EventCommands::buildBeach)))
+				.then(Commands.literal("surf")
+						.then(Commands.literal("abrir").requires(ADMIN).executes(c -> result(c, SurfRace.open(c.getSource().getServer()), "Inscripciones abiertas.")))
+						.then(Commands.literal("iniciar").requires(ADMIN).executes(c -> result(c, SurfRace.start(c.getSource().getServer()), "Cuenta regresiva iniciada.")))
+						.then(Commands.literal("cancelar").requires(ADMIN).executes(c -> {
+							SurfRace.cancel(c.getSource().getServer());
+							return 1;
+						}))
+						.then(Commands.literal("inscribirse").executes(c -> {
+							ServerPlayer p = c.getSource().getPlayerOrException();
+							return result(c, SurfRace.join(p), "¡Inscrito! Ponte en la partida con la tabla de surf en la mano.");
+						}))
+						.then(Commands.literal("salir").executes(c -> {
+							ServerPlayer p = c.getSource().getPlayerOrException();
+							return result(c, SurfRace.leave(p), "Saliste de la carrera.");
+						}))
+						.then(Commands.literal("estado").executes(c -> {
+							String msg = "Surf: " + SurfRace.state() + " · inscritos: " + SurfRace.racerCount()
+									+ (SurfRace.track() == null ? " · sin playa construida" : "");
+							c.getSource().sendSuccess(() -> Component.literal(msg), false);
+							return 1;
+						})))
 				.then(Commands.literal("navidad")
 						.then(Commands.literal("regalos").requires(ADMIN)
 								.then(Commands.argument("cantidad", IntegerArgumentType.integer(1, 100))
@@ -92,6 +117,18 @@ public final class EventCommands {
 	private static int hunt(CommandContext<CommandSourceStack> c, int count, int radius) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
 		ServerPlayer p = c.getSource().getPlayerOrException();
 		return result(c, GiftHunt.start(c.getSource().getLevel(), p.blockPosition(), count, radius), "Regalos escondidos.");
+	}
+
+	private static int buildBeach(CommandContext<CommandSourceStack> c) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+		CommandSourceStack src = c.getSource();
+		ServerPlayer p = src.getPlayerOrException();
+		BlockPos ground = p.blockPosition().below();
+		var dir = p.getDirection();
+		Playa.build(src.getLevel(), ground, dir);
+		SurfRace.setTrack(new SurfRace.Track(src.getLevel().dimension().toString(), ground, dir));
+		src.sendSuccess(() -> Component.literal("Playa construida: la costa sigue hacia " + dir.getName()
+				+ " y el mar queda a tu derecha. Abre inscripciones con /evento surf abrir."), true);
+		return 1;
 	}
 
 	private static int buildPlaza(CommandContext<CommandSourceStack> c) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
