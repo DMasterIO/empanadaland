@@ -1,0 +1,52 @@
+name: Probar en exaroton
+
+on:
+  workflow_dispatch:
+    inputs:
+      install_software:
+        description: Instalar Fabric 26.3 en el servidor si no lo tiene
+        type: boolean
+        default: false
+      keep_running:
+        description: Dejar el servidor encendido al terminar
+        type: boolean
+        default: false
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+concurrency: exaroton
+
+jobs:
+  probar:
+    name: Subir mod y verificar carga
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 25
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Compilar
+        working-directory: java
+        run: chmod +x gradlew && ./gradlew build --no-daemon
+      - name: Desplegar y verificar
+        env:
+          EXAROTON_API_KEY: ${{ secrets.EXAROTON_API_KEY }}
+          EXAROTON_SERVER_ID: ${{ secrets.EXAROTON_SERVER_ID }}
+          INSTALL_SOFTWARE: ${{ inputs.install_software }}
+          KEEP_RUNNING: ${{ inputs.keep_running }}
+        run: |
+          MC=$(grep '^minecraft_version=' java/gradle.properties | cut -d= -f2)
+          FAPI=$(grep '^fabric_api_version=' java/gradle.properties | cut -d= -f2)
+          JAR=$(ls java/build/libs/*.jar | grep -v sources | head -1)
+          .github/scripts/exaroton.sh "$JAR" "$MC" "$FAPI"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: exaroton-server-log
+          path: server.log
+          if-no-files-found: ignore
