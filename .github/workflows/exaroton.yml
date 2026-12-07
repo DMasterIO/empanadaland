@@ -35,7 +35,7 @@ jobs:
         run: chmod +x gradlew && ./gradlew build --no-daemon
       - name: Desplegar y verificar
         env:
-          EXAROTON_API_KEY: ${{ secrets.EXAROTON_API_KEY }}
+          EXAROTON_API_KEY: ${{ secrets.EXAROTON_TOKEN }}
           EXAROTON_SERVER_ID: ${{ secrets.EXAROTON_SERVER_ID }}
           INSTALL_SOFTWARE: ${{ inputs.install_software }}
           KEEP_RUNNING: ${{ inputs.keep_running }}

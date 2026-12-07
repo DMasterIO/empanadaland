@@ -7,7 +7,7 @@ JAR="$1"; MC="$2"; FAPI="$3"
 API="https://api.exaroton.com/v1"
 SERVER_NAME="${SERVER_NAME:-empanadaland}"
 SUMMARY="${GITHUB_STEP_SUMMARY:-/dev/stdout}"
-: "${EXAROTON_API_KEY:?Falta el secreto EXAROTON_API_KEY}"
+: "${EXAROTON_API_KEY:?Falta el secreto EXAROTON_TOKEN}"
 echo "::add-mask::$EXAROTON_API_KEY"
 
 api() { # metodo ruta [args curl...]
