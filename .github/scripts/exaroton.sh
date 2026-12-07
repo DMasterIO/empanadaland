@@ -45,12 +45,9 @@ if ! echo "$SW" | grep -qi fabric || ! echo "$SW" | grep -q "$MC"; then
   fi
 fi
 
-# 3. Fabric API desde Modrinth
-FAPI_URL=$(curl -sS -A "empanadaland-ci" -G "https://api.modrinth.com/v2/project/fabric-api/version" \
-  --data-urlencode "game_versions=[\"$MC\"]" --data-urlencode 'loaders=["fabric"]' \
-  | jq -r --arg v "$FAPI" '[.[] | select(.version_number==$v)][0].files[0].url // empty')
-[ -n "$FAPI_URL" ] || fail "No encontré Fabric API $FAPI para $MC en Modrinth."
-curl -sSL -A "empanadaland-ci" -o fabric-api.jar "$FAPI_URL"
+# 3. Fabric API desde el Maven oficial de Fabric
+FAPI_URL="https://maven.fabricmc.net/net/fabricmc/fabric-api/fabric-api/${FAPI//+/%2B}/fabric-api-${FAPI//+/%2B}.jar"
+curl -sSL --fail-with-body -A "empanadaland-ci" -o fabric-api.jar "$FAPI_URL" || fail "No pude descargar Fabric API $FAPI ($FAPI_URL)."
 
 # 4. Detener, subir mods
 S=$(status)
