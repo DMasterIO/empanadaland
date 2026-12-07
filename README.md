@@ -133,6 +133,22 @@ Cultivos de todo el año (no dependen de temporada). `semillas_tomate` y `semill
 /scriptevent empanadaland:temporada navidad on      (on | off | auto)
 ```
 
+## Eventos (solo Java, nuevo)
+Sistema de eventos de temporada con estructuras prearmadas. Primer evento: **carrera de caballos de Fiestas Patrias**.
+
+| Comando | Quién | Qué hace |
+|---|---|---|
+| `/evento construir hipodromo` | operadores | Construye el hipódromo donde estás parado y hacia donde miras: aplana el terreno, pista de 64 bloques, partida y meta con arco, baranda, tribuna techada, banderas de Chile y guirnaldas |
+| `/evento carrera abrir` | operadores | Abre inscripciones (aviso a todo el servidor) |
+| `/evento carrera inscribirse` / `salir` | todos | Se inscribe o sale de la carrera |
+| `/evento carrera iniciar` | operadores | Cuenta regresiva de 5 s y largada |
+| `/evento carrera cancelar` | operadores | Cancela la carrera |
+| `/evento carrera estado` | todos | Estado de la carrera |
+
+Reglas: hay que cruzar la meta **montado** (caballo, burro, mula o camello), por la pista y habiendo pasado la mitad. Se anuncian posiciones y tiempos. Premios: 1º, 2º y 3º reciben pasteles de choclo, empanadas de pino y esmeraldas; todos los que llegan reciben empanadas de queso. La carrera termina cuando llegan todos o a los 4 minutos. La ubicación del hipódromo se guarda en `empanadaland_eventos.json` (en la carpeta del servidor).
+
+Limitaciones: la construcción reemplaza todo en su área (≈ 80×26×10 bloques), no se puede deshacer (haz copia del mundo); la largada no impide la salida falsa; solo hay un hipódromo activo (construir otro reemplaza al anterior); no existe en Bedrock.
+
 ## Comandos `/give`
 ```
 /give @s empanadaland:harina
