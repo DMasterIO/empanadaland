@@ -1,0 +1,35 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "empanadaland:melvin"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "ingredients": [
+      {
+        "item": "minecraft:melon_slice"
+      },
+      {
+        "item": "minecraft:melon_slice"
+      },
+      {
+        "item": "minecraft:melon_slice"
+      },
+      {
+        "item": "empanadaland:botella_vino_blanco"
+      },
+      {
+        "item": "minecraft:sugar"
+      },
+      {
+        "item": "minecraft:ice"
+      }
+    ],
+    "result": {
+      "item": "empanadaland:melvin",
+      "count": 1
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "empanadaland:tomate"
+  ],
+  "result": {
+    "id": "empanadaland:semillas_tomate",
+    "count": 2
+  }
+}

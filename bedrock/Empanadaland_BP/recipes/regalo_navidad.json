@@ -1,0 +1,31 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "empanadaland:regalo_navidad"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "RWR",
+      "WOW",
+      "RWR"
+    ],
+    "key": {
+      "R": {
+        "item": "minecraft:red_wool"
+      },
+      "W": {
+        "item": "minecraft:white_wool"
+      },
+      "O": {
+        "item": "empanadaland:ornamento_navidad"
+      }
+    },
+    "result": {
+      "item": "empanadaland:regalo_navidad",
+      "count": 1
+    }
+  }
+}

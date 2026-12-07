@@ -1,0 +1,55 @@
+{
+  "_ayuda": "Fechas MM-DD (hemisferio sur). Si inicio es posterior a fin, el rango cruza el fin de año. modo: auto (por fecha), on (siempre activa) u off (nunca). restringir: true = las recetas, el botín y los bloques de la temporada solo existen mientras está activa.",
+  "zonaHoraria": "America/Santiago",
+  "recargarAutomaticamente": true,
+  "temporadas": {
+    "dieciocho": {
+      "nombre": "Fiestas Patrias",
+      "inicio": "09-10",
+      "fin": "09-25",
+      "modo": "auto",
+      "restringir": false,
+      "saludo": "¡Felices Fiestas Patrias! ¡Viva Chile!"
+    },
+    "vendimia": {
+      "nombre": "Vendimia (otoño)",
+      "inicio": "03-15",
+      "fin": "05-31",
+      "modo": "auto",
+      "restringir": true,
+      "saludo": "¡Es temporada de vendimia! Calzones rotos y mosto de uva."
+    },
+    "invierno": {
+      "nombre": "Invierno",
+      "inicio": "06-01",
+      "fin": "08-31",
+      "modo": "auto",
+      "restringir": true,
+      "saludo": "¡Llegó el invierno! Sopaipillas pasadas, cazuela y la estufa a parafina."
+    },
+    "navidad": {
+      "nombre": "Navidad",
+      "inicio": "12-01",
+      "fin": "01-06",
+      "modo": "auto",
+      "restringir": true,
+      "saludo": "¡Feliz Navidad! Pan de pascua, cola de mono y el árbol te esperan."
+    },
+    "verano": {
+      "nombre": "Verano",
+      "inicio": "12-15",
+      "fin": "03-14",
+      "modo": "auto",
+      "restringir": true,
+      "saludo": "¡Es verano! Melvin, humitas, tablas de surf y quitasoles."
+    },
+    "anonuevo": {
+      "nombre": "Año Nuevo",
+      "inicio": "12-28",
+      "fin": "01-05",
+      "modo": "auto",
+      "restringir": true,
+      "saludo": "¡Feliz Año Nuevo! Lentejas, doce uvas y champaña para brindar."
+    }
+  }
+}

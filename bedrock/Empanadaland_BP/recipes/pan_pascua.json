@@ -1,0 +1,32 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "empanadaland:pan_pascua"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "ingredients": [
+      {
+        "item": "empanadaland:harina"
+      },
+      {
+        "item": "empanadaland:harina"
+      },
+      {
+        "item": "minecraft:honey_bottle"
+      },
+      {
+        "item": "minecraft:sugar"
+      },
+      {
+        "item": "minecraft:apple"
+      }
+    ],
+    "result": {
+      "item": "empanadaland:pan_pascua",
+      "count": 2
+    }
+  }
+}

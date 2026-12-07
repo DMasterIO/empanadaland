@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "empanadaland:botella_pisco",
+    "minecraft:milk_bucket",
+    "minecraft:cocoa_beans",
+    "minecraft:sugar"
+  ],
+  "result": {
+    "id": "empanadaland:cola_mono",
+    "count": 1
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "empanadaland:season_active",
+      "season": "navidad"
+    }
+  ]
+}

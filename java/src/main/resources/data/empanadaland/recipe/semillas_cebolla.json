@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "empanadaland:cebolla"
+  ],
+  "result": {
+    "id": "empanadaland:semillas_cebolla",
+    "count": 2
+  }
+}

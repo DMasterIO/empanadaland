@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " O ",
+    "SSS",
+    " L "
+  ],
+  "key": {
+    "O": "empanadaland:ornamento_navidad",
+    "S": "minecraft:spruce_leaves",
+    "L": "minecraft:spruce_log"
+  },
+  "result": {
+    "id": "empanadaland:arbol_navidad",
+    "count": 1
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "empanadaland:season_active",
+      "season": "navidad"
+    }
+  ]
+}

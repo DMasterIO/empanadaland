@@ -1,0 +1,28 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "empanadaland:tabla_surf"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "B",
+      "P",
+      "P"
+    ],
+    "key": {
+      "B": {
+        "item": "minecraft:blue_dye"
+      },
+      "P": {
+        "item": "minecraft:birch_planks"
+      }
+    },
+    "result": {
+      "item": "empanadaland:tabla_surf",
+      "count": 1
+    }
+  }
+}

@@ -1,0 +1,131 @@
+{
+  "format_version": "1.21.100",
+  "minecraft:block": {
+    "description": {
+      "identifier": "empanadaland:arbol_navidad",
+      "menu_category": {
+        "category": "construction",
+        "group": "itemGroup.name.decoration"
+      },
+      "traits": {
+        "minecraft:placement_direction": {
+          "enabled_states": [
+            "minecraft:cardinal_direction"
+          ]
+        }
+      }
+    },
+    "components": {
+      "minecraft:geometry": "geometry.empanadaland_arbol_navidad",
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "empanadaland_arbol_tronco",
+          "render_method": "alpha_test"
+        },
+        "tronco": {
+          "texture": "empanadaland_arbol_tronco",
+          "render_method": "alpha_test"
+        },
+        "hojas": {
+          "texture": "empanadaland_arbol_hojas",
+          "render_method": "alpha_test"
+        },
+        "estrella": {
+          "texture": "empanadaland_arbol_estrella",
+          "render_method": "alpha_test"
+        },
+        "adorno_rojo": {
+          "texture": "empanadaland_arbol_adorno_rojo",
+          "render_method": "alpha_test"
+        },
+        "adorno_dorado": {
+          "texture": "empanadaland_arbol_adorno_dorado",
+          "render_method": "alpha_test"
+        }
+      },
+      "minecraft:selection_box": {
+        "origin": [
+          -6.2,
+          0,
+          -6.2
+        ],
+        "size": [
+          11.7,
+          16,
+          11.7
+        ]
+      },
+      "minecraft:collision_box": {
+        "origin": [
+          -6.2,
+          0,
+          -6.2
+        ],
+        "size": [
+          11.7,
+          16,
+          11.7
+        ]
+      },
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 0.5
+      },
+      "minecraft:destructible_by_explosion": {
+        "explosion_resistance": 3.0
+      },
+      "minecraft:loot": "loot_tables/blocks/arbol_navidad.json",
+      "minecraft:display_name": "tile.empanadaland:arbol_navidad.name",
+      "minecraft:light_emission": 8
+    },
+    "permutations": [
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'north'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              180,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'east'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'south'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'west'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              270,
+              0
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

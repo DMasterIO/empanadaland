@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:paper",
+    "minecraft:red_dye",
+    "minecraft:blue_dye",
+    "minecraft:gunpowder"
+  ],
+  "result": {
+    "id": "empanadaland:cotillon",
+    "count": 2
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "empanadaland:season_active",
+      "season": "anonuevo"
+    }
+  ]
+}

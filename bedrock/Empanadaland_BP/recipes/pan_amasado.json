@@ -1,0 +1,14 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_furnace": {
+    "description": {
+      "identifier": "empanadaland:pan_amasado"
+    },
+    "tags": [
+      "furnace",
+      "smoker"
+    ],
+    "input": "empanadaland:masa_empanada",
+    "output": "empanadaland:pan_amasado"
+  }
+}

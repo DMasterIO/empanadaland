@@ -1,0 +1,24 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "empanadaland:traje_bano"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      "BBB",
+      "B B"
+    ],
+    "key": {
+      "B": {
+        "item": "minecraft:blue_wool"
+      }
+    },
+    "result": {
+      "item": "empanadaland:traje_bano",
+      "count": 1
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "age=0": {
+      "model": "empanadaland:block/cultivo_tomate_stage0"
+    },
+    "age=1": {
+      "model": "empanadaland:block/cultivo_tomate_stage0"
+    },
+    "age=2": {
+      "model": "empanadaland:block/cultivo_tomate_stage1"
+    },
+    "age=3": {
+      "model": "empanadaland:block/cultivo_tomate_stage1"
+    },
+    "age=4": {
+      "model": "empanadaland:block/cultivo_tomate_stage2"
+    },
+    "age=5": {
+      "model": "empanadaland:block/cultivo_tomate_stage2"
+    },
+    "age=6": {
+      "model": "empanadaland:block/cultivo_tomate_stage2"
+    },
+    "age=7": {
+      "model": "empanadaland:block/cultivo_tomate_stage3"
+    }
+  }
+}

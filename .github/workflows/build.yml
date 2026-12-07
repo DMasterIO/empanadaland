@@ -29,7 +29,7 @@ jobs:
         run: |
           mkdir -p run && echo "eula=true" > run/eula.txt
           (sleep 45; echo stop) | timeout 300 ./gradlew runServer --no-daemon 2>&1 | tee server.log
-          grep -E "Empanadaland 1.1.0 cargado" server.log
+          grep -E "Empanadaland 1.2.0 cargado" server.log
           ! grep -vE "server.properties|NoSuchFileException|UnixException|^\s+at " server.log | grep -E "Couldn't parse|Failed to load|Parsing error|Error loading|Exception"
       - uses: actions/upload-artifact@v4
         with:
@@ -54,13 +54,13 @@ jobs:
       - name: Empaquetar .mcaddon
         run: |
           cd bedrock
-          zip -r ../Empanadaland-1.1.0.mcaddon Empanadaland_BP Empanadaland_RP
+          zip -r ../Empanadaland-1.2.0.mcaddon Empanadaland_BP Empanadaland_RP
       - uses: actions/upload-artifact@v4
         with:
           name: empanadaland-bedrock-mcaddon
-          path: Empanadaland-1.1.0.mcaddon
+          path: Empanadaland-1.2.0.mcaddon
       - name: Adjuntar al release
         if: github.event_name == 'release'
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release upload "${{ github.event.release.tag_name }}" Empanadaland-1.1.0.mcaddon --clobber
+        run: gh release upload "${{ github.event.release.tag_name }}" Empanadaland-1.2.0.mcaddon --clobber

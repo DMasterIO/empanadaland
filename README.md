@@ -1,6 +1,6 @@
-# 🥟 Empanadaland 1.1.0
+# 🥟 Empanadaland 1.2.0
 
-Mod / add-on chileno para **Minecraft Java (Fabric)** y **Minecraft Bedrock**: cadena de crafteo, comidas típicas, tragos dieciocheros, equipamiento de huaso y bloques ornamentales.
+Mod / add-on chileno para **Minecraft Java (Fabric)** y **Minecraft Bedrock**: cadena de crafteo, comidas típicas, tragos dieciocheros, equipamiento de huaso, bloques ornamentales y **temporadas chilenas** (Navidad, verano, invierno y vendimia) que se activan por fechas.
 
 > Catálogo visual autocontenido: [`CATALOGO.md`](CATALOGO.md)
 
@@ -25,9 +25,9 @@ tools/                 Generador Python (texturas 16x16 por código + todos los 
 
 ## Instalación
 
-**Java (Fabric)**: instala Fabric Loader para 26.3, copia `empanadaland-1.1.0.jar` y *Fabric API* a la carpeta `mods/`. Requiere Java 25.
+**Java (Fabric)**: instala Fabric Loader para 26.3, copia `empanadaland-1.2.0.jar` y *Fabric API* a la carpeta `mods/`. Requiere Java 25.
 
-**Bedrock**: abre `Empanadaland-1.1.0.mcaddon` (doble clic) para importarlo. Al crear el mundo activa ambos packs (BP y RP) y habilita **Beta APIs** si tu versión aún lo pide para `@minecraft/server`.
+**Bedrock**: abre `Empanadaland-1.2.0.mcaddon` (doble clic) para importarlo. Al crear el mundo activa ambos packs (BP y RP) y habilita **Beta APIs** si tu versión aún lo pide para `@minecraft/server`.
 
 ## Contenido
 
@@ -89,6 +89,50 @@ Cadena: trigo → **harina** → **masa de empanada** / **masa de sopaipilla** (
 
 Aparecen en cofres de aldeas, puestos de saqueadores, minas abandonadas, mazmorras, mansiones, naufragios y tesoros enterrados (Java). La parrilla emite luz, humo y brasas.
 
+### 6. Temporadas chilenas (nuevo en 1.2.0)
+Cada temporada trae su idiosincrasia chilena y se activa por rango de fechas (hemisferio sur). Las fechas por defecto se pueden cambiar (ver «Configurar las temporadas»).
+
+| Temporada | ID | Fechas por defecto | Contenido |
+|---|---|---|---|
+| Fiestas Patrias | `dieciocho` | 10/09 → 25/09 | El contenido base de 1.1.0 (nunca se restringe) y el **volantín** (en la mano con cielo despejado: Caída lenta) |
+| Vendimia (otoño) | `vendimia` | 15/03 → 31/05 | Calzones rotos, mosto de uva |
+| Invierno | `invierno` | 01/06 → 31/08 | Sopaipilla pasada, cazuela, pan amasado, chocolate caliente, **estufa a parafina** (bloque, da luz) |
+| Navidad | `navidad` | 01/12 → 06/01 | Pan de pascua, cola de mono, papas duquesas, pavo navideño, ornamento navideño, **árbol de Navidad** y **regalo** (bloques; el regalo se abre al romperlo y suelta comida u ornamentos) |
+| Año Nuevo | `anonuevo` | 28/12 → 05/01 | Cotillón, lentejas, doce uvas, champaña |
+| Verano | `verano` | 15/12 → 14/03 | Melvin (melón con vino), humitas, ensalada chilena, pastel de choclo (ya existente: aparece en el botín de verano), **traje de baño**, **tabla de surf**, **quitasol de playa** (bloque) |
+
+Las temporadas pueden solaparse (en Chile la Navidad cae en pleno verano). Cuando una temporada está activa:
+- Sus recetas están disponibles (Java) y su botín aparece en cofres de aldeas, mazmorras, etc. (Java) o en la tabla `loot_tables/chests/empanadaland_<temporada>.json` (Bedrock).
+- Quien entra al mundo recibe el saludo de la temporada.
+- Verano: el **traje de baño** puesto da Gracia del delfín I en el agua y la **tabla de surf** en la mano da Gracia del delfín II (no es montable; es un bono de nado).
+
+Fuera de temporada: en **Java** las recetas, el botín y las cajas de las temporadas «restringidas» no existen (los ítems ya fabricados siguen funcionando); en **Bedrock** el crafteo no se puede condicionar por fecha, así que se bloquea el **uso** (comer, beber, colocar) de los ítems de temporada con un aviso.
+
+#### Cultivos: tomate y cebolla (nuevo en 1.2.0)
+Cultivos de todo el año (no dependen de temporada). `semillas_tomate` y `semillas_cebolla` se plantan en tierra de cultivo y crecen en 8 etapas; al madurar sueltan 1-3 tomates o cebollas y las semillas. Las semillas se consiguen en los mismos cofres del botín base (o crafteando 1 tomate/cebolla en 2 semillas). Ahora llevan tomate y/o cebolla el **pebre**, el **pino de carne** y la **ensalada chilena** (recetas cambiadas respecto de 1.1.0: en mundos antiguos hay que conseguir semillas en cofres). En Java los cultivos heredan el comportamiento del trigo; la harina de hueso funciona en ambas ediciones.
+
+#### Configurar las temporadas
+**Java:** el primer arranque crea `config/empanadaland-temporadas.json`:
+```json
+{
+  "zonaHoraria": "America/Santiago",
+  "recargarAutomaticamente": true,
+  "temporadas": {
+    "navidad": { "inicio": "12-01", "fin": "01-06", "modo": "auto", "restringir": true }
+  }
+}
+```
+- `inicio`/`fin`: `MM-DD`; si el inicio es posterior al fin el rango cruza el fin de año.
+- `modo`: `auto` (por fecha), `on` (siempre activa) u `off` (nunca). Útil para fijar una temporada en un servidor o probarla.
+- `restringir`: `false` deja el contenido de esa temporada disponible todo el año (solo el botín y el saludo siguen la fecha).
+- El archivo se relee solo al cambiar y, con `recargarAutomaticamente`, el mod ejecuta un `/reload` cuando una temporada empieza o termina (se revisa cada minuto) para actualizar recetas y botín.
+
+**Bedrock:** las fechas están al inicio del bloque «TEMPORADAS CHILENAS» de `scripts/main.js`. En el juego, un operador puede forzarlas:
+```
+/scriptevent empanadaland:temporadas
+/scriptevent empanadaland:temporada navidad on      (on | off | auto)
+```
+
 ## Comandos `/give`
 ```
 /give @s empanadaland:harina
@@ -119,6 +163,35 @@ Aparecen en cofres de aldeas, puestos de saqueadores, minas abandonadas, mazmorr
 /give @s empanadaland:bandera_chile
 /give @s empanadaland:guirnalda_dieciochera
 /give @s empanadaland:parrilla
+/give @s empanadaland:ornamento_navidad
+/give @s empanadaland:tabla_surf
+/give @s empanadaland:pan_pascua
+/give @s empanadaland:papas_duquesas
+/give @s empanadaland:pavo_navideno
+/give @s empanadaland:humitas
+/give @s empanadaland:ensalada_chilena
+/give @s empanadaland:sopaipilla_pasada
+/give @s empanadaland:cazuela
+/give @s empanadaland:pan_amasado
+/give @s empanadaland:calzones_rotos
+/give @s empanadaland:cola_mono
+/give @s empanadaland:melvin
+/give @s empanadaland:chocolate_caliente
+/give @s empanadaland:mosto_uva
+/give @s empanadaland:traje_bano
+/give @s empanadaland:arbol_navidad
+/give @s empanadaland:regalo_navidad
+/give @s empanadaland:quitasol
+/give @s empanadaland:estufa_parafina
+/give @s empanadaland:volantin
+/give @s empanadaland:cotillon
+/give @s empanadaland:lentejas
+/give @s empanadaland:doce_uvas
+/give @s empanadaland:champana
+/give @s empanadaland:tomate
+/give @s empanadaland:cebolla
+/give @s empanadaland:semillas_tomate
+/give @s empanadaland:semillas_cebolla
 ```
 
 ## Compilación
@@ -127,13 +200,13 @@ Aparecen en cofres de aldeas, puestos de saqueadores, minas abandonadas, mazmorr
 ```bash
 cd java
 ./gradlew build          # requiere JDK 25
-# resultado: java/build/libs/empanadaland-1.1.0.jar
+# resultado: java/build/libs/empanadaland-1.2.0.jar
 ./gradlew runClient      # probar en el juego
 ```
 
 ### Bedrock
 ```bash
-cd bedrock && zip -r ../Empanadaland-1.1.0.mcaddon Empanadaland_BP Empanadaland_RP
+cd bedrock && zip -r ../Empanadaland-1.2.0.mcaddon Empanadaland_BP Empanadaland_RP
 ```
 
 ### Regenerar texturas y recursos
@@ -146,6 +219,8 @@ python3 tools/generate.py   # reescribe texturas, JSON de Java y Bedrock y CATAL
 `.github/workflows/build.yml` compila el `.jar` y el `.mcaddon` en cada push/PR y los sube como *Artifacts*; en un *Release* publicado los adjunta al release.
 
 ## Notas y limitaciones honestas
+- **Temporadas (1.2.0):** la tabla de surf no es montable (es un ítem con bono de nado) y el traje de baño solo tiene capa de «pantalón». En Java las recetas/botín se evalúan al cargar los datos: el mod ejecuta `/reload` solo cuando cambia el estado de una temporada (puede notarse un instante en servidores grandes; se desactiva con `recargarAutomaticamente: false`). En Bedrock las recetas no se pueden condicionar por fecha y el bloqueo fuera de temporada actúa sobre el uso; el script de temporadas **no se pudo probar dentro del juego** en este entorno (solo se validó el JSON y la sintaxis). La API `Date` usa la hora del servidor/anfitrión.
+- El melvin usa vino blanco del mod y rodajas de melón. En Bedrock un add-on no puede heredar de un cultivo vanilla: los cultivos se emulan con un estado de crecimiento (0-7), un script de crecimiento y soporte de harina de hueso (equivalente al trigo/zanahoria, pero **sin probar en el juego**). Usan la geometría `minecraft:geometry.cross`.
 - **Java:** el código usa la API de 26.3 (nombres Mojang, `Identifier`, `Item.Properties.food(...)`). El entorno donde se generó el proyecto no tenía acceso a los repositorios de Fabric/Mojang, así que **la compilación debe verificarse en el CI o localmente**; si una firma cambió en 26.x, el error será puntual (ver `java/src/main/java`).
 - **Bedrock:** los efectos de comidas/tragos y el bono del conjunto se aplican con el script (`scripts/main.js`); Bedrock no permite agregar entradas a las tablas de loot de vanilla desde un add-on, por lo que se incluye una tabla propia `loot_tables/chests/empanadaland_despensa.json` (úsala con `/loot insert`, tablas de intercambio o estructuras propias). En Java sí se inyecta en cofres vanilla.
 - Bedrock no tiene idioma *es_CL*: se incluyen `es_MX`/`es_ES`/`en_US`/`en_GB`. Java incluye `es_cl` y `en_us`.

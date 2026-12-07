@@ -143,6 +143,122 @@ ITEMS = {
     "chupalla": hat, "manta_huaso": manta, "pantalon_huaso": trousers, "espuelas": spurs,
 }
 
+def _seg_dist(px, py, x0, y0, x1, y1):
+    dx, dy = x1 - x0, y1 - y0; t = max(0, min(1, ((px - x0) * dx + (py - y0) * dy) / (dx * dx + dy * dy)))
+    return math.hypot(px - (x0 + t * dx), py - (y0 + t * dy))
+def ornament():
+    k = Cv(); k.rect(7, 1, 8, 2, PAL["yellow"]); k.p(7, 0, PAL["yellow"]); k.ell(8, 9, 5.2, 5.2, PAL["red"])
+    k.rect(6, 3, 9, 3, PAL["yellow"]); k.p(6, 7, PAL["white"]); k.p(6, 8, PAL["white"]); k.p(7, 6, PAL["white"])
+    for x, y in [(5, 11), (8, 12), (10, 10), (7, 9)]: k.p(x, y, PAL["yellow"])
+    return k
+def surfboard():
+    k = Cv()
+    for y in range(16):
+        for x in range(16):
+            d = _seg_dist(x + .5, y + .5, 3.5, 12.5, 12.5, 3.5)
+            if d <= 2.3 - (0.0 if d < 1 else 0): k.p(x, y, PAL["blue"])
+            if d <= 0.7: k.p(x, y, PAL["white"])
+    for x, y in [(2, 13), (3, 14), (4, 13)]: k.p(x, y, PAL["dark"])
+    k.p(11, 5, PAL["red"]); k.p(10, 6, PAL["red"]); k.p(5, 11, PAL["red"])
+    return k
+def pan_pascua():
+    k = Cv(); k.ell(8, 9.5, 6.8, 4.6, PAL["orange"]); k.ell(8, 8, 6, 3, c("e8b060"))
+    for x, y in [(4, 7), (7, 6), (10, 7), (12, 9), (6, 9), (9, 9), (5, 11)]: k.p(x, y, [PAL["red"], PAL["green"], PAL["white"]][(x + y) % 3])
+    k.rect(4, 5, 11, 5, PAL["white"]); k.p(3, 6, PAL["white"]); k.p(12, 6, PAL["white"]); return k
+def papas_duquesas():
+    k = Cv(); k.ell(8, 12, 7, 2.5, PAL["white"])
+    for cx in (4.5, 8, 11.5):
+        k.ell(cx, 10, 2.8, 2.6, PAL["yellow"]); k.ell(cx, 7.6, 2.2, 1.9, PAL["yellow"]); k.ell(cx, 5.6, 1.4, 1.3, PAL["yellow"])
+        k.p(int(cx), 5, PAL["orange"]); k.p(int(cx) - 1, 8, PAL["orange"]); k.p(int(cx), 10, c("d8a838"))
+    return k
+def turkey():
+    k = Cv(); k.ell(8, 9, 5.6, 4.6, PAL["brown"]); k.ell(8, 8, 4.4, 3, PAL["orange"])
+    for ang in (0, 1):
+        x = 2 if ang == 0 else 13
+        k.rect(x, 5, x + 1, 9, PAL["orange"]); k.p(x, 10, PAL["white"]); k.p(x + 1, 10, PAL["white"]); k.p(x, 4, PAL["brown"])
+    for x, y in [(6, 7), (9, 8), (7, 10), (10, 6)]: k.p(x, y, PAL["yellow"])
+    k.rect(6, 13, 10, 13, PAL["green"]); return k
+def humita():
+    k = Cv(); k.ell(8, 8.5, 6, 4.2, PAL["green"]); k.ell(8, 8.5, 3.6, 2.2, PAL["cream"])
+    for x, y in [(6, 8), (8, 7), (10, 9), (8, 10)]: k.p(x, y, PAL["yellow"])
+    k.rect(2, 7, 3, 10, PAL["dbrown"]); k.rect(12, 7, 13, 10, PAL["dbrown"]); k.p(1, 8, PAL["green"]); k.p(14, 8, PAL["green"])
+    k.line(4, 5, 12, 12, c("3a7a2a")); return k
+def ensalada():
+    k = bowl(PAL["white"], [(5, 7, PAL["red"]), (7, 6, PAL["red"]), (9, 7, PAL["red"]), (11, 6, PAL["red"]), (6, 8, PAL["green"]), (10, 8, PAL["green"]), (8, 7, PAL["white"])])
+    k.rect(4, 6, 11, 6, PAL["red"]); [k.p(x, 5, PAL["green"]) for x in (5, 8, 10)]; return k
+def sopa_pasada():
+    k = sopaipilla(False); k.ell(8, 8, 5, 5, c("8a4a1a"))
+    for x, y in [(6, 6), (9, 5), (10, 9), (7, 10), (8, 8)]: k.p(x, y, c("c47a2a"))
+    k.p(6, 5, c("e8b060")); k.p(9, 11, c("e8b060")); return k
+def cazuela():
+    k = bowl(c("d88a2a"), [(5, 6, PAL["yellow"]), (8, 7, PAL["cream"]), (10, 6, PAL["green"]), (7, 5, PAL["meat"]), (11, 8, PAL["yellow"]), (6, 8, PAL["green"])])
+    k.rect(11, 3, 12, 4, PAL["yellow"]); k.p(11, 3, PAL["orange"]); k.p(5, 2, PAL["white"]); k.p(7, 1, PAL["white"]); k.p(9, 2, PAL["white"]); return k
+def pan_amasado():
+    k = Cv(); k.ell(8, 9, 6.5, 5, c("d89a4a")); k.ell(8, 8, 5.5, 3.6, c("e8b868"))
+    k.line(5, 6, 11, 10, c("a8662a")); k.line(11, 6, 5, 10, c("a8662a")); k.p(4, 11, c("a8662a")); k.p(12, 11, c("a8662a")); return k
+def calzones():
+    k = Cv()
+    for (x, y) in [(3, 4), (8, 8)]:
+        k.ell(x + 2.5, y + 2.5, 4, 2.2, PAL["orange"]); k.line(x + 1, y + 1, x + 4, y + 4, PAL["brown"]); k.line(x + 1, y + 4, x + 4, y + 1, PAL["brown"])
+        for dx, dy in [(0, 2), (3, 1), (5, 3), (2, 4)]: k.p(x + dx, y + dy, PAL["white"])
+    return k
+def cola_mono_glass(): return glass(c("e8d8b8"), PAL["white"], [(6, 8, PAL["cream"]), (9, 10, PAL["cream"]), (7, 4, PAL["brown"]), (9, 4, PAL["brown"])])
+def melvin_glass():
+    k = glass(c("c8486a"), None, [(6, 8, c("e8708a")), (9, 10, c("e8708a"))])
+    k.rect(10, 1, 12, 2, PAL["green"]); k.rect(10, 3, 12, 3, PAL["red"]); k.p(11, 3, PAL["dark"]); k.line(10, 4, 8, 5, PAL["green"]); return k
+def trunks():
+    k = Cv(); k.rect(3, 3, 12, 5, PAL["blue"]); k.rect(3, 6, 7, 11, PAL["blue"]); k.rect(8, 6, 12, 11, PAL["blue"]); k.rect(7, 6, 8, 9, (0, 0, 0, 0))
+    k.rect(3, 5, 12, 5, PAL["white"]); k.rect(3, 9, 7, 9, PAL["white"]); k.rect(8, 9, 12, 9, PAL["white"]); k.p(7, 4, PAL["red"]); k.p(8, 4, PAL["red"]); return k
+
+ITEMS.update({
+    "ornamento_navidad": ornament, "tabla_surf": surfboard, "pan_pascua": pan_pascua, "papas_duquesas": papas_duquesas,
+    "pavo_navideno": turkey, "humitas": humita, "ensalada_chilena": ensalada, "sopaipilla_pasada": sopa_pasada,
+    "cazuela": cazuela, "pan_amasado": pan_amasado, "calzones_rotos": calzones, "cola_mono": cola_mono_glass,
+    "melvin": melvin_glass, "chocolate_caliente": lambda: glass(c("6a3a1a"), PAL["cream"], [(6, 5, PAL["white"]), (9, 5, PAL["white"]), (7, 9, c("8a5a2c"))]),
+    "mosto_uva": lambda: glass(c("6a2a7a"), None, [(6, 7, c("9a4aaa")), (9, 10, c("9a4aaa"))]), "traje_bano": trunks,
+})
+
+def tomato_item():
+    k = Cv(); k.ell(8, 9, 5.5, 5, PAL["red"]); k.rect(6, 3, 10, 4, PAL["green"]); k.p(8, 2, PAL["green"]); k.p(5, 4, PAL["green"]); k.p(11, 4, PAL["green"])
+    k.p(5, 7, c("f08a7a")); k.p(6, 6, c("f08a7a")); return k
+def onion_item():
+    k = Cv(); k.ell(8, 10, 5, 4.6, c("d8b0e0")); k.ell(8, 10, 3, 4, c("c890d0")); k.rect(7, 3, 8, 5, PAL["green"]); k.p(7, 2, PAL["green"]); k.p(8, 2, PAL["green"])
+    k.rect(7, 14, 8, 15, PAL["white"]); k.p(5, 9, PAL["white"]); k.p(5, 10, PAL["white"]); return k
+def seed_packet(col):
+    k = Cv(); k.rect(3, 2, 12, 14, PAL["cream"]); k.rect(3, 2, 12, 4, col); k.ell(8, 9, 2.6, 2.6, col)
+    for x, y in [(6, 12), (8, 12), (10, 12)]: k.p(x, y, PAL["dbrown"])
+    return k
+def kite():
+    k = Cv(); cols = [PAL["blue"], PAL["white"], PAL["red"], PAL["white"]]
+    for y in range(1, 11):
+        w = min(y, 10 - y) + 1
+        for x in range(8 - w, 8 + w): k.p(x, y, cols[(0 if x < 8 else 2) + (0 if y < 5 else 1)])
+    k.line(8, 1, 8, 10, PAL["dbrown"]); k.line(3, 5, 12, 5, PAL["dbrown"])
+    for i, (x, y) in enumerate([(8, 11), (7, 12), (9, 13), (8, 14)]): k.rect(x, y, x + 1, y, [PAL["red"], PAL["white"], PAL["blue"], PAL["red"]][i])
+    return k
+def party():
+    k = Cv()
+    for y in range(3, 14):
+        w = (y - 3) // 2 + 1
+        for x in range(8 - w, 8 + w): k.p(x, y, PAL["blue"] if (x + y) % 3 else PAL["yellow"])
+    k.rect(7, 1, 8, 2, PAL["red"]); k.rect(4, 13, 11, 13, PAL["red"])
+    for x, y in [(2, 5), (13, 4), (12, 9), (3, 10), (14, 13), (1, 14)]: k.p(x, y, [PAL["red"], PAL["green"], PAL["yellow"]][(x + y) % 3])
+    return k
+def grapes():
+    k = Cv(); k.rect(7, 1, 8, 3, PAL["brown"]); k.p(9, 2, PAL["green"]); k.p(10, 2, PAL["green"])
+    for r, row in enumerate([(5, 8, 11), (6, 9), (7, 10), (8,)]):
+        pass
+    for (x, y) in [(5, 4), (8, 4), (11, 4), (6, 7), (9, 7), (7, 10), (10, 10), (8, 13), (5, 8), (11, 8)]:
+        k.ell(x + .5, y + 1, 1.7, 1.7, c("5a2a7a")); k.p(x, y, c("9a5aaa"))
+    return k
+def champagne():
+    k = bottle(c("2a5a2a"), PAL["yellow"], PAL["yellow"]); k.rect(7, 0, 8, 0, PAL["yellow"]); k.rect(6, 3, 9, 3, PAL["yellow"]); return k
+def lentils():
+    return bowl(c("8a5a2a"), [(5, 6, c("c88a3a")), (8, 7, c("a86a2a")), (10, 6, c("c88a3a")), (7, 5, c("6a3a1a")), (11, 8, c("a86a2a")), (6, 8, c("6a3a1a"))])
+ITEMS.update({"tomate": tomato_item, "cebolla": onion_item, "semillas_tomate": lambda: seed_packet(PAL["red"]),
+              "semillas_cebolla": lambda: seed_packet(c("c890d0")), "volantin": kite, "cotillon": party, "doce_uvas": grapes,
+              "champana": champagne, "lentejas": lentils})
+
 def block_tex():
     T = {}
     k = Cv(); k.rect(0, 0, 15, 15, PAL["brown"])
@@ -180,6 +296,60 @@ def block_tex():
     for x in range(0, 16, 3): k.rect(x, 0, x, 15, PAL["dark"])
     k.rect(0, 0, 15, 1, PAL["iron"]); k.rect(0, 14, 15, 15, PAL["iron"]); k.rect(0, 7, 15, 8, PAL["dark"])
     T["parrilla_rejilla"] = k
+
+    # ---- bloques de temporada ----
+    import random as _r
+    rn = _r.Random(2612)
+    k = Cv(); k.rect(0, 0, 15, 15, PAL["brown"])
+    for y in range(16):
+        for x in range(16):
+            if (x * 2 + y * 3) % 7 == 0: k.p(x, y, PAL["dbrown"])
+    T["arbol_tronco"] = k
+    k = Cv(); k.rect(0, 0, 15, 15, c("2a6a2a"))
+    for _ in range(70): k.p(rn.randrange(16), rn.randrange(16), rn.choice([c("3a8a3a"), c("1e5a22"), c("2f7a30")]))
+    for x, y in [(2, 3), (9, 6), (5, 11), (12, 12), (13, 2)]: k.p(x, y, PAL["white"])
+    T["arbol_hojas"] = k
+    k = Cv(); k.rect(0, 0, 15, 15, PAL["yellow"]); k.rect(4, 4, 11, 11, c("fff2a0")); k.rect(0, 0, 15, 0, PAL["amber"]); k.rect(0, 15, 15, 15, PAL["amber"]); T["arbol_estrella"] = k
+    for nm, col, hi in (("rojo", PAL["red"], c("f08a8a")), ("dorado", PAL["yellow"], c("fff8c0"))):
+        k = Cv(); k.rect(0, 0, 15, 15, col); k.rect(0, 0, 15, 1, c("e8e8e8")); k.rect(2, 5, 6, 7, hi); T["arbol_adorno_" + nm] = k
+    k = Cv(); k.rect(0, 0, 15, 15, PAL["red"])
+    for y in range(16):
+        for x in range(16):
+            if (x + y) % 6 == 0: k.p(x, y, c("a82020"))
+            if (x * 3 + y * 5) % 17 == 0: k.p(x, y, PAL["white"])
+    T["regalo_caja"] = k
+    k = Cv(); k.rect(0, 0, 15, 15, PAL["yellow"]); k.rect(0, 0, 15, 1, PAL["amber"]); k.rect(0, 14, 15, 15, PAL["amber"]); k.rect(7, 0, 8, 15, c("fff2a0")); T["regalo_cinta"] = k
+    k = Cv(); k.rect(0, 0, 15, 15, PAL["white"]); k.rect(7, 0, 8, 15, PAL["dough"]); k.rect(0, 0, 0, 15, PAL["iron"]); T["quitasol_palo"] = k
+    k = Cv()
+    for x in range(16): k.rect(x, 0, x, 15, PAL["red"] if (x // 2) % 2 == 0 else PAL["white"])
+    for x in range(16): k.p(x, 15, c("a82020") if (x // 2) % 2 == 0 else PAL["dough"])
+    T["quitasol_dosel"] = k
+    k = Cv(); k.rect(0, 0, 15, 15, PAL["cream"]); k.rect(0, 11, 15, 12, PAL["red"]); k.rect(0, 14, 15, 15, PAL["iron"]); k.rect(0, 0, 0, 15, c("d8c898")); k.rect(15, 0, 15, 15, c("c8b888"))
+    T["estufa_cuerpo"] = k
+    k = Cv(); k.rect(0, 0, 15, 15, PAL["iron"]); k.rect(0, 0, 15, 0, c("b0b0b8")); k.rect(0, 15, 15, 15, PAL["dark"])
+    for x in range(2, 14, 3): k.p(x, 7, PAL["dark"]); k.p(x + 1, 8, PAL["dark"])
+    T["estufa_tapa"] = k
+    k = Cv(); k.rect(0, 0, 15, 15, c("2a1a18"))
+    for x in range(0, 16, 2): k.rect(x, 0, x, 15, c("e8501a") if (x // 2) % 2 == 0 else c("f29a2a"))
+    k.rect(0, 0, 15, 1, PAL["dark"]); k.rect(0, 14, 15, 15, PAL["dark"])
+    for y in (4, 8, 12): k.rect(0, y, 15, y, PAL["dark"])
+    T["estufa_rejilla"] = k
+    # ---- cultivos (4 etapas) ----
+    def stalk(k, h, col, x=8):
+        for y in range(15, 15 - h, -1): k.p(x, y, col)
+    for name, fruit in (("cultivo_tomate", PAL["red"]), ("cultivo_cebolla", c("d8b0e0"))):
+        for st in range(4):
+            k = Cv(); g, gd = c("4a9a3a"), c("2a6a2a")
+            for x in (3, 8, 13):
+                h = (3, 6, 10, 13)[st]; stalk(k, h, gd, x)
+                for i in range(1 + st):
+                    k.p(x - 1, 15 - h + 1 + i * 2, g); k.p(x + 1, 15 - h + 2 + i * 2, g)
+                if st == 3:
+                    if name == "cultivo_tomate":
+                        for dy in (6, 9): k.ell(x + .5, 15 - dy + .5, 1.6, 1.6, fruit)
+                    else:
+                        k.ell(x + .5, 14, 2, 1.6, fruit)
+            T[f"{name}_{st}"] = k
     return T
 
 ARMOR_COL = {"chupalla": (PAL["straw"], PAL["red"]), "manta_huaso": (PAL["red"], PAL["white"]), "espuelas": (PAL["brown"], PAL["iron"])}
@@ -218,6 +388,16 @@ def armor_layers():
         for xx in range(16, 40): b.p(xx, yy, PAL["dbrown"] if yy != 19 else PAL["yellow"])
     return a, b
 
+def swim_layers():
+    """Capa de leggings 64x32 del traje de baño (la capa 'humanoid' queda vacía)."""
+    b = Cv(64, 32)
+    for yy in range(16, 32):
+        for xx in range(0, 16):
+            if yy <= 26: b.p(xx, yy, PAL["blue"] if yy != 22 else PAL["white"])
+    for yy in range(28, 32):
+        for xx in range(16, 40): b.p(xx, yy, PAL["blue"] if yy != 29 else PAL["white"])
+    return Cv(64, 32).im, b.im
+
 def write_all(java_tex, bedrock_tex):
     os.makedirs(java_tex + "/item", exist_ok=True); os.makedirs(java_tex + "/block", exist_ok=True)
     os.makedirs(bedrock_tex + "/items", exist_ok=True); os.makedirs(bedrock_tex + "/blocks", exist_ok=True)
@@ -240,6 +420,21 @@ def write_all(java_tex, bedrock_tex):
             for x in range(2, 14, 3): k.rect(x, 6, x, 7, PAL["dark"])
             for x in (1, 13): k.rect(x, 9, x + 1, 14, PAL["iron"])
             for x in (4, 8, 10): k.p(x, 4, c("a0a0a0")); k.p(x + 1, 2, c("c0c0c0"))
+        k.shade(); k.outline(); imgs["item/" + n] = k.im
+    for n in ("arbol_navidad", "regalo_navidad", "quitasol", "estufa_parafina"):
+        k = Cv()
+        if n == "arbol_navidad":
+            k.rect(7, 12, 8, 14, PAL["brown"]); k.rect(3, 9, 12, 11, c("2a6a2a")); k.rect(4, 6, 11, 8, c("2a6a2a")); k.rect(5, 3, 10, 5, c("2a6a2a")); k.rect(7, 1, 8, 2, PAL["yellow"])
+            for x, y in [(5, 10), (9, 9), (7, 7), (10, 7), (6, 4)]: k.p(x, y, PAL["red"] if (x + y) % 2 else PAL["yellow"])
+        elif n == "regalo_navidad":
+            k.rect(3, 6, 12, 13, PAL["red"]); k.rect(7, 6, 8, 13, PAL["yellow"]); k.rect(3, 9, 12, 10, PAL["yellow"]); k.rect(5, 3, 7, 5, PAL["yellow"]); k.rect(8, 3, 10, 5, PAL["yellow"])
+        elif n == "quitasol":
+            k.rect(7, 5, 8, 14, PAL["white"]); k.ell(8, 5, 7, 4, PAL["red"]); k.rect(1, 6, 14, 9, (0, 0, 0, 0))
+            for x in range(1, 15): k.p(x, 5, PAL["white"] if (x // 2) % 2 else PAL["red"])
+            for x in range(3, 13, 4): k.rect(x, 2, x + 1, 4, PAL["white"])
+        else:
+            k.rect(3, 2, 12, 13, PAL["cream"]); k.rect(5, 5, 10, 9, c("e8501a")); k.rect(3, 11, 12, 11, PAL["red"]); k.rect(3, 13, 12, 14, PAL["iron"])
+            for y in (6, 8): k.rect(5, y, 10, y, PAL["dark"])
         k.shade(); k.outline(); imgs["item/" + n] = k.im
     for key, im in imgs.items():
         im.save(f"{java_tex}/{key}.png")

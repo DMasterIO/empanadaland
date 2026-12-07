@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "empanadaland:harina",
+    "empanadaland:harina",
+    "minecraft:honey_bottle",
+    "minecraft:sugar",
+    "minecraft:apple"
+  ],
+  "result": {
+    "id": "empanadaland:pan_pascua",
+    "count": 2
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "empanadaland:season_active",
+      "season": "navidad"
+    }
+  ]
+}

@@ -6,16 +6,19 @@ def b64(im, scale=1):
     if scale != 1: im = im.resize((im.width * scale, im.height * scale), Image.NEAREST)
     buf = io.BytesIO(); im.save(buf, "PNG"); return "data:image/png;base64," + base64.b64encode(buf.getvalue()).decode()
 
-NAMES = {t[0]: t[1] for t in INTERMEDIATES + EXTRAS + FOODS + DRINKS + ARMOR + BLOCKS}
+NAMES = {t[0]: t[1] for t in ALL_PLAIN + ALL_FOODS + ALL_DRINKS + ALL_ARMOR + ALL_BLOCKS}
 EFFCOL = {"regeneration": "#e0558a", "absorption": "#e8c030", "saturation": "#d87a30", "speed": "#6ac8e8", "jump_boost": "#50d870",
-          "nausea": "#7a9a30", "strength": "#c83030", "resistance": "#8a8aa0"}
+          "nausea": "#7a9a30", "fire_resistance": "#e8a030", "dolphins_grace": "#50a8e8", "strength": "#c83030", "resistance": "#8a8aa0"}
 VAN = {"wheat": "Trigo", "water_bucket": "Cubo de agua", "pumpkin": "Calabaza", "cooked_beef": "Carne de res cocida", "carrot": "Zanahoria",
        "beetroot": "Remolacha", "red_mushroom": "Hongo rojo", "fern": "Helecho", "milk_bucket": "Cubo de leche", "sugar": "Azúcar",
        "sweet_berries": "Bayas dulces", "glow_berries": "Bayas luminosas", "glass_bottle": "Botella de cristal", "bowl": "Cuenco",
        "apple": "Manzana", "egg": "Huevo", "cooked_chicken": "Pollo cocido", "stick": "Palo", "beef": "Carne de res cruda",
        "porkchop": "Cerdo crudo", "chicken": "Pollo crudo", "cocoa_beans": "Cacao", "ice": "Hielo", "snowball": "Bola de nieve",
        "honey_bottle": "Jugo acaramelado (miel)", "leather": "Cuero", "iron_ingot": "Lingote de hierro", "blue_wool": "Lana azul",
-       "white_wool": "Lana blanca", "red_wool": "Lana roja", "paper": "Papel", "coal": "Carbón", "#wool": "Lana (cualquier color)"}
+       "white_wool": "Lana blanca", "red_wool": "Lana roja", "paper": "Papel", "coal": "Carbón", "#wool": "Lana (cualquier color)",
+       "gold_nugget": "Pepita de oro", "red_dye": "Tinte rojo", "glass_pane": "Panel de cristal", "baked_potato": "Papa asada",
+       "melon_slice": "Rodaja de sandía/melón", "dried_kelp": "Alga seca", "blue_dye": "Tinte azul", "birch_planks": "Tablones de abedul",
+       "spruce_leaves": "Hojas de abeto", "spruce_log": "Tronco de abeto"}
 
 def cell(x, imgs):
     if x is None: return '<div class="slot"></div>'

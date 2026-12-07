@@ -1,0 +1,23 @@
+{
+  "format_version": "1.21.100",
+  "minecraft:item": {
+    "description": {
+      "identifier": "empanadaland:volantin",
+      "menu_category": {
+        "category": "items",
+        "group": "itemGroup.name.miscFood"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "textures": {
+          "default": "empanadaland_volantin"
+        }
+      },
+      "minecraft:display_name": {
+        "value": "item.empanadaland:volantin.name"
+      },
+      "minecraft:max_stack_size": 64
+    }
+  }
+}

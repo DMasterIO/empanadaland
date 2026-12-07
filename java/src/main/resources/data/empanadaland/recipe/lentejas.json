@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:bowl",
+    "minecraft:wheat_seeds",
+    "minecraft:wheat_seeds",
+    "minecraft:carrot",
+    "minecraft:cooked_porkchop"
+  ],
+  "result": {
+    "id": "empanadaland:lentejas",
+    "count": 1
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "empanadaland:season_active",
+      "season": "anonuevo"
+    }
+  ]
+}

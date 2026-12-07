@@ -12,5 +12,23 @@
   },
   "empanadaland:parrilla": {
     "sound": "metal"
+  },
+  "empanadaland:arbol_navidad": {
+    "sound": "wood"
+  },
+  "empanadaland:regalo_navidad": {
+    "sound": "wood"
+  },
+  "empanadaland:quitasol": {
+    "sound": "wood"
+  },
+  "empanadaland:estufa_parafina": {
+    "sound": "metal"
+  },
+  "empanadaland:cultivo_tomate": {
+    "sound": "grass"
+  },
+  "empanadaland:cultivo_cebolla": {
+    "sound": "grass"
   }
 }

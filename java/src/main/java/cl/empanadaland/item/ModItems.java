@@ -1,6 +1,7 @@
 package cl.empanadaland.item;
 
 import cl.empanadaland.Empanadaland;
+import cl.empanadaland.block.ModBlocks;
 import java.util.function.UnaryOperator;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -65,7 +66,54 @@ public final class ModItems {
 	public static final Item ESPUELAS = register("espuelas",
 			p -> p.humanoidArmor(ModArmorMaterial.HUASO, ArmorType.BOOTS));
 
+	// ---- 5. Temporadas chilenas ----
+	// Navidad
+	public static final Item ORNAMENTO_NAVIDAD = plain("ornamento_navidad");
+	public static final Item PAN_PASCUA = food("pan_pascua", 6, 0.7f, fx(MobEffects.REGENERATION, 5, 0), fx(MobEffects.ABSORPTION, 40, 0));
+	public static final Item PAPAS_DUQUESAS = food("papas_duquesas", 7, 0.8f, fx(MobEffects.SATURATION, 4, 0), fx(MobEffects.ABSORPTION, 30, 0));
+	public static final Item PAVO_NAVIDENO = food("pavo_navideno", 11, 1.0f, fx(MobEffects.REGENERATION, 8, 1), fx(MobEffects.ABSORPTION, 60, 0));
+	public static final Item COLA_MONO = drink("cola_mono", 3, 0.4f,
+			fx(MobEffects.REGENERATION, 10, 0), fx(MobEffects.RESISTANCE, 30, 0), fx(MobEffects.NAUSEA, 6, 0));
+	// Verano
+	public static final Item MELVIN = drink("melvin", 4, 0.4f,
+			fx(MobEffects.FIRE_RESISTANCE, 60, 0), fx(MobEffects.SPEED, 30, 0), fx(MobEffects.NAUSEA, 4, 0));
+	public static final Item HUMITAS = food("humitas", 8, 0.9f, fx(MobEffects.REGENERATION, 6, 0), fx(MobEffects.SATURATION, 3, 0));
+	public static final Item ENSALADA_CHILENA = food("ensalada_chilena", 6, 0.7f, fx(MobEffects.SPEED, 20, 0), fx(MobEffects.SATURATION, 2, 0));
+	public static final Item TRAJE_BANO = register("traje_bano",
+			p -> p.humanoidArmor(ModArmorMaterial.TRAJE_BANO, ArmorType.LEGGINGS));
+	public static final Item TABLA_SURF = register("tabla_surf", p -> p.stacksTo(1));
+	// Invierno
+	public static final Item SOPAIPILLA_PASADA = food("sopaipilla_pasada", 8, 0.9f, fx(MobEffects.REGENERATION, 6, 0), fx(MobEffects.ABSORPTION, 60, 0));
+	public static final Item CAZUELA = food("cazuela", 12, 1.0f,
+			fx(MobEffects.REGENERATION, 8, 0), fx(MobEffects.RESISTANCE, 60, 0), fx(MobEffects.ABSORPTION, 30, 0));
+	public static final Item PAN_AMASADO = food("pan_amasado", 5, 0.6f, fx(MobEffects.SATURATION, 3, 0));
+	public static final Item CHOCOLATE_CALIENTE = drink("chocolate_caliente", 4, 0.5f,
+			fx(MobEffects.REGENERATION, 6, 0), fx(MobEffects.ABSORPTION, 45, 0));
+	// Vendimia (otoño)
+	public static final Item CALZONES_ROTOS = food("calzones_rotos", 6, 0.7f, fx(MobEffects.SATURATION, 3, 0), fx(MobEffects.SPEED, 20, 0));
+	public static final Item MOSTO_UVA = drink("mosto_uva", 3, 0.3f, fx(MobEffects.REGENERATION, 5, 0), fx(MobEffects.SPEED, 30, 0));
+
+	// ---- Cultivos: tomate y cebolla ----
+	public static final Item SEMILLAS_TOMATE = seeds("semillas_tomate", ModBlocks.CULTIVO_TOMATE);
+	public static final Item SEMILLAS_CEBOLLA = seeds("semillas_cebolla", ModBlocks.CULTIVO_CEBOLLA);
+	public static final Item TOMATE = food("tomate", 3, 0.4f, fx(MobEffects.SATURATION, 1, 0));
+	public static final Item CEBOLLA = plain("cebolla");
+	// ---- Fiestas Patrias: volantín ----
+	public static final Item VOLANTIN = register("volantin", p -> p.stacksTo(1));
+	// ---- Año Nuevo ----
+	public static final Item COTILLON = plain("cotillon");
+	public static final Item LENTEJAS = food("lentejas", 7, 0.8f, fx(MobEffects.ABSORPTION, 120, 0), fx(MobEffects.SATURATION, 3, 0));
+	public static final Item DOCE_UVAS = food("doce_uvas", 4, 0.5f, fx(MobEffects.REGENERATION, 10, 0), fx(MobEffects.JUMP_BOOST, 30, 0));
+	public static final Item CHAMPANA = drink("champana", 3, 0.3f,
+			fx(MobEffects.SPEED, 40, 0), fx(MobEffects.JUMP_BOOST, 30, 0), fx(MobEffects.NAUSEA, 5, 0));
+
 	private ModItems() {}
+
+	private static Item seeds(String name, net.minecraft.world.level.block.Block crop) {
+		ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, Empanadaland.id(name));
+		return Registry.register(BuiltInRegistries.ITEM, key,
+				new net.minecraft.world.item.BlockItem(crop, new Item.Properties().useItemDescriptionPrefix().setId(key)));
+	}
 
 	public static void initialize() {}
 

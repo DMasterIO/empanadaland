@@ -3,8 +3,8 @@
   "category": "misc",
   "ingredients": [
     "minecraft:cooked_beef",
-    "minecraft:carrot",
-    "minecraft:beetroot"
+    "empanadaland:cebolla",
+    "minecraft:carrot"
   ],
   "result": {
     "id": "empanadaland:pino_carne",
