@@ -136,6 +136,10 @@ Cultivos de todo el año (no dependen de temporada). `semillas_tomate` y `semill
 ## Eventos (solo Java, nuevo)
 Sistema de eventos de temporada con estructuras prearmadas. Primer evento: **carrera de caballos de Fiestas Patrias**.
 
+![Hipódromo (render isométrico del plano; no es una captura del juego)](docs/hipodromo.png)
+
+*Render del plano del hipódromo, generado con `tools/render_hipodromo.py`; en el juego los bloques usan texturas vanilla.*
+
 | Comando | Quién | Qué hace |
 |---|---|---|
 | `/evento construir hipodromo` | operadores | Construye el hipódromo donde estás parado y hacia donde miras: aplana el terreno, pista de 64 bloques, partida y meta con arco, baranda, tribuna techada, banderas de Chile y guirnaldas |
