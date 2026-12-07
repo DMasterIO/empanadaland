@@ -1,18 +1,18 @@
 #!/usr/bin/env bash
 # Despliega el mod en un servidor exaroton y verifica que cargue.
-# Requiere: EXAROTON_API_KEY. Opcionales: EXAROTON_SERVER_ID, SERVER_NAME, INSTALL_SOFTWARE, KEEP_RUNNING.
+# Requiere: EXAROTON_TOKEN. Opcionales: EXAROTON_SERVER_ID, SERVER_NAME, INSTALL_SOFTWARE, KEEP_RUNNING.
 # Uso: exaroton.sh <jar-del-mod> <version-minecraft> <version-fabric-api>
 set -euo pipefail
 JAR="$1"; MC="$2"; FAPI="$3"
 API="https://api.exaroton.com/v1"
 SERVER_NAME="${SERVER_NAME:-empanadaland}"
 SUMMARY="${GITHUB_STEP_SUMMARY:-/dev/stdout}"
-: "${EXAROTON_API_KEY:?Falta el secreto EXAROTON_TOKEN}"
-echo "::add-mask::$EXAROTON_API_KEY"
+: "${EXAROTON_TOKEN:?Falta el secreto EXAROTON_TOKEN}"
+echo "::add-mask::$EXAROTON_TOKEN"
 
 api() { # metodo ruta [args curl...]
   local m="$1" p="$2"; shift 2
-  curl -sS --fail-with-body -X "$m" -H "Authorization: Bearer $EXAROTON_API_KEY" "$@" "$API$p"
+  curl -sS --fail-with-body -X "$m" -H "Authorization: Bearer $EXAROTON_TOKEN" "$@" "$API$p"
 }
 status() { api GET "/servers/$ID" | jq -r '.data.status'; }
 wait_status() { # estado_deseado timeout_s
