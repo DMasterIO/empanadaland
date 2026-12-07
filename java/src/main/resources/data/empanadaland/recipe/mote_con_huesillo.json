@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "empanadaland:mote_cocido",
+    "empanadaland:huesillos_hidratados",
+    "minecraft:honey_bottle"
+  ],
+  "result": {
+    "id": "empanadaland:mote_con_huesillo",
+    "count": 1
+  }
+}

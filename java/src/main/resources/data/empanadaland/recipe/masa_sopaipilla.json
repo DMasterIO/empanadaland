@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "empanadaland:harina",
+    "empanadaland:harina",
+    "minecraft:pumpkin",
+    "minecraft:water_bucket"
+  ],
+  "result": {
+    "id": "empanadaland:masa_sopaipilla",
+    "count": 4
+  }
+}

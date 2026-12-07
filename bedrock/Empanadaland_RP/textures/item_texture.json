@@ -1,0 +1,84 @@
+{
+  "resource_pack_name": "empanadaland",
+  "texture_name": "atlas.items",
+  "texture_data": {
+    "empanadaland_harina": {
+      "textures": "textures/items/empanadaland_harina"
+    },
+    "empanadaland_masa_empanada": {
+      "textures": "textures/items/empanadaland_masa_empanada"
+    },
+    "empanadaland_masa_sopaipilla": {
+      "textures": "textures/items/empanadaland_masa_sopaipilla"
+    },
+    "empanadaland_pino_carne": {
+      "textures": "textures/items/empanadaland_pino_carne"
+    },
+    "empanadaland_pebre": {
+      "textures": "textures/items/empanadaland_pebre"
+    },
+    "empanadaland_pastelera_choclo": {
+      "textures": "textures/items/empanadaland_pastelera_choclo"
+    },
+    "empanadaland_botella_pisco": {
+      "textures": "textures/items/empanadaland_botella_pisco"
+    },
+    "empanadaland_botella_vino_blanco": {
+      "textures": "textures/items/empanadaland_botella_vino_blanco"
+    },
+    "empanadaland_botella_vino_tinto": {
+      "textures": "textures/items/empanadaland_botella_vino_tinto"
+    },
+    "empanadaland_mote_cocido": {
+      "textures": "textures/items/empanadaland_mote_cocido"
+    },
+    "empanadaland_huesillos_hidratados": {
+      "textures": "textures/items/empanadaland_huesillos_hidratados"
+    },
+    "empanadaland_harina_tostada": {
+      "textures": "textures/items/empanadaland_harina_tostada"
+    },
+    "empanadaland_sopaipilla_cocida": {
+      "textures": "textures/items/empanadaland_sopaipilla_cocida"
+    },
+    "empanadaland_empanada_pino": {
+      "textures": "textures/items/empanadaland_empanada_pino"
+    },
+    "empanadaland_empanada_queso": {
+      "textures": "textures/items/empanadaland_empanada_queso"
+    },
+    "empanadaland_pastel_choclo": {
+      "textures": "textures/items/empanadaland_pastel_choclo"
+    },
+    "empanadaland_anticucho": {
+      "textures": "textures/items/empanadaland_anticucho"
+    },
+    "empanadaland_sopaipilla_pebre": {
+      "textures": "textures/items/empanadaland_sopaipilla_pebre"
+    },
+    "empanadaland_piscola": {
+      "textures": "textures/items/empanadaland_piscola"
+    },
+    "empanadaland_terremoto": {
+      "textures": "textures/items/empanadaland_terremoto"
+    },
+    "empanadaland_mote_con_huesillo": {
+      "textures": "textures/items/empanadaland_mote_con_huesillo"
+    },
+    "empanadaland_chupilca_del_diablo": {
+      "textures": "textures/items/empanadaland_chupilca_del_diablo"
+    },
+    "empanadaland_chupalla": {
+      "textures": "textures/items/empanadaland_chupalla"
+    },
+    "empanadaland_manta_huaso": {
+      "textures": "textures/items/empanadaland_manta_huaso"
+    },
+    "empanadaland_pantalon_huaso": {
+      "textures": "textures/items/empanadaland_pantalon_huaso"
+    },
+    "empanadaland_espuelas": {
+      "textures": "textures/items/empanadaland_espuelas"
+    }
+  }
+}

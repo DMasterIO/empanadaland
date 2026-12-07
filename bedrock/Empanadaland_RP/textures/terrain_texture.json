@@ -1,0 +1,29 @@
+{
+  "resource_pack_name": "empanadaland",
+  "texture_name": "atlas.terrain",
+  "padding": 8,
+  "num_mip_levels": 4,
+  "texture_data": {
+    "empanadaland_bandera_asta": {
+      "textures": "textures/blocks/empanadaland_bandera_asta"
+    },
+    "empanadaland_bandera_tela": {
+      "textures": "textures/blocks/empanadaland_bandera_tela"
+    },
+    "empanadaland_guirnalda_cordel": {
+      "textures": "textures/blocks/empanadaland_guirnalda_cordel"
+    },
+    "empanadaland_guirnalda_banderines": {
+      "textures": "textures/blocks/empanadaland_guirnalda_banderines"
+    },
+    "empanadaland_parrilla_metal": {
+      "textures": "textures/blocks/empanadaland_parrilla_metal"
+    },
+    "empanadaland_parrilla_brasas": {
+      "textures": "textures/blocks/empanadaland_parrilla_brasas"
+    },
+    "empanadaland_parrilla_rejilla": {
+      "textures": "textures/blocks/empanadaland_parrilla_rejilla"
+    }
+  }
+}

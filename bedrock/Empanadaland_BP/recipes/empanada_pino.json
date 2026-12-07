@@ -1,0 +1,26 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shapeless": {
+    "description": {
+      "identifier": "empanadaland:empanada_pino"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "ingredients": [
+      {
+        "item": "empanadaland:masa_empanada"
+      },
+      {
+        "item": "empanadaland:pino_carne"
+      },
+      {
+        "item": "minecraft:egg"
+      }
+    ],
+    "result": {
+      "item": "empanadaland:empanada_pino",
+      "count": 2
+    }
+  }
+}

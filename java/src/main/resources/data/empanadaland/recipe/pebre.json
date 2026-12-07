@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:beetroot",
+    "minecraft:red_mushroom",
+    "minecraft:fern"
+  ],
+  "result": {
+    "id": "empanadaland:pebre",
+    "count": 2
+  }
+}

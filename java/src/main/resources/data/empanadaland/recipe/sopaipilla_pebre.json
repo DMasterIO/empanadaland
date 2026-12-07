@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "empanadaland:sopaipilla_cocida",
+    "empanadaland:pebre"
+  ],
+  "result": {
+    "id": "empanadaland:sopaipilla_pebre",
+    "count": 1
+  }
+}

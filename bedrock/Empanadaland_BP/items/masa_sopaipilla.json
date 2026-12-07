@@ -1,0 +1,23 @@
+{
+  "format_version": "1.21.100",
+  "minecraft:item": {
+    "description": {
+      "identifier": "empanadaland:masa_sopaipilla",
+      "menu_category": {
+        "category": "items",
+        "group": "itemGroup.name.miscFood"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "textures": {
+          "default": "empanadaland_masa_sopaipilla"
+        }
+      },
+      "minecraft:display_name": {
+        "value": "item.empanadaland:masa_sopaipilla.name"
+      },
+      "minecraft:max_stack_size": 64
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:sweet_berries",
+    "minecraft:sweet_berries",
+    "minecraft:glass_bottle"
+  ],
+  "result": {
+    "id": "empanadaland:botella_vino_tinto",
+    "count": 1
+  }
+}

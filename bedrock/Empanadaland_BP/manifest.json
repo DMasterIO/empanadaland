@@ -1,0 +1,54 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Empanadaland BP 1.1.0",
+    "description": "Behavior pack: comidas, tragos, armadura huaso y bloques chilenos.",
+    "uuid": "205b458d-a9f3-57a3-a610-a3067136e8f1",
+    "version": [
+      1,
+      1,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      21,
+      100
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "a4c51a23-2528-5bcf-84d0-62c9492bad83",
+      "version": [
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "type": "script",
+      "language": "javascript",
+      "uuid": "a35b5bde-55bb-52b1-8652-b089d0c1f90d",
+      "version": [
+        1,
+        1,
+        0
+      ],
+      "entry": "scripts/main.js"
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "e6e8d69c-94f3-5ec4-bb12-3476fc96414c",
+      "version": [
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.0.0"
+    }
+  ]
+}

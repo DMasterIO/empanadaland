@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "empanadaland:botella_vino_tinto",
+    "empanadaland:harina_tostada"
+  ],
+  "result": {
+    "id": "empanadaland:chupilca_del_diablo",
+    "count": 1
+  }
+}

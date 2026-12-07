@@ -1,0 +1,14 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_furnace": {
+    "description": {
+      "identifier": "empanadaland:harina_tostada"
+    },
+    "tags": [
+      "furnace",
+      "smoker"
+    ],
+    "input": "empanadaland:harina",
+    "output": "empanadaland:harina_tostada"
+  }
+}

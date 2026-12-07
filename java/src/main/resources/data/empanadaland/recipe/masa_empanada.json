@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "empanadaland:harina",
+    "empanadaland:harina",
+    "minecraft:water_bucket"
+  ],
+  "result": {
+    "id": "empanadaland:masa_empanada",
+    "count": 3
+  }
+}

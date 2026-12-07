@@ -1,0 +1,16 @@
+{
+  "format_version": [
+    1,
+    1,
+    0
+  ],
+  "empanadaland:bandera_chile": {
+    "sound": "wood"
+  },
+  "empanadaland:guirnalda_dieciochera": {
+    "sound": "wood"
+  },
+  "empanadaland:parrilla": {
+    "sound": "metal"
+  }
+}

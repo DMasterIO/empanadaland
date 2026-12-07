@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "WWW",
+    "WLW"
+  ],
+  "key": {
+    "W": "minecraft:wheat",
+    "L": "minecraft:leather"
+  },
+  "result": {
+    "id": "empanadaland:chupalla",
+    "count": 1
+  }
+}

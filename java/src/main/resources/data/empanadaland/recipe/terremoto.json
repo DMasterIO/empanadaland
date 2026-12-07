@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "empanadaland:botella_vino_blanco",
+    "minecraft:snowball",
+    "minecraft:sweet_berries"
+  ],
+  "result": {
+    "id": "empanadaland:terremoto",
+    "count": 1
+  }
+}

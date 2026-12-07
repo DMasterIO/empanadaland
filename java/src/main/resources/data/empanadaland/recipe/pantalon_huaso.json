@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "LLL",
+    "W W",
+    "W W"
+  ],
+  "key": {
+    "L": "minecraft:leather",
+    "W": "#minecraft:wool"
+  },
+  "result": {
+    "id": "empanadaland:pantalon_huaso",
+    "count": 1
+  }
+}

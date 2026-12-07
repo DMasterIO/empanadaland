@@ -1,0 +1,23 @@
+{
+  "format_version": "1.21.100",
+  "minecraft:item": {
+    "description": {
+      "identifier": "empanadaland:pastelera_choclo",
+      "menu_category": {
+        "category": "items",
+        "group": "itemGroup.name.miscFood"
+      }
+    },
+    "components": {
+      "minecraft:icon": {
+        "textures": {
+          "default": "empanadaland_pastelera_choclo"
+        }
+      },
+      "minecraft:display_name": {
+        "value": "item.empanadaland:pastelera_choclo.name"
+      },
+      "minecraft:max_stack_size": 64
+    }
+  }
+}

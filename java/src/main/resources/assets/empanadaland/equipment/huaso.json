@@ -1,0 +1,19 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "empanadaland:huaso"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "empanadaland:huaso"
+      }
+    ],
+    "humanoid_baby": [
+      {
+        "texture": "empanadaland:huaso"
+      }
+    ]
+  }
+}

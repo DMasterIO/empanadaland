@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "empanadaland:masa_empanada",
+    "empanadaland:pino_carne",
+    "minecraft:egg"
+  ],
+  "result": {
+    "id": "empanadaland:empanada_pino",
+    "count": 2
+  }
+}

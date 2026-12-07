@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "id": "empanadaland",
+  "version": "${version}",
+  "name": "Empanadaland",
+  "description": "Comida, tragos dieciocheros y equipamiento de huaso chileno. / Chilean food, drinks and huaso gear.",
+  "authors": [
+    "Empanadaland"
+  ],
+  "contact": {
+    "sources": "https://github.com/DMasterIO/empanadaland"
+  },
+  "license": "MIT",
+  "icon": "assets/empanadaland/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "cl.empanadaland.Empanadaland"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
