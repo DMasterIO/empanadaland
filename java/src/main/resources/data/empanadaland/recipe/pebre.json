@@ -2,8 +2,8 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    "minecraft:beetroot",
-    "minecraft:red_mushroom",
+    "empanadaland:tomate",
+    "empanadaland:cebolla",
     "minecraft:fern"
   ],
   "result": {

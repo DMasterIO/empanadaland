@@ -135,8 +135,8 @@ Se activan por rango de fechas (ver README, «Temporadas»). Fechas por defecto,
 | **Harina** ×2 | Mesa de crafteo (sin forma) | 3× Trigo |
 | **Masa de empanada** ×3 | Mesa de crafteo (sin forma) | 2× **Harina** + Cubo de agua |
 | **Masa de sopaipilla** ×4 | Mesa de crafteo (sin forma) | 2× **Harina** + Calabaza + Cubo de agua |
-| **Pino de carne** ×2 | Mesa de crafteo (sin forma) | Carne de res cocida + Zanahoria + Remolacha |
-| **Pebre** ×2 | Mesa de crafteo (sin forma) | Remolacha + Hongo rojo + Helecho |
+| **Pino de carne** ×2 | Mesa de crafteo (sin forma) | Carne de res cocida + **Cebolla** + Zanahoria |
+| **Pebre** ×2 | Mesa de crafteo (sin forma) | **Tomate** + **Cebolla** + Helecho |
 | **Pastelera de choclo** ×3 | Mesa de crafteo (sin forma) | 2× Trigo + Cubo de leche + Azúcar |
 | **Botella de pisco** ×1 | Mesa de crafteo (sin forma) | 3× Bayas dulces + Azúcar + Botella de cristal |
 | **Botella de vino blanco** ×1 | Mesa de crafteo (sin forma) | 2× Bayas luminosas + Azúcar + Botella de cristal |

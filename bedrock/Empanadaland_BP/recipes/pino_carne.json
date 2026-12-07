@@ -12,10 +12,10 @@
         "item": "minecraft:cooked_beef"
       },
       {
-        "item": "minecraft:carrot"
+        "item": "empanadaland:cebolla"
       },
       {
-        "item": "minecraft:beetroot"
+        "item": "minecraft:carrot"
       }
     ],
     "result": {

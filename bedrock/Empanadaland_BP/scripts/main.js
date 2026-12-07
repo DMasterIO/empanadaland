@@ -580,6 +580,17 @@ system.beforeEvents.startup.subscribe(({ blockComponentRegistry }) => {
   });
 });
 
+// Harina de hueso sobre un cultivo: avanza 2-4 etapas (como el trigo vanilla).
+world.afterEvents.playerInteractWithBlock.subscribe((ev) => {
+  if (ev.itemStack?.typeId !== "minecraft:bone_meal") return;
+  const key = "empanadaland:crecimiento";
+  const g = ev.block.permutation.getState(key);
+  if (typeof g !== "number" || g >= 7) return;
+  ev.block.setPermutation(ev.block.permutation.withState(key, Math.min(7, g + 2 + Math.floor(Math.random() * 3))));
+  const slot = ev.player.getComponent("minecraft:inventory")?.container?.getSlot(ev.player.selectedSlotIndex);
+  if (slot) { if (slot.amount > 1) slot.amount -= 1; else slot.setItem(undefined); }
+});
+
 // Saludo de temporada al entrar al mundo.
 world.afterEvents.playerSpawn.subscribe((ev) => {
   if (!ev.initialSpawn) return;
