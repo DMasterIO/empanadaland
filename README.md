@@ -163,6 +163,46 @@ Limitaciones: la construcción reemplaza todo en su área (≈ 80×26×10 bloque
 
 Cada regalo, al romperlo, suelta su botín normal (pan de pascua, cola de mono, papas duquesas, pavo, ornamentos, esmeraldas...). Quien abre más regalos gana pavo navideño, champaña y esmeraldas. Limitaciones: se esconden a la vista sobre la superficie (no hay cuartos secretos todavía), el conteo solo cubre regalos rotos por jugadores, y la plaza reemplaza lo que haya en su área.
 
+## Zona de spawn segura (administración)
+
+Define un área (tu spawn decorado) donde los jugadores pueden **usar** cofres, puertas, botones, mesas de crafteo, etc., pero no romper ni colocar bloques. Es lo mismo que hacías con bloques de comandos y modo aventura, pero integrado y persistente por mundo.
+
+Dentro de la zona:
+- **aventura**: quien está en supervivencia pasa a aventura al entrar y vuelve a supervivencia al salir (los operadores, creativo y espectador no se tocan).
+- **hostiles**: los monstruos hostiles se eliminan sin botín; los pasivos no se tocan.
+- **danio**: los jugadores no reciben daño (PvP, caídas, fuego, lava; el vacío y `/kill` siguen funcionando) y los jugadores no pueden golpear mobs pasivos.
+
+### Cómo usarla (Java / Fabric)
+
+Hay que ser operador (nivel 2 o más). Escribe en el chat del juego:
+
+1. **Crear la zona**, de una de estas dos formas:
+   - Rápida: párate en el centro de tu spawn y escribe `/zonaspawn aqui spawn 30`. Crea la zona `spawn` con 30 bloques hacia cada lado (también arriba y abajo). Cambia el 30 por el radio que necesites.
+   - Con esquinas exactas: `/zonaspawn crear spawn 100 60 100 140 90 140`. Son las coordenadas X Y Z de dos esquinas opuestas; puedes usar `~ ~ ~` para tu posición.
+2. Listo: la zona funciona sola desde ese momento.
+3. **Ajustar opciones** (opcional): `/zonaspawn opcion spawn danio false` (opciones: `aventura`, `hostiles`, `danio`; valores `true` o `false`).
+4. **Revisar o borrar**: `/zonaspawn lista` muestra las zonas; `/zonaspawn eliminar spawn` borra la zona.
+
+Para probarla usa una cuenta que no sea operador, porque los operadores no cambian de modo. Las zonas se guardan en `<mundo>/empanadaland_zonas.json`.
+
+### Bedrock
+
+Mismo comportamiento con `/scriptevent` (solo operadores):
+
+```
+/scriptevent empanadaland:zona aqui spawn 30
+/scriptevent empanadaland:zona crear spawn x1 y1 z1 x2 y2 z2
+/scriptevent empanadaland:zona lista
+/scriptevent empanadaland:zona opcion spawn danio false
+/scriptevent empanadaland:zona eliminar spawn
+```
+
+En Bedrock las coordenadas deben ser números (no se acepta `~`).
+
+### Limitaciones
+
+No se evitan explosiones ni propagación de fuego provocadas por fuentes externas (los creepers hostiles sí se eliminan y en aventura nadie puede colocar TNT, lava ni fuego). En Bedrock la protección de daño usa Resistencia máxima en lugar de cancelar el evento.
+
 ## Comandos `/give`
 ```
 /give @s empanadaland:harina
