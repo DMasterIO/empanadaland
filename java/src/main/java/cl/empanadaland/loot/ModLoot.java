@@ -11,7 +11,7 @@ import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
 import net.minecraft.world.level.storage.loot.predicates.LootItemRandomChanceCondition;
-import net.minecraft.world.level.storage.loot.providers.number.floats.UniformGenerator;
+import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
 
 /** Inserta productos de Empanadaland en los cofres de aldeas, puestos de saqueadores y otras estructuras. */
 public final class ModLoot {
@@ -37,7 +37,7 @@ public final class ModLoot {
 		LootTableEvents.MODIFY.register((key, tableBuilder, source, registries) -> {
 			if (!TARGETS.contains(key)) return;
 			LootPool.Builder pool = LootPool.lootPool()
-					.setRolls(UniformGenerator.between(1.0f, 2.0f))
+					.setRolls(ConstantValue.exactly(1.0f))
 					.when(LootItemRandomChanceCondition.randomChance(0.45f));
 			entries(pool, new Object[][] {
 				entry(ModItems.EMPANADA_PINO, 8),
