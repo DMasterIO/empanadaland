@@ -46,6 +46,10 @@ public final class ModTabs {
 					out.accept(ModItems.SOPAIPILLA_PASADA); out.accept(ModItems.CAZUELA); out.accept(ModItems.PAN_AMASADO);
 					out.accept(ModItems.CHOCOLATE_CALIENTE); out.accept(ModBlocks.ESTUFA_PARAFINA.asItem());
 					out.accept(ModItems.CALZONES_ROTOS); out.accept(ModItems.MOSTO_UVA);
+					out.accept(ModItems.VOLANTIN);
+					out.accept(ModItems.COTILLON); out.accept(ModItems.LENTEJAS); out.accept(ModItems.DOCE_UVAS); out.accept(ModItems.CHAMPANA);
+					out.accept(ModItems.TOMATE); out.accept(ModItems.CEBOLLA);
+					out.accept(ModItems.SEMILLAS_TOMATE); out.accept(ModItems.SEMILLAS_CEBOLLA);
 				})
 				.build();
 		Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, KEY, tab);

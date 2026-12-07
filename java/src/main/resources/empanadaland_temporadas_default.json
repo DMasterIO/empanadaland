@@ -28,7 +28,7 @@
       "saludo": "¡Llegó el invierno! Sopaipillas pasadas, cazuela y la estufa a parafina."
     },
     "navidad": {
-      "nombre": "Navidad y Año Nuevo",
+      "nombre": "Navidad",
       "inicio": "12-01",
       "fin": "01-06",
       "modo": "auto",
@@ -42,6 +42,14 @@
       "modo": "auto",
       "restringir": true,
       "saludo": "¡Es verano! Melvin, humitas, tablas de surf y quitasoles."
+    },
+    "anonuevo": {
+      "nombre": "Año Nuevo",
+      "inicio": "12-28",
+      "fin": "01-05",
+      "modo": "auto",
+      "restringir": true,
+      "saludo": "¡Feliz Año Nuevo! Lentejas, doce uvas y champaña para brindar."
     }
   }
 }

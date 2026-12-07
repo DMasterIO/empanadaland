@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:paper",
+    "minecraft:paper",
+    "minecraft:string",
+    "minecraft:stick",
+    "minecraft:red_dye"
+  ],
+  "result": {
+    "id": "empanadaland:volantin",
+    "count": 1
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "empanadaland:season_active",
+      "season": "dieciocho"
+    }
+  ]
+}

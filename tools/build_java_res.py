@@ -33,6 +33,15 @@ def build(root):
         else:
             wj(f"{D}/loot_table/blocks/{b}.json", {"type": "minecraft:block", "pools": [{"rolls": 1, "bonus_rolls": 0,
                 "entries": [{"type": "minecraft:item", "name": f"{MOD_ID}:{b}"}], "conditions": [{"condition": "minecraft:survives_explosion"}]}]})
+    # cultivos: modelos por etapa, blockstate por edad (0-7), botín
+    for (cb, prod, seed) in CROPS:
+        for st in range(4):
+            wj(f"{A}/models/block/{cb}_stage{st}.json", {"parent": "minecraft:block/crop", "textures": {"crop": f"{MOD_ID}:block/{cb}_{st}"}})
+        wj(f"{A}/blockstates/{cb}.json", {"variants": {f"age={age}": {"model": f"{MOD_ID}:block/{cb}_stage{CROP_STAGE[age]}"} for age in range(8)}})
+        wj(f"{D}/loot_table/blocks/{cb}.json", {"type": "minecraft:block", "pools": [
+            {"rolls": 1, "bonus_rolls": 0, "entries": [{"type": "minecraft:item", "name": f"{MOD_ID}:{seed}"}]},
+            {"rolls": 1, "bonus_rolls": 0, "conditions": [{"condition": "minecraft:block_state_property", "block": f"{MOD_ID}:{cb}", "properties": {"age": "7"}}],
+             "entries": [{"type": "minecraft:item", "name": f"{MOD_ID}:{prod}", "functions": [{"function": "minecraft:set_count", "count": {"type": "minecraft:uniform", "min": 1, "max": 3}}]}]}]})
     # blocks mineables
     wj(f"{root}/src/main/resources/data/minecraft/tags/block/mineable/pickaxe.json", {"values": [f"{MOD_ID}:parrilla", f"{MOD_ID}:estufa_parafina"]})
     # armadura
@@ -66,6 +75,7 @@ def build(root):
         L = {f"tag.item.{MOD_ID}.repairs_huaso_armor": "Repara armadura de huaso" if idx == 1 else "Repairs Huaso Armor", "itemGroup.empanadaland.main": CREATIVE_TAB[0 if idx == 1 else 1], f"tag.item.{MOD_ID}.repairs_traje_bano_armor": "Repara traje de baño" if idx == 1 else "Repairs Swimsuit"}
         for t in ALL_ITEMS: L[f"item.{MOD_ID}.{t[0]}"] = t[idx]
         for t in ALL_BLOCKS: L[f"block.{MOD_ID}.{t[0]}"] = t[idx]
+        for cb, _p, _s in CROPS: L[f"block.{MOD_ID}.{cb}"] = CROP_ES[cb][idx - 1]
         wj(f"{A}/lang/{code}.json", L)
     # fabric.mod.json
     wj(f"{root}/src/main/resources/fabric.mod.json", {

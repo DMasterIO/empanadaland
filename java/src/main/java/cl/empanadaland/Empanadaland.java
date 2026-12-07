@@ -50,6 +50,7 @@ public class Empanadaland implements ModInitializer {
 			for (ServerPlayer player : server.getPlayerList().getPlayers()) {
 				applyHuasoBonuses(player);
 				applySummerBonuses(player);
+				applyKiteBonus(player);
 			}
 		});
 		ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> {
@@ -74,6 +75,12 @@ public class Empanadaland implements ModInitializer {
 		} else if (feet) {
 			p.addEffect(new MobEffectInstance(MobEffects.SPEED, 60, 0, true, false, false));
 		}
+	}
+
+	/** Volantín en la mano con cielo despejado: Caída lenta. */
+	private static void applyKiteBonus(ServerPlayer p) {
+		if (!(p.getMainHandItem().is(ModItems.VOLANTIN) || p.getOffhandItem().is(ModItems.VOLANTIN))) return;
+		if (p.level().canSeeSky(p.blockPosition())) p.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 60, 0, true, false, false));
 	}
 
 	/** Traje de baño puesto: Gracia del delfín I en el agua. Tabla de surf en la mano: Gracia del delfín II. */

@@ -158,6 +158,37 @@ const EFFECTS = {
       0
     ]
   ],
+  "empanadaland:tomate": [
+    [
+      "saturation",
+      20,
+      0
+    ]
+  ],
+  "empanadaland:lentejas": [
+    [
+      "absorption",
+      2400,
+      0
+    ],
+    [
+      "saturation",
+      60,
+      0
+    ]
+  ],
+  "empanadaland:doce_uvas": [
+    [
+      "regeneration",
+      200,
+      0
+    ],
+    [
+      "jump_boost",
+      600,
+      0
+    ]
+  ],
   "empanadaland:calzones_rotos": [
     [
       "saturation",
@@ -295,6 +326,23 @@ const EFFECTS = {
       600,
       0
     ]
+  ],
+  "empanadaland:champana": [
+    [
+      "speed",
+      800,
+      0
+    ],
+    [
+      "jump_boost",
+      600,
+      0
+    ],
+    [
+      "nausea",
+      100,
+      0
+    ]
   ]
 };
 
@@ -381,7 +429,7 @@ const SEASONS = [
   },
   {
     "id": "navidad",
-    "nombre": "Navidad y Año Nuevo",
+    "nombre": "Navidad",
     "inicio": [
       12,
       1
@@ -406,6 +454,20 @@ const SEASONS = [
     ],
     "restringir": true,
     "saludo": "¡Es verano! Melvin, humitas, tablas de surf y quitasoles."
+  },
+  {
+    "id": "anonuevo",
+    "nombre": "Año Nuevo",
+    "inicio": [
+      12,
+      28
+    ],
+    "fin": [
+      1,
+      5
+    ],
+    "restringir": true,
+    "saludo": "¡Feliz Año Nuevo! Lentejas, doce uvas y champaña para brindar."
   }
 ];
 const SEASON_ITEMS = {
@@ -428,7 +490,12 @@ const SEASON_ITEMS = {
   "empanadaland:chocolate_caliente": "invierno",
   "empanadaland:estufa_parafina": "invierno",
   "empanadaland:calzones_rotos": "vendimia",
-  "empanadaland:mosto_uva": "vendimia"
+  "empanadaland:mosto_uva": "vendimia",
+  "empanadaland:volantin": "dieciocho",
+  "empanadaland:cotillon": "anonuevo",
+  "empanadaland:lentejas": "anonuevo",
+  "empanadaland:doce_uvas": "anonuevo",
+  "empanadaland:champana": "anonuevo"
 };
 const BLOQUEAR_FUERA_DE_TEMPORADA = true;
 const PROP = "empanadaland:temporadas";
@@ -485,6 +552,33 @@ system.runInterval(() => {
     if (amp >= 0) p.addEffect("dolphins_grace", 60, { amplifier: amp, showParticles: false });
   }
 }, 20);
+
+// Volantín (en la mano, con cielo despejado): Caída lenta. Siempre disponible (Fiestas Patrias es contenido base).
+system.runInterval(() => {
+  for (const p of world.getAllPlayers()) {
+    const e = p.getComponent("minecraft:equippable");
+    const held = [EquipmentSlot.Mainhand, EquipmentSlot.Offhand].some((s) => e?.getEquipment(s)?.typeId === "empanadaland:volantin");
+    if (!held || !available("dieciocho")) continue;
+    try {
+      const top = p.dimension.getTopmostBlock({ x: Math.floor(p.location.x), z: Math.floor(p.location.z) });
+      if (!top || top.location.y < p.location.y) p.addEffect("slow_falling", 60, { amplifier: 0, showParticles: false });
+    } catch (_) {}
+  }
+}, 20);
+
+// Crecimiento de tomates y cebollas (cultivo_*): sube el estado «crecimiento» de 0 a 7.
+system.beforeEvents.startup.subscribe(({ blockComponentRegistry }) => {
+  blockComponentRegistry.registerCustomComponent("empanadaland:crecer", {
+    onTick(e) {
+      const key = "empanadaland:crecimiento";
+      const g = e.block.permutation.getState(key);
+      if (typeof g !== "number" || g >= 7) return;
+      const below = e.block.below();
+      if (below?.typeId !== "minecraft:farmland") return;
+      if (Math.random() < 0.55) e.block.setPermutation(e.block.permutation.withState(key, g + 1));
+    },
+  });
+});
 
 // Saludo de temporada al entrar al mundo.
 world.afterEvents.playerSpawn.subscribe((ev) => {

@@ -64,13 +64,20 @@ Se activan por rango de fechas (ver README, «Temporadas»). Fechas por defecto,
 
 | Temporada | ID | Fechas por defecto | Contenido |
 |---|---|---|---|
-| Fiestas Patrias | `dieciocho` | 10/09 → 25/09 | Contenido base 1.1.0 (siempre disponible; solo saludo) |
+| Fiestas Patrias | `dieciocho` | 10/09 → 25/09 | Volantín |
 | Vendimia (otoño) | `vendimia` | 15/03 → 31/05 | Calzones rotos, Mosto de uva |
 | Invierno | `invierno` | 01/06 → 31/08 | Sopaipilla pasada, Cazuela, Pan amasado, Chocolate caliente, Estufa a parafina |
-| Navidad y Año Nuevo | `navidad` | 01/12 → 06/01 | Ornamento navideño, Pan de pascua, Papas duquesas, Pavo navideño, Cola de mono, Árbol de Navidad, Regalo de Navidad |
+| Navidad | `navidad` | 01/12 → 06/01 | Ornamento navideño, Pan de pascua, Papas duquesas, Pavo navideño, Cola de mono, Árbol de Navidad, Regalo de Navidad |
 | Verano | `verano` | 15/12 → 14/03 | Tabla de surf, Humitas, Ensalada chilena, Melvin (melón con vino), Traje de baño, Quitasol de playa |
+| Año Nuevo | `anonuevo` | 28/12 → 05/01 | Cotillón, Lentejas, Doce uvas, Champaña |
 
-### Navidad y Año Nuevo
+### Fiestas Patrias
+
+| | Nombre | ID | Nutr./Sat. · efectos |
+|---|---|---|---|
+| <img src='java/src/main/resources/assets/empanadaland/textures/item/volantin.png' width='32'> | Volantín | `empanadaland:volantin` | — |
+
+### Navidad
 
 | | Nombre | ID | Nutr./Sat. · efectos |
 |---|---|---|---|
@@ -109,6 +116,15 @@ Se activan por rango de fechas (ver README, «Temporadas»). Fechas por defecto,
 |---|---|---|---|
 | <img src='java/src/main/resources/assets/empanadaland/textures/item/calzones_rotos.png' width='32'> | Calzones rotos | `empanadaland:calzones_rotos` | 6 / 0.7 · Saturación I (3s), Velocidad I (20s) |
 | <img src='java/src/main/resources/assets/empanadaland/textures/item/mosto_uva.png' width='32'> | Mosto de uva | `empanadaland:mosto_uva` | 3 / 0.3 · Regeneración I (5s), Velocidad I (30s) |
+
+### Año Nuevo
+
+| | Nombre | ID | Nutr./Sat. · efectos |
+|---|---|---|---|
+| <img src='java/src/main/resources/assets/empanadaland/textures/item/lentejas.png' width='32'> | Lentejas | `empanadaland:lentejas` | 7 / 0.8 · Absorción I (120s), Saturación I (3s) |
+| <img src='java/src/main/resources/assets/empanadaland/textures/item/doce_uvas.png' width='32'> | Doce uvas | `empanadaland:doce_uvas` | 4 / 0.5 · Regeneración I (10s), Salto mejorado I (30s) |
+| <img src='java/src/main/resources/assets/empanadaland/textures/item/champana.png' width='32'> | Champaña | `empanadaland:champana` | 3 / 0.3 · Velocidad I (40s), Salto mejorado I (30s), Náusea I (5s) |
+| <img src='java/src/main/resources/assets/empanadaland/textures/item/cotillon.png' width='32'> | Cotillón | `empanadaland:cotillon` | — |
 
 > **Bonos de verano:** Traje de baño: Gracia del delfín I mientras estás en el agua. Tabla de surf (en la mano): Gracia del delfín II en el agua (no es montable).
 
@@ -154,7 +170,7 @@ Se activan por rango de fechas (ver README, «Temporadas»). Fechas por defecto,
 | **Regalo de Navidad** ×1 | Mesa de crafteo (con forma; `·` = vacío) | `RWR / WOW / RWR` con `R`=Lana roja, `W`=Lana blanca, `O`=**Ornamento navideño** |
 | **Melvin (melón con vino)** ×1 | Mesa de crafteo (sin forma) | 3× Rodaja de sandía/melón + **Botella de vino blanco** + Azúcar + Hielo |
 | **Humitas** ×2 | Mesa de crafteo (sin forma) | 2× **Pastelera de choclo** + Alga seca + Azúcar |
-| **Ensalada chilena** ×1 | Mesa de crafteo (sin forma) | Remolacha + Zanahoria + Helecho + Cuenco |
+| **Ensalada chilena** ×1 | Mesa de crafteo (sin forma) | **Tomate** + **Cebolla** + Helecho + Cuenco |
 | **Traje de baño** ×1 | Mesa de crafteo (con forma; `·` = vacío) | `BBB / B·B` con `B`=Lana azul |
 | **Tabla de surf** ×1 | Mesa de crafteo (con forma; `·` = vacío) | `B / P / P` con `B`=Tinte azul, `P`=Tablones de abedul |
 | **Quitasol de playa** ×1 | Mesa de crafteo (con forma; `·` = vacío) | `RWR / ·S· / ·S·` con `R`=Lana roja, `W`=Lana blanca, `S`=Palo |
@@ -163,5 +179,12 @@ Se activan por rango de fechas (ver README, «Temporadas»). Fechas por defecto,
 | **Pan amasado** ×1 | Horno / ahumador | **Masa de empanada** |
 | **Chocolate caliente** ×1 | Mesa de crafteo (sin forma) | 2× Cacao + Cubo de leche + Azúcar + Botella de cristal |
 | **Estufa a parafina** ×1 | Mesa de crafteo (con forma; `·` = vacío) | `IGI / ICI / III` con `I`=Lingote de hierro, `G`=Panel de cristal, `C`=Carbón |
+| **Semillas de tomate** ×2 | Mesa de crafteo (sin forma) | **Tomate** |
+| **Semillas de cebolla** ×2 | Mesa de crafteo (sin forma) | **Cebolla** |
+| **Volantín** ×1 | Mesa de crafteo (sin forma) | 2× Papel + minecraft:string + Palo + Tinte rojo |
+| **Cotillón** ×2 | Mesa de crafteo (sin forma) | Papel + Tinte rojo + Tinte azul + minecraft:gunpowder |
+| **Lentejas** ×1 | Mesa de crafteo (sin forma) | Cuenco + 2× minecraft:wheat_seeds + Zanahoria + minecraft:cooked_porkchop |
+| **Doce uvas** ×1 | Mesa de crafteo (sin forma) | 6× Bayas dulces |
+| **Champaña** ×1 | Mesa de crafteo (sin forma) | **Botella de vino blanco** + Azúcar + Bola de nieve |
 | **Calzones rotos** ×3 | Mesa de crafteo (sin forma) | **Masa de empanada** + Azúcar + Huevo |
 | **Mosto de uva** ×1 | Mesa de crafteo (sin forma) | Bayas dulces + Bayas luminosas + Azúcar + Botella de cristal |

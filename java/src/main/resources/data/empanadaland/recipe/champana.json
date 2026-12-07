@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "empanadaland:botella_vino_blanco",
+    "minecraft:sugar",
+    "minecraft:snowball"
+  ],
+  "result": {
+    "id": "empanadaland:champana",
+    "count": 1
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "empanadaland:season_active",
+      "season": "anonuevo"
+    }
+  ]
+}

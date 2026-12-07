@@ -60,6 +60,30 @@
     },
     "empanadaland_estufa_rejilla": {
       "textures": "textures/blocks/empanadaland_estufa_rejilla"
+    },
+    "empanadaland_cultivo_tomate_0": {
+      "textures": "textures/blocks/empanadaland_cultivo_tomate_0"
+    },
+    "empanadaland_cultivo_tomate_1": {
+      "textures": "textures/blocks/empanadaland_cultivo_tomate_1"
+    },
+    "empanadaland_cultivo_tomate_2": {
+      "textures": "textures/blocks/empanadaland_cultivo_tomate_2"
+    },
+    "empanadaland_cultivo_tomate_3": {
+      "textures": "textures/blocks/empanadaland_cultivo_tomate_3"
+    },
+    "empanadaland_cultivo_cebolla_0": {
+      "textures": "textures/blocks/empanadaland_cultivo_cebolla_0"
+    },
+    "empanadaland_cultivo_cebolla_1": {
+      "textures": "textures/blocks/empanadaland_cultivo_cebolla_1"
+    },
+    "empanadaland_cultivo_cebolla_2": {
+      "textures": "textures/blocks/empanadaland_cultivo_cebolla_2"
+    },
+    "empanadaland_cultivo_cebolla_3": {
+      "textures": "textures/blocks/empanadaland_cultivo_cebolla_3"
     }
   }
 }

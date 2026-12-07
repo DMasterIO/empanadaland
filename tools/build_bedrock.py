@@ -44,7 +44,7 @@ def build(bp, rp, imgs, armor_a, armor_b, icon, swim_b):
         "texture_data": {f"{MOD_ID}_{n}": {"textures": f"textures/items/{MOD_ID}_{n}"} for n in mods}})
     wj(f"{rp}/textures/terrain_texture.json", {"resource_pack_name": "empanadaland", "texture_name": "atlas.terrain", "padding": 8, "num_mip_levels": 4,
         "texture_data": {f"{MOD_ID}_{v}": {"textures": f"textures/blocks/{MOD_ID}_{v}"} for b in BLOCK_TEXTURES.values() for v in b.values()}})
-    wj(f"{rp}/blocks.json", {"format_version": [1, 1, 0], **{f"{MOD_ID}:{b[0]}": {"sound": "wood" if b[0] not in BLOCKS_METAL else "metal"} for b in ALL_BLOCKS}})
+    wj(f"{rp}/blocks.json", {"format_version": [1, 1, 0], **{f"{MOD_ID}:{b[0]}": {"sound": "wood" if b[0] not in BLOCKS_METAL else "metal"} for b in ALL_BLOCKS}, **{f"{MOD_ID}:{c[0]}": {"sound": "grass"} for c in CROPS}})
     # --- items
     def item_base(i, cat, grp, extra):
         comps = {"minecraft:icon": {"textures": {"default": f"{MOD_ID}_{i}"}}, "minecraft:display_name": {"value": f"item.{MOD_ID}:{i}.name"}}
@@ -52,7 +52,8 @@ def build(bp, rp, imgs, armor_a, armor_b, icon, swim_b):
         return {"format_version": FMT, "minecraft:item": {"description": {"identifier": f"{MOD_ID}:{i}",
                 "menu_category": {"category": cat, "group": grp}}, "components": comps}}
     for (i, *_r) in ALL_PLAIN:
-        wj(f"{bp}/items/{i}.json", item_base(i, "items", "itemGroup.name.miscFood", {"minecraft:max_stack_size": 1 if i == "tabla_surf" else 64}))
+        wj(f"{bp}/items/{i}.json", item_base(i, "items", "itemGroup.name.miscFood", {"minecraft:max_stack_size": 1 if i == "tabla_surf" else 64,
+            **({"minecraft:block_placer": {"block": f"{MOD_ID}:{[c[0] for c in CROPS if c[2] == i][0]}", "use_on": ["minecraft:farmland"]}} if i.startswith("semillas_") else {})}))
     for (i, es, en, nut, sat, fx) in ALL_FOODS:
         wj(f"{bp}/items/{i}.json", item_base(i, "items", "itemGroup.name.miscFood", {"minecraft:max_stack_size": 64,
             "minecraft:use_modifiers": {"use_duration": 1.6, "movement_modifier": 0.35},
@@ -114,6 +115,28 @@ def build(bp, rp, imgs, armor_a, armor_b, icon, swim_b):
                  "functions": [{"function": "set_count", "count": {"min": lo, "max": hi}}]} for n, w, lo, hi in GIFT_LOOT]}]})
         else:
             wj(f"{bp}/loot_tables/blocks/{b}.json", {"pools": [{"rolls": 1, "entries": [{"type": "item", "name": f"{MOD_ID}:{b}"}]}]})
+    for (cb, prod, seed) in CROPS:
+        geo_mi = {f"s{i}": {"texture": f"{MOD_ID}_{cb}_{i}", "render_method": "alpha_test"} for i in range(4)}
+        perms = [{"condition": f"q.block_state('{MOD_ID}:crecimiento') == {age}", "components": {
+                    "minecraft:material_instances": {"*": {"texture": f"{MOD_ID}_{cb}_{CROP_STAGE[age]}", "render_method": "alpha_test"}}}}
+                 for age in range(8)]
+        perms.append({"condition": f"q.block_state('{MOD_ID}:crecimiento') == 7", "components": {"minecraft:loot": f"loot_tables/blocks/{cb}_maduro.json"}})
+        wj(f"{bp}/blocks/{cb}.json", {"format_version": FMT, "minecraft:block": {"description": {"identifier": f"{MOD_ID}:{cb}",
+            "states": {f"{MOD_ID}:crecimiento": list(range(8))}, "menu_category": {"category": "none"}},
+            "components": {"minecraft:geometry": "minecraft:geometry.cross",
+                           "minecraft:material_instances": {"*": {"texture": f"{MOD_ID}_{cb}_0", "render_method": "alpha_test"}},
+                           "minecraft:collision_box": False, "minecraft:selection_box": {"origin": [-6, 0, -6], "size": [12, 10, 12]},
+                           "minecraft:destructible_by_mining": {"seconds_to_destroy": 0},
+                           "minecraft:placement_filter": {"conditions": [{"allowed_faces": ["up"], "block_filter": ["minecraft:farmland"]}]},
+                           "minecraft:loot": f"loot_tables/blocks/{cb}.json",
+                           "minecraft:tick": {"interval_range": [200, 400], "looping": True},
+                           "minecraft:custom_components": [f"{MOD_ID}:crecer"],
+                           "minecraft:display_name": f"tile.{MOD_ID}:{cb}.name"},
+            "permutations": perms}})
+        wj(f"{bp}/loot_tables/blocks/{cb}.json", {"pools": [{"rolls": 1, "entries": [{"type": "item", "name": f"{MOD_ID}:{seed}"}]}]})
+        wj(f"{bp}/loot_tables/blocks/{cb}_maduro.json", {"pools": [
+            {"rolls": 1, "entries": [{"type": "item", "name": f"{MOD_ID}:{seed}"}]},
+            {"rolls": 1, "entries": [{"type": "item", "name": f"{MOD_ID}:{prod}", "functions": [{"function": "set_count", "count": {"min": 1, "max": 3}}]}]}]})
     # el icono de bloque (inventario) usa item_texture
     # --- recetas
     for r in RECIPES:
@@ -138,6 +161,7 @@ def build(bp, rp, imgs, armor_a, armor_b, icon, swim_b):
         L = []
         for t in ALL_ITEMS: L.append(f"item.{MOD_ID}:{t[0]}.name={t[idx]}")
         for t in ALL_BLOCKS: L.append(f"tile.{MOD_ID}:{t[0]}.name={t[idx]}"); L.append(f"item.{MOD_ID}:{t[0]}.name={t[idx]}")
+        for cb, _p, _s in CROPS: L.append(f"tile.{MOD_ID}:{cb}.name={CROP_ES[cb][idx - 1]}")
         wt(f"{rp}/texts/{code}.lang", "\n".join(L) + "\n")
     wj(f"{rp}/texts/languages.json", ["en_US", "en_GB", "es_ES", "es_MX"])
     # --- script
@@ -249,6 +273,33 @@ system.runInterval(() => {
     if (amp >= 0) p.addEffect("dolphins_grace", 60, { amplifier: amp, showParticles: false });
   }
 }, 20);
+
+// Volantín (en la mano, con cielo despejado): Caída lenta. Siempre disponible (Fiestas Patrias es contenido base).
+system.runInterval(() => {
+  for (const p of world.getAllPlayers()) {
+    const e = p.getComponent("minecraft:equippable");
+    const held = [EquipmentSlot.Mainhand, EquipmentSlot.Offhand].some((s) => e?.getEquipment(s)?.typeId === "__MOD__:volantin");
+    if (!held || !available("dieciocho")) continue;
+    try {
+      const top = p.dimension.getTopmostBlock({ x: Math.floor(p.location.x), z: Math.floor(p.location.z) });
+      if (!top || top.location.y < p.location.y) p.addEffect("slow_falling", 60, { amplifier: 0, showParticles: false });
+    } catch (_) {}
+  }
+}, 20);
+
+// Crecimiento de tomates y cebollas (cultivo_*): sube el estado «crecimiento» de 0 a 7.
+system.beforeEvents.startup.subscribe(({ blockComponentRegistry }) => {
+  blockComponentRegistry.registerCustomComponent("__MOD__:crecer", {
+    onTick(e) {
+      const key = "__MOD__:crecimiento";
+      const g = e.block.permutation.getState(key);
+      if (typeof g !== "number" || g >= 7) return;
+      const below = e.block.below();
+      if (below?.typeId !== "minecraft:farmland") return;
+      if (Math.random() < 0.55) e.block.setPermutation(e.block.permutation.withState(key, g + 1));
+    },
+  });
+});
 
 // Saludo de temporada al entrar al mundo.
 world.afterEvents.playerSpawn.subscribe((ev) => {

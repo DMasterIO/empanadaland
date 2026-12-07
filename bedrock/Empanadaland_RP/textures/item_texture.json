@@ -47,6 +47,21 @@
     "empanadaland_tabla_surf": {
       "textures": "textures/items/empanadaland_tabla_surf"
     },
+    "empanadaland_volantin": {
+      "textures": "textures/items/empanadaland_volantin"
+    },
+    "empanadaland_cotillon": {
+      "textures": "textures/items/empanadaland_cotillon"
+    },
+    "empanadaland_cebolla": {
+      "textures": "textures/items/empanadaland_cebolla"
+    },
+    "empanadaland_semillas_tomate": {
+      "textures": "textures/items/empanadaland_semillas_tomate"
+    },
+    "empanadaland_semillas_cebolla": {
+      "textures": "textures/items/empanadaland_semillas_cebolla"
+    },
     "empanadaland_empanada_pino": {
       "textures": "textures/items/empanadaland_empanada_pino"
     },
@@ -86,6 +101,15 @@
     "empanadaland_pan_amasado": {
       "textures": "textures/items/empanadaland_pan_amasado"
     },
+    "empanadaland_tomate": {
+      "textures": "textures/items/empanadaland_tomate"
+    },
+    "empanadaland_lentejas": {
+      "textures": "textures/items/empanadaland_lentejas"
+    },
+    "empanadaland_doce_uvas": {
+      "textures": "textures/items/empanadaland_doce_uvas"
+    },
     "empanadaland_calzones_rotos": {
       "textures": "textures/items/empanadaland_calzones_rotos"
     },
@@ -112,6 +136,9 @@
     },
     "empanadaland_mosto_uva": {
       "textures": "textures/items/empanadaland_mosto_uva"
+    },
+    "empanadaland_champana": {
+      "textures": "textures/items/empanadaland_champana"
     },
     "empanadaland_chupalla": {
       "textures": "textures/items/empanadaland_chupalla"

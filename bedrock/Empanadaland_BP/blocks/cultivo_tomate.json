@@ -1,0 +1,168 @@
+{
+  "format_version": "1.21.100",
+  "minecraft:block": {
+    "description": {
+      "identifier": "empanadaland:cultivo_tomate",
+      "states": {
+        "empanadaland:crecimiento": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "menu_category": {
+        "category": "none"
+      }
+    },
+    "components": {
+      "minecraft:geometry": "minecraft:geometry.cross",
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "empanadaland_cultivo_tomate_0",
+          "render_method": "alpha_test"
+        }
+      },
+      "minecraft:collision_box": false,
+      "minecraft:selection_box": {
+        "origin": [
+          -6,
+          0,
+          -6
+        ],
+        "size": [
+          12,
+          10,
+          12
+        ]
+      },
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 0
+      },
+      "minecraft:placement_filter": {
+        "conditions": [
+          {
+            "allowed_faces": [
+              "up"
+            ],
+            "block_filter": [
+              "minecraft:farmland"
+            ]
+          }
+        ]
+      },
+      "minecraft:loot": "loot_tables/blocks/cultivo_tomate.json",
+      "minecraft:tick": {
+        "interval_range": [
+          200,
+          400
+        ],
+        "looping": true
+      },
+      "minecraft:custom_components": [
+        "empanadaland:crecer"
+      ],
+      "minecraft:display_name": "tile.empanadaland:cultivo_tomate.name"
+    },
+    "permutations": [
+      {
+        "condition": "q.block_state('empanadaland:crecimiento') == 0",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "empanadaland_cultivo_tomate_0",
+              "render_method": "alpha_test"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('empanadaland:crecimiento') == 1",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "empanadaland_cultivo_tomate_0",
+              "render_method": "alpha_test"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('empanadaland:crecimiento') == 2",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "empanadaland_cultivo_tomate_1",
+              "render_method": "alpha_test"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('empanadaland:crecimiento') == 3",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "empanadaland_cultivo_tomate_1",
+              "render_method": "alpha_test"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('empanadaland:crecimiento') == 4",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "empanadaland_cultivo_tomate_2",
+              "render_method": "alpha_test"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('empanadaland:crecimiento') == 5",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "empanadaland_cultivo_tomate_2",
+              "render_method": "alpha_test"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('empanadaland:crecimiento') == 6",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "empanadaland_cultivo_tomate_2",
+              "render_method": "alpha_test"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('empanadaland:crecimiento') == 7",
+        "components": {
+          "minecraft:material_instances": {
+            "*": {
+              "texture": "empanadaland_cultivo_tomate_3",
+              "render_method": "alpha_test"
+            }
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('empanadaland:crecimiento') == 7",
+        "components": {
+          "minecraft:loot": "loot_tables/blocks/cultivo_tomate_maduro.json"
+        }
+      }
+    ]
+  }
+}

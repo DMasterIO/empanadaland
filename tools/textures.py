@@ -218,6 +218,47 @@ ITEMS.update({
     "mosto_uva": lambda: glass(c("6a2a7a"), None, [(6, 7, c("9a4aaa")), (9, 10, c("9a4aaa"))]), "traje_bano": trunks,
 })
 
+def tomato_item():
+    k = Cv(); k.ell(8, 9, 5.5, 5, PAL["red"]); k.rect(6, 3, 10, 4, PAL["green"]); k.p(8, 2, PAL["green"]); k.p(5, 4, PAL["green"]); k.p(11, 4, PAL["green"])
+    k.p(5, 7, c("f08a7a")); k.p(6, 6, c("f08a7a")); return k
+def onion_item():
+    k = Cv(); k.ell(8, 10, 5, 4.6, c("d8b0e0")); k.ell(8, 10, 3, 4, c("c890d0")); k.rect(7, 3, 8, 5, PAL["green"]); k.p(7, 2, PAL["green"]); k.p(8, 2, PAL["green"])
+    k.rect(7, 14, 8, 15, PAL["white"]); k.p(5, 9, PAL["white"]); k.p(5, 10, PAL["white"]); return k
+def seed_packet(col):
+    k = Cv(); k.rect(3, 2, 12, 14, PAL["cream"]); k.rect(3, 2, 12, 4, col); k.ell(8, 9, 2.6, 2.6, col)
+    for x, y in [(6, 12), (8, 12), (10, 12)]: k.p(x, y, PAL["dbrown"])
+    return k
+def kite():
+    k = Cv(); cols = [PAL["blue"], PAL["white"], PAL["red"], PAL["white"]]
+    for y in range(1, 11):
+        w = min(y, 10 - y) + 1
+        for x in range(8 - w, 8 + w): k.p(x, y, cols[(0 if x < 8 else 2) + (0 if y < 5 else 1)])
+    k.line(8, 1, 8, 10, PAL["dbrown"]); k.line(3, 5, 12, 5, PAL["dbrown"])
+    for i, (x, y) in enumerate([(8, 11), (7, 12), (9, 13), (8, 14)]): k.rect(x, y, x + 1, y, [PAL["red"], PAL["white"], PAL["blue"], PAL["red"]][i])
+    return k
+def party():
+    k = Cv()
+    for y in range(3, 14):
+        w = (y - 3) // 2 + 1
+        for x in range(8 - w, 8 + w): k.p(x, y, PAL["blue"] if (x + y) % 3 else PAL["yellow"])
+    k.rect(7, 1, 8, 2, PAL["red"]); k.rect(4, 13, 11, 13, PAL["red"])
+    for x, y in [(2, 5), (13, 4), (12, 9), (3, 10), (14, 13), (1, 14)]: k.p(x, y, [PAL["red"], PAL["green"], PAL["yellow"]][(x + y) % 3])
+    return k
+def grapes():
+    k = Cv(); k.rect(7, 1, 8, 3, PAL["brown"]); k.p(9, 2, PAL["green"]); k.p(10, 2, PAL["green"])
+    for r, row in enumerate([(5, 8, 11), (6, 9), (7, 10), (8,)]):
+        pass
+    for (x, y) in [(5, 4), (8, 4), (11, 4), (6, 7), (9, 7), (7, 10), (10, 10), (8, 13), (5, 8), (11, 8)]:
+        k.ell(x + .5, y + 1, 1.7, 1.7, c("5a2a7a")); k.p(x, y, c("9a5aaa"))
+    return k
+def champagne():
+    k = bottle(c("2a5a2a"), PAL["yellow"], PAL["yellow"]); k.rect(7, 0, 8, 0, PAL["yellow"]); k.rect(6, 3, 9, 3, PAL["yellow"]); return k
+def lentils():
+    return bowl(c("8a5a2a"), [(5, 6, c("c88a3a")), (8, 7, c("a86a2a")), (10, 6, c("c88a3a")), (7, 5, c("6a3a1a")), (11, 8, c("a86a2a")), (6, 8, c("6a3a1a"))])
+ITEMS.update({"tomate": tomato_item, "cebolla": onion_item, "semillas_tomate": lambda: seed_packet(PAL["red"]),
+              "semillas_cebolla": lambda: seed_packet(c("c890d0")), "volantin": kite, "cotillon": party, "doce_uvas": grapes,
+              "champana": champagne, "lentejas": lentils})
+
 def block_tex():
     T = {}
     k = Cv(); k.rect(0, 0, 15, 15, PAL["brown"])
@@ -293,6 +334,22 @@ def block_tex():
     k.rect(0, 0, 15, 1, PAL["dark"]); k.rect(0, 14, 15, 15, PAL["dark"])
     for y in (4, 8, 12): k.rect(0, y, 15, y, PAL["dark"])
     T["estufa_rejilla"] = k
+    # ---- cultivos (4 etapas) ----
+    def stalk(k, h, col, x=8):
+        for y in range(15, 15 - h, -1): k.p(x, y, col)
+    for name, fruit in (("cultivo_tomate", PAL["red"]), ("cultivo_cebolla", c("d8b0e0"))):
+        for st in range(4):
+            k = Cv(); g, gd = c("4a9a3a"), c("2a6a2a")
+            for x in (3, 8, 13):
+                h = (3, 6, 10, 13)[st]; stalk(k, h, gd, x)
+                for i in range(1 + st):
+                    k.p(x - 1, 15 - h + 1 + i * 2, g); k.p(x + 1, 15 - h + 2 + i * 2, g)
+                if st == 3:
+                    if name == "cultivo_tomate":
+                        for dy in (6, 9): k.ell(x + .5, 15 - dy + .5, 1.6, 1.6, fruit)
+                    else:
+                        k.ell(x + .5, 14, 2, 1.6, fruit)
+            T[f"{name}_{st}"] = k
     return T
 
 ARMOR_COL = {"chupalla": (PAL["straw"], PAL["red"]), "manta_huaso": (PAL["red"], PAL["white"]), "espuelas": (PAL["brown"], PAL["iron"])}

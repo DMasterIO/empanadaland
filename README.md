@@ -94,10 +94,11 @@ Cada temporada trae su idiosincrasia chilena y se activa por rango de fechas (he
 
 | Temporada | ID | Fechas por defecto | Contenido |
 |---|---|---|---|
-| Fiestas Patrias | `dieciocho` | 10/09 → 25/09 | El contenido base de 1.1.0 (nunca se restringe; solo saludo) |
+| Fiestas Patrias | `dieciocho` | 10/09 → 25/09 | El contenido base de 1.1.0 (nunca se restringe) y el **volantín** (en la mano con cielo despejado: Caída lenta) |
 | Vendimia (otoño) | `vendimia` | 15/03 → 31/05 | Calzones rotos, mosto de uva |
 | Invierno | `invierno` | 01/06 → 31/08 | Sopaipilla pasada, cazuela, pan amasado, chocolate caliente, **estufa a parafina** (bloque, da luz) |
-| Navidad y Año Nuevo | `navidad` | 01/12 → 06/01 | Pan de pascua, cola de mono, papas duquesas, pavo navideño, ornamento navideño, **árbol de Navidad** y **regalo** (bloques; el regalo se abre al romperlo y suelta comida u ornamentos) |
+| Navidad | `navidad` | 01/12 → 06/01 | Pan de pascua, cola de mono, papas duquesas, pavo navideño, ornamento navideño, **árbol de Navidad** y **regalo** (bloques; el regalo se abre al romperlo y suelta comida u ornamentos) |
+| Año Nuevo | `anonuevo` | 28/12 → 05/01 | Cotillón, lentejas, doce uvas, champaña |
 | Verano | `verano` | 15/12 → 14/03 | Melvin (melón con vino), humitas, ensalada chilena, pastel de choclo (ya existente: aparece en el botín de verano), **traje de baño**, **tabla de surf**, **quitasol de playa** (bloque) |
 
 Las temporadas pueden solaparse (en Chile la Navidad cae en pleno verano). Cuando una temporada está activa:
@@ -106,6 +107,9 @@ Las temporadas pueden solaparse (en Chile la Navidad cae en pleno verano). Cuand
 - Verano: el **traje de baño** puesto da Gracia del delfín I en el agua y la **tabla de surf** en la mano da Gracia del delfín II (no es montable; es un bono de nado).
 
 Fuera de temporada: en **Java** las recetas, el botín y las cajas de las temporadas «restringidas» no existen (los ítems ya fabricados siguen funcionando); en **Bedrock** el crafteo no se puede condicionar por fecha, así que se bloquea el **uso** (comer, beber, colocar) de los ítems de temporada con un aviso.
+
+#### Cultivos: tomate y cebolla (nuevo en 1.2.0)
+Cultivos de todo el año (no dependen de temporada). `semillas_tomate` y `semillas_cebolla` se plantan en tierra de cultivo y crecen en 8 etapas; al madurar sueltan 1-3 tomates o cebollas y las semillas. Las semillas se consiguen en los mismos cofres del botín base (o crafteando 1 tomate/cebolla en 2 semillas). La **ensalada chilena** usa ahora tomate y cebolla. El pebre conserva su receta original. Los cultivos no responden a harina de hueso en Bedrock (crecen solos con el tiempo).
 
 #### Configurar las temporadas
 **Java:** el primer arranque crea `config/empanadaland-temporadas.json`:
@@ -179,6 +183,15 @@ Fuera de temporada: en **Java** las recetas, el botín y las cajas de las tempor
 /give @s empanadaland:regalo_navidad
 /give @s empanadaland:quitasol
 /give @s empanadaland:estufa_parafina
+/give @s empanadaland:volantin
+/give @s empanadaland:cotillon
+/give @s empanadaland:lentejas
+/give @s empanadaland:doce_uvas
+/give @s empanadaland:champana
+/give @s empanadaland:tomate
+/give @s empanadaland:cebolla
+/give @s empanadaland:semillas_tomate
+/give @s empanadaland:semillas_cebolla
 ```
 
 ## Compilación
@@ -207,7 +220,7 @@ python3 tools/generate.py   # reescribe texturas, JSON de Java y Bedrock y CATAL
 
 ## Notas y limitaciones honestas
 - **Temporadas (1.2.0):** la tabla de surf no es montable (es un ítem con bono de nado) y el traje de baño solo tiene capa de «pantalón». En Java las recetas/botín se evalúan al cargar los datos: el mod ejecuta `/reload` solo cuando cambia el estado de una temporada (puede notarse un instante en servidores grandes; se desactiva con `recargarAutomaticamente: false`). En Bedrock las recetas no se pueden condicionar por fecha y el bloqueo fuera de temporada actúa sobre el uso; el script de temporadas **no se pudo probar dentro del juego** en este entorno (solo se validó el JSON y la sintaxis). La API `Date` usa la hora del servidor/anfitrión.
-- Sin tomates ni cebollas en vainilla: la ensalada chilena usa remolacha y zanahoria; el melvin usa vino blanco del mod y rodajas de melón.
+- El melvin usa vino blanco del mod y rodajas de melón. En Bedrock los cultivos usan la geometría `minecraft:geometry.cross` y un script para crecer; **no se probaron en el juego**.
 - **Java:** el código usa la API de 26.3 (nombres Mojang, `Identifier`, `Item.Properties.food(...)`). El entorno donde se generó el proyecto no tenía acceso a los repositorios de Fabric/Mojang, así que **la compilación debe verificarse en el CI o localmente**; si una firma cambió en 26.x, el error será puntual (ver `java/src/main/java`).
 - **Bedrock:** los efectos de comidas/tragos y el bono del conjunto se aplican con el script (`scripts/main.js`); Bedrock no permite agregar entradas a las tablas de loot de vanilla desde un add-on, por lo que se incluye una tabla propia `loot_tables/chests/empanadaland_despensa.json` (úsala con `/loot insert`, tablas de intercambio o estructuras propias). En Java sí se inyecta en cofres vanilla.
 - Bedrock no tiene idioma *es_CL*: se incluyen `es_MX`/`es_ES`/`en_US`/`en_GB`. Java incluye `es_cl` y `en_us`.

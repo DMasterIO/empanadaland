@@ -17,6 +17,11 @@
   "item.empanadaland.sopaipilla_cocida": "Cooked Sopaipilla",
   "item.empanadaland.ornamento_navidad": "Christmas Ornament",
   "item.empanadaland.tabla_surf": "Surfboard",
+  "item.empanadaland.volantin": "Kite (Volantín)",
+  "item.empanadaland.cotillon": "Party Favors (Cotillón)",
+  "item.empanadaland.cebolla": "Onion",
+  "item.empanadaland.semillas_tomate": "Tomato Seeds",
+  "item.empanadaland.semillas_cebolla": "Onion Seeds",
   "item.empanadaland.empanada_pino": "Pino Empanada",
   "item.empanadaland.empanada_queso": "Cheese Empanada",
   "item.empanadaland.pastel_choclo": "Corn Pie (Pastel de Choclo)",
@@ -30,6 +35,9 @@
   "item.empanadaland.sopaipilla_pasada": "Sopaipilla Pasada",
   "item.empanadaland.cazuela": "Cazuela (Chilean Stew)",
   "item.empanadaland.pan_amasado": "Pan Amasado",
+  "item.empanadaland.tomate": "Tomato",
+  "item.empanadaland.lentejas": "Lentejas (Lentils)",
+  "item.empanadaland.doce_uvas": "Twelve Grapes",
   "item.empanadaland.calzones_rotos": "Calzones Rotos",
   "item.empanadaland.piscola": "Piscola",
   "item.empanadaland.terremoto": "Terremoto",
@@ -39,6 +47,7 @@
   "item.empanadaland.melvin": "Melvin (Melon with Wine)",
   "item.empanadaland.chocolate_caliente": "Hot Chocolate",
   "item.empanadaland.mosto_uva": "Grape Must (Mosto)",
+  "item.empanadaland.champana": "Champaña (Sparkling Wine)",
   "item.empanadaland.chupalla": "Chupalla",
   "item.empanadaland.manta_huaso": "Huaso Blanket",
   "item.empanadaland.pantalon_huaso": "Huaso Trousers",
@@ -50,5 +59,7 @@
   "block.empanadaland.arbol_navidad": "Christmas Tree",
   "block.empanadaland.regalo_navidad": "Christmas Gift",
   "block.empanadaland.quitasol": "Beach Umbrella",
-  "block.empanadaland.estufa_parafina": "Paraffin Heater"
+  "block.empanadaland.estufa_parafina": "Paraffin Heater",
+  "block.empanadaland.cultivo_tomate": "Tomato Plant",
+  "block.empanadaland.cultivo_cebolla": "Onion Crop"
 }

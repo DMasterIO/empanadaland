@@ -51,7 +51,7 @@ def sect_season(sid):
         t = f"<img src='java/src/main/resources/assets/{MOD_ID}/textures/item/{i[0]}.png' width='32'>"
         out.append(f"| {t} | {i[1]} | `{MOD_ID}:{i[0]}` | — |")
     out.append("")
-for sid in ("navidad", "verano", "invierno", "vendimia"): sect_season(sid)
+for sid in ("dieciocho", "navidad", "verano", "invierno", "vendimia", "anonuevo"): sect_season(sid)
 out.append(f"> **Bonos de verano:** {TRAJE_BANO_BONUS_ES}\n")
 out.append("## Crafteos paso a paso\n\n| Resultado | Estación | Receta |\n|---|---|---|")
 out += [recipe(r) for r in RECIPES]

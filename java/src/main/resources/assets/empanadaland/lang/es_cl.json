@@ -17,6 +17,11 @@
   "item.empanadaland.sopaipilla_cocida": "Sopaipilla cocida",
   "item.empanadaland.ornamento_navidad": "Ornamento navideño",
   "item.empanadaland.tabla_surf": "Tabla de surf",
+  "item.empanadaland.volantin": "Volantín",
+  "item.empanadaland.cotillon": "Cotillón",
+  "item.empanadaland.cebolla": "Cebolla",
+  "item.empanadaland.semillas_tomate": "Semillas de tomate",
+  "item.empanadaland.semillas_cebolla": "Semillas de cebolla",
   "item.empanadaland.empanada_pino": "Empanada de pino",
   "item.empanadaland.empanada_queso": "Empanada de queso",
   "item.empanadaland.pastel_choclo": "Pastel de choclo",
@@ -30,6 +35,9 @@
   "item.empanadaland.sopaipilla_pasada": "Sopaipilla pasada",
   "item.empanadaland.cazuela": "Cazuela",
   "item.empanadaland.pan_amasado": "Pan amasado",
+  "item.empanadaland.tomate": "Tomate",
+  "item.empanadaland.lentejas": "Lentejas",
+  "item.empanadaland.doce_uvas": "Doce uvas",
   "item.empanadaland.calzones_rotos": "Calzones rotos",
   "item.empanadaland.piscola": "Piscola",
   "item.empanadaland.terremoto": "Terremoto",
@@ -39,6 +47,7 @@
   "item.empanadaland.melvin": "Melvin (melón con vino)",
   "item.empanadaland.chocolate_caliente": "Chocolate caliente",
   "item.empanadaland.mosto_uva": "Mosto de uva",
+  "item.empanadaland.champana": "Champaña",
   "item.empanadaland.chupalla": "Chupalla",
   "item.empanadaland.manta_huaso": "Manta de huaso",
   "item.empanadaland.pantalon_huaso": "Pantalón de huaso",
@@ -50,5 +59,7 @@
   "block.empanadaland.arbol_navidad": "Árbol de Navidad",
   "block.empanadaland.regalo_navidad": "Regalo de Navidad",
   "block.empanadaland.quitasol": "Quitasol de playa",
-  "block.empanadaland.estufa_parafina": "Estufa a parafina"
+  "block.empanadaland.estufa_parafina": "Estufa a parafina",
+  "block.empanadaland.cultivo_tomate": "Mata de tomate",
+  "block.empanadaland.cultivo_cebolla": "Cebollas (cultivo)"
 }

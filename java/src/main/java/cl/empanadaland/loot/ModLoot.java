@@ -41,6 +41,10 @@ public final class ModLoot {
 		SEASON_LOOT.put("invierno", new Object[][] {
 			entry(ModItems.SOPAIPILLA_PASADA, 8), entry(ModItems.CAZUELA, 5), entry(ModItems.PAN_AMASADO, 8),
 			entry(ModItems.CHOCOLATE_CALIENTE, 6), entry(ModBlocks.ESTUFA_PARAFINA.asItem(), 2)});
+		SEASON_LOOT.put("dieciocho", new Object[][] {
+			entry(ModItems.VOLANTIN, 8), entry(ModItems.TERREMOTO, 4), entry(ModItems.PISCOLA, 4), entry(ModItems.CHUPILCA_DEL_DIABLO, 3)});
+		SEASON_LOOT.put("anonuevo", new Object[][] {
+			entry(ModItems.LENTEJAS, 8), entry(ModItems.DOCE_UVAS, 8), entry(ModItems.CHAMPANA, 5), entry(ModItems.COTILLON, 6)});
 		SEASON_LOOT.put("vendimia", new Object[][] {
 			entry(ModItems.CALZONES_ROTOS, 8), entry(ModItems.MOSTO_UVA, 6),
 			entry(ModItems.BOTELLA_VINO_TINTO, 4), entry(ModItems.BOTELLA_VINO_BLANCO, 4)});
@@ -61,6 +65,10 @@ public final class ModLoot {
 			LootPool.Builder pool = LootPool.lootPool()
 					.when(LootItemRandomChanceCondition.randomChance(0.45f));
 			entries(pool, new Object[][] {
+				entry(ModItems.SEMILLAS_TOMATE, 5),
+				entry(ModItems.SEMILLAS_CEBOLLA, 5),
+				entry(ModItems.TOMATE, 4),
+				entry(ModItems.CEBOLLA, 4),
 				entry(ModItems.EMPANADA_PINO, 8),
 				entry(ModItems.EMPANADA_QUESO, 8),
 				entry(ModItems.ANTICUCHO, 5),

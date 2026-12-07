@@ -24,5 +24,11 @@
   },
   "empanadaland:estufa_parafina": {
     "sound": "metal"
+  },
+  "empanadaland:cultivo_tomate": {
+    "sound": "grass"
+  },
+  "empanadaland:cultivo_cebolla": {
+    "sound": "grass"
   }
 }

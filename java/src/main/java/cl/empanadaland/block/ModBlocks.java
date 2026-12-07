@@ -11,6 +11,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.material.PushReaction;
 
 public final class ModBlocks {
 	public static final Block BANDERA_CHILE = register("bandera_chile", ChileFlagBlock::new,
@@ -35,7 +36,18 @@ public final class ModBlocks {
 			p -> new HeaterBlock(p, new double[] {2, 0, 2.6, 14, 14.5, 13}),
 			BlockBehaviour.Properties.of().strength(1.5f, 4.0f).sound(SoundType.METAL).noOcclusion().lightLevel(state -> 12));
 
+	// ---- Cultivos (sin ítem de bloque: se plantan con las semillas) ----
+	public static final Block CULTIVO_TOMATE = registerCrop("cultivo_tomate", TomatoCropBlock::new);
+	public static final Block CULTIVO_CEBOLLA = registerCrop("cultivo_cebolla", OnionCropBlock::new);
+
 	private ModBlocks() {}
+
+	private static Block registerCrop(String name, Function<BlockBehaviour.Properties, Block> factory) {
+		ResourceKey<Block> key = ResourceKey.create(Registries.BLOCK, Empanadaland.id(name));
+		BlockBehaviour.Properties props = BlockBehaviour.Properties.of().noCollision().randomTicks().instabreak()
+				.sound(SoundType.CROP).pushReaction(PushReaction.DESTROY);
+		return Registry.register(BuiltInRegistries.BLOCK, key, factory.apply(props.setId(key)));
+	}
 
 	public static void initialize() {}
 

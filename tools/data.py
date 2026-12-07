@@ -64,14 +64,20 @@ SEASONS = [
     ("dieciocho", "Fiestas Patrias", "Fiestas Patrias", "09-10", "09-25", False, "¡Felices Fiestas Patrias! ¡Viva Chile!"),
     ("vendimia", "Vendimia (otoño)", "Harvest (Vendimia)", "03-15", "05-31", True, "¡Es temporada de vendimia! Calzones rotos y mosto de uva."),
     ("invierno", "Invierno", "Winter", "06-01", "08-31", True, "¡Llegó el invierno! Sopaipillas pasadas, cazuela y la estufa a parafina."),
-    ("navidad", "Navidad y Año Nuevo", "Christmas", "12-01", "01-06", True, "¡Feliz Navidad! Pan de pascua, cola de mono y el árbol te esperan."),
+    ("navidad", "Navidad", "Christmas", "12-01", "01-06", True, "¡Feliz Navidad! Pan de pascua, cola de mono y el árbol te esperan."),
     ("verano", "Verano", "Summer", "12-15", "03-14", True, "¡Es verano! Melvin, humitas, tablas de surf y quitasoles."),
+    ("anonuevo", "Año Nuevo", "New Year", "12-28", "01-05", True, "¡Feliz Año Nuevo! Lentejas, doce uvas y champaña para brindar."),
 ]
 SEASON_ES = {s[0]: s[1] for s in SEASONS}
 
 S_PLAIN = [
     ("ornamento_navidad", "Ornamento navideño", "Christmas Ornament"),
     ("tabla_surf", "Tabla de surf", "Surfboard"),
+    ("volantin", "Volantín", "Kite (Volantín)"),
+    ("cotillon", "Cotillón", "Party Favors (Cotillón)"),
+    ("cebolla", "Cebolla", "Onion"),
+    ("semillas_tomate", "Semillas de tomate", "Tomato Seeds"),
+    ("semillas_cebolla", "Semillas de cebolla", "Onion Seeds"),
 ]
 S_FOODS = [
     ("pan_pascua", "Pan de pascua", "Pan de Pascua", 6, 0.7, [("regeneration", 5, 0), ("absorption", 40, 0)]),
@@ -82,6 +88,9 @@ S_FOODS = [
     ("sopaipilla_pasada", "Sopaipilla pasada", "Sopaipilla Pasada", 8, 0.9, [("regeneration", 6, 0), ("absorption", 60, 0)]),
     ("cazuela", "Cazuela", "Cazuela (Chilean Stew)", 12, 1.0, [("regeneration", 8, 0), ("resistance", 60, 0), ("absorption", 30, 0)]),
     ("pan_amasado", "Pan amasado", "Pan Amasado", 5, 0.6, [("saturation", 3, 0)]),
+    ("tomate", "Tomate", "Tomato", 3, 0.4, [("saturation", 1, 0)]),
+    ("lentejas", "Lentejas", "Lentejas (Lentils)", 7, 0.8, [("absorption", 120, 0), ("saturation", 3, 0)]),
+    ("doce_uvas", "Doce uvas", "Twelve Grapes", 4, 0.5, [("regeneration", 10, 0), ("jump_boost", 30, 0)]),
     ("calzones_rotos", "Calzones rotos", "Calzones Rotos", 6, 0.7, [("saturation", 3, 0), ("speed", 20, 0)]),
 ]
 S_DRINKS = [
@@ -89,7 +98,11 @@ S_DRINKS = [
     ("melvin", "Melvin (melón con vino)", "Melvin (Melon with Wine)", 4, 0.4, [("fire_resistance", 60, 0), ("speed", 30, 0), ("nausea", 4, 0)]),
     ("chocolate_caliente", "Chocolate caliente", "Hot Chocolate", 4, 0.5, [("regeneration", 6, 0), ("absorption", 45, 0)]),
     ("mosto_uva", "Mosto de uva", "Grape Must (Mosto)", 3, 0.3, [("regeneration", 5, 0), ("speed", 30, 0)]),
+    ("champana", "Champaña", "Champaña (Sparkling Wine)", 3, 0.3, [("speed", 40, 0), ("jump_boost", 30, 0), ("nausea", 5, 0)]),
 ]
+# Cultivos: (id cultivo, producto, es producto, semilla)
+CROPS = [("cultivo_tomate", "tomate", "semillas_tomate"), ("cultivo_cebolla", "cebolla", "semillas_cebolla")]
+CROP_ES = {"cultivo_tomate": ("Mata de tomate", "Tomato Plant"), "cultivo_cebolla": ("Cebollas (cultivo)", "Onion Crop")}
 # Misma forma que ARMOR; el conjunto de textura se indica en ARMOR_SET.
 S_ARMOR = [("traje_bano", "Traje de baño", "Swimsuit", "LEGGINGS", "legs", 1, 80)]
 ARMOR_SET = {a[0]: "huaso" for a in ARMOR} | {"traje_bano": "traje_bano"}
@@ -105,6 +118,8 @@ SEASON_OF = {
     **{k: "verano" for k in ("tabla_surf", "humitas", "ensalada_chilena", "melvin", "traje_bano", "quitasol")},
     **{k: "invierno" for k in ("sopaipilla_pasada", "cazuela", "pan_amasado", "chocolate_caliente", "estufa_parafina")},
     **{k: "vendimia" for k in ("calzones_rotos", "mosto_uva")},
+    "volantin": "dieciocho",
+    **{k: "anonuevo" for k in ("cotillon", "lentejas", "doce_uvas", "champana")},
 }
 ALL_PLAIN = INTERMEDIATES + EXTRAS + S_PLAIN
 ALL_FOODS = FOODS + S_FOODS
@@ -121,7 +136,8 @@ SEASON_LOOT = {
     "verano": [("melvin", 5), ("humitas", 8), ("ensalada_chilena", 8), ("pastel_choclo", 4), ("traje_bano", 2), ("tabla_surf", 2), ("quitasol", 3)],
     "invierno": [("sopaipilla_pasada", 8), ("cazuela", 5), ("pan_amasado", 8), ("chocolate_caliente", 6), ("estufa_parafina", 2)],
     "vendimia": [("calzones_rotos", 8), ("mosto_uva", 6), ("botella_vino_tinto", 4), ("botella_vino_blanco", 4)],
-    "dieciocho": [(n, w) for n, w in []],  # se usa LOOT_ITEMS (siempre activo)
+    "dieciocho": [("volantin", 8), ("terremoto", 4), ("piscola", 4), ("chupilca_del_diablo", 3)],
+    "anonuevo": [("lentejas", 8), ("doce_uvas", 8), ("champana", 5), ("cotillon", 6)],
 }
 # Contenido del regalo de Navidad al romperlo: (ítem, peso, min, max)
 GIFT_LOOT = [("pan_pascua", 6, 1, 2), ("cola_mono", 4, 1, 1), ("papas_duquesas", 5, 1, 2), ("pavo_navideno", 3, 1, 1),
@@ -180,7 +196,7 @@ RECIPES = [
     # Verano
     sl("melvin", [V("melon_slice"), V("melon_slice"), V("melon_slice"), M("botella_vino_blanco"), V("sugar"), V("ice")], M("melvin")),
     sl("humitas", [M("pastelera_choclo"), M("pastelera_choclo"), V("dried_kelp"), V("sugar")], M("humitas"), 2),
-    sl("ensalada_chilena", [V("beetroot"), V("carrot"), V("fern"), V("bowl")], M("ensalada_chilena")),
+    sl("ensalada_chilena", [M("tomate"), M("cebolla"), V("fern"), V("bowl")], M("ensalada_chilena")),
     sh("traje_bano", ["BBB", "B B"], {"B": V("blue_wool")}, M("traje_bano")),
     sh("tabla_surf", ["B", "P", "P"], {"B": V("blue_dye"), "P": V("birch_planks")}, M("tabla_surf")),
     sh("quitasol", ["RWR", " S ", " S "], {"R": V("red_wool"), "W": V("white_wool"), "S": V("stick")}, M("quitasol")),
@@ -190,13 +206,23 @@ RECIPES = [
     sm("pan_amasado", M("masa_empanada"), M("pan_amasado")),
     sl("chocolate_caliente", [V("cocoa_beans"), V("cocoa_beans"), V("milk_bucket"), V("sugar"), V("glass_bottle")], M("chocolate_caliente")),
     sh("estufa_parafina", ["IGI", "ICI", "III"], {"I": V("iron_ingot"), "G": V("glass_pane"), "C": V("coal")}, M("estufa_parafina")),
+    # Cultivos
+    sl("semillas_tomate", [M("tomate")], M("semillas_tomate"), 2),
+    sl("semillas_cebolla", [M("cebolla")], M("semillas_cebolla"), 2),
+    # Fiestas Patrias
+    sl("volantin", [V("paper"), V("paper"), V("string"), V("stick"), V("red_dye")], M("volantin")),
+    # Año Nuevo
+    sl("cotillon", [V("paper"), V("red_dye"), V("blue_dye"), V("gunpowder")], M("cotillon"), 2),
+    sl("lentejas", [V("bowl"), V("wheat_seeds"), V("wheat_seeds"), V("carrot"), V("cooked_porkchop")], M("lentejas")),
+    sl("doce_uvas", [V("sweet_berries")] * 6, M("doce_uvas")),
+    sl("champana", [M("botella_vino_blanco"), V("sugar"), V("snowball")], M("champana")),
     # Vendimia
     sl("calzones_rotos", [M("masa_empanada"), V("sugar"), V("egg")], M("calzones_rotos"), 3),
     sl("mosto_uva", [V("sweet_berries"), V("glow_berries"), V("sugar"), V("glass_bottle")], M("mosto_uva")),
 ]
 
 # Loot de cofres (Java): (item, peso). Bloques y comidas.
-LOOT_ITEMS = [("empanada_pino", 8), ("empanada_queso", 8), ("anticucho", 5), ("sopaipilla_pebre", 5),
+LOOT_ITEMS = [("semillas_tomate", 5), ("semillas_cebolla", 5), ("tomate", 4), ("cebolla", 4), ("empanada_pino", 8), ("empanada_queso", 8), ("anticucho", 5), ("sopaipilla_pebre", 5),
               ("pastel_choclo", 2), ("harina", 6), ("botella_pisco", 3), ("botella_vino_tinto", 3),
               ("chupalla", 2), ("manta_huaso", 1), ("pantalon_huaso", 1), ("espuelas", 2),
               ("bandera_chile", 4), ("guirnalda_dieciochera", 5), ("parrilla", 2)]
@@ -265,3 +291,7 @@ BLOCK_TEXTURES.update({
     "estufa_parafina": {"cuerpo": "estufa_cuerpo", "tapa": "estufa_tapa", "rejilla": "estufa_rejilla"},
 })
 BLOCKS_METAL = ("parrilla", "estufa_parafina")
+# Texturas de las 4 etapas de cada cultivo; edad 0-7 -> etapa
+CROP_STAGE = [0, 0, 1, 1, 2, 2, 2, 3]
+for _c, _p, _s in CROPS:
+    BLOCK_TEXTURES[_c] = {f"s{i}": f"{_c}_{i}" for i in range(4)}
