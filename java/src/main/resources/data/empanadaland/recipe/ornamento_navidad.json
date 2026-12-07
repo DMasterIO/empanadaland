@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:gold_nugget",
+    "minecraft:red_dye",
+    "minecraft:glass_pane"
+  ],
+  "result": {
+    "id": "empanadaland:ornamento_navidad",
+    "count": 2
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "empanadaland:season_active",
+      "season": "navidad"
+    }
+  ]
+}

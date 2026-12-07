@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:melon_slice",
+    "minecraft:melon_slice",
+    "minecraft:melon_slice",
+    "empanadaland:botella_vino_blanco",
+    "minecraft:sugar",
+    "minecraft:ice"
+  ],
+  "result": {
+    "id": "empanadaland:melvin",
+    "count": 1
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "empanadaland:season_active",
+      "season": "verano"
+    }
+  ]
+}

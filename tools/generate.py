@@ -13,8 +13,11 @@ imgs, a, b = textures.write_all(jt, "/tmp/_unused_bt")
 # texturas de equipo (Java)
 for d, im in (("humanoid", a), ("humanoid_leggings", b), ("humanoid_baby", a)):
     os.makedirs(f"{jt}/entity/equipment/{d}", exist_ok=True); im.save(f"{jt}/entity/equipment/{d}/huaso.png")
+sa, sb = textures.swim_layers()
+for d, im in (("humanoid", sa), ("humanoid_leggings", sb), ("humanoid_baby", sa)):
+    im.save(f"{jt}/entity/equipment/{d}/traje_bano.png")
 icon = imgs["item/empanada_pino"].resize((128, 128), Image.NEAREST)
 icon.save(f"{ROOT}/java/src/main/resources/assets/{MOD_ID}/icon.png")
-build_bedrock.build(f"{ROOT}/bedrock/Empanadaland_BP", f"{ROOT}/bedrock/Empanadaland_RP", imgs, a, b, icon)
+build_bedrock.build(f"{ROOT}/bedrock/Empanadaland_BP", f"{ROOT}/bedrock/Empanadaland_RP", imgs, a, b, icon, sb)
 os.chdir(ROOT)
 print("OK")

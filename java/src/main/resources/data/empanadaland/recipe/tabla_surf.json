@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "B",
+    "P",
+    "P"
+  ],
+  "key": {
+    "B": "minecraft:blue_dye",
+    "P": "minecraft:birch_planks"
+  },
+  "result": {
+    "id": "empanadaland:tabla_surf",
+    "count": 1
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "empanadaland:season_active",
+      "season": "verano"
+    }
+  ]
+}

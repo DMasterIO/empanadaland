@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:cooked_chicken",
+    "minecraft:cooked_chicken",
+    "minecraft:apple",
+    "minecraft:sweet_berries",
+    "minecraft:bowl"
+  ],
+  "result": {
+    "id": "empanadaland:pavo_navideno",
+    "count": 1
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "empanadaland:season_active",
+      "season": "navidad"
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "format_version": "1.21.100",
+  "minecraft:block": {
+    "description": {
+      "identifier": "empanadaland:estufa_parafina",
+      "menu_category": {
+        "category": "items"
+      },
+      "traits": {
+        "minecraft:placement_direction": {
+          "enabled_states": [
+            "minecraft:cardinal_direction"
+          ]
+        }
+      }
+    },
+    "components": {
+      "minecraft:geometry": "geometry.empanadaland_estufa_parafina",
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "empanadaland_estufa_cuerpo",
+          "render_method": "alpha_test"
+        },
+        "cuerpo": {
+          "texture": "empanadaland_estufa_cuerpo",
+          "render_method": "alpha_test"
+        },
+        "tapa": {
+          "texture": "empanadaland_estufa_tapa",
+          "render_method": "alpha_test"
+        },
+        "rejilla": {
+          "texture": "empanadaland_estufa_rejilla",
+          "render_method": "alpha_test"
+        }
+      },
+      "minecraft:selection_box": {
+        "origin": [
+          -6,
+          0,
+          -5.5
+        ],
+        "size": [
+          12,
+          14.5,
+          10.5
+        ]
+      },
+      "minecraft:collision_box": {
+        "origin": [
+          -6,
+          0,
+          -5.5
+        ],
+        "size": [
+          12,
+          14.5,
+          10.5
+        ]
+      },
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 2.0
+      },
+      "minecraft:destructible_by_explosion": {
+        "explosion_resistance": 3.0
+      },
+      "minecraft:loot": "loot_tables/blocks/estufa_parafina.json",
+      "minecraft:display_name": "tile.empanadaland:estufa_parafina.name",
+      "minecraft:light_emission": 12
+    },
+    "permutations": [
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'north'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              180,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'east'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              90,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'south'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      {
+        "condition": "q.block_state('minecraft:cardinal_direction') == 'west'",
+        "components": {
+          "minecraft:transformation": {
+            "rotation": [
+              0,
+              270,
+              0
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

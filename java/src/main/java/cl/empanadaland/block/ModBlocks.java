@@ -21,6 +21,20 @@ public final class ModBlocks {
 			BlockBehaviour.Properties.of().strength(2.0f, 6.0f).sound(SoundType.METAL).noOcclusion()
 					.lightLevel(state -> 7).requiresCorrectToolForDrops());
 
+	// ---- Temporadas ----
+	public static final Block ARBOL_NAVIDAD = register("arbol_navidad",
+			p -> new ShapedDecorBlock(p, new double[] {7, 0, 7, 9, 3, 9}, new double[] {2.5, 3, 2.5, 13.5, 16, 13.5}),
+			BlockBehaviour.Properties.of().strength(0.5f).sound(SoundType.GRASS).noOcclusion().lightLevel(state -> 8));
+	public static final Block REGALO_NAVIDAD = register("regalo_navidad",
+			p -> new ShapedDecorBlock(p, new double[] {3, 0, 3, 13, 11.5, 13}),
+			BlockBehaviour.Properties.of().strength(0.4f).sound(SoundType.WOOL).noOcclusion());
+	public static final Block QUITASOL = register("quitasol",
+			p -> new ShapedDecorBlock(p, new double[] {7, 0, 7, 9, 12, 9}, new double[] {1, 11.5, 1, 15, 16, 15}),
+			BlockBehaviour.Properties.of().strength(0.5f).sound(SoundType.WOOL).noOcclusion());
+	public static final Block ESTUFA_PARAFINA = register("estufa_parafina",
+			p -> new HeaterBlock(p, new double[] {2, 0, 2.6, 14, 14.5, 13}),
+			BlockBehaviour.Properties.of().strength(1.5f, 4.0f).sound(SoundType.METAL).noOcclusion().lightLevel(state -> 12));
+
 	private ModBlocks() {}
 
 	public static void initialize() {}

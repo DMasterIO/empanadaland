@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:smelting",
+  "category": "food",
+  "ingredient": "empanadaland:masa_empanada",
+  "result": {
+    "id": "empanadaland:pan_amasado"
+  },
+  "experience": 0.35,
+  "cookingtime": 200,
+  "fabric:load_conditions": [
+    {
+      "condition": "empanadaland:season_active",
+      "season": "invierno"
+    }
+  ]
+}

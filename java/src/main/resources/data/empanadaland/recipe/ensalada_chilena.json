@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:beetroot",
+    "minecraft:carrot",
+    "minecraft:fern",
+    "minecraft:bowl"
+  ],
+  "result": {
+    "id": "empanadaland:ensalada_chilena",
+    "count": 1
+  },
+  "fabric:load_conditions": [
+    {
+      "condition": "empanadaland:season_active",
+      "season": "verano"
+    }
+  ]
+}

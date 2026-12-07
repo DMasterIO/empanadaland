@@ -2,6 +2,9 @@ package cl.empanadaland.loot;
 
 import cl.empanadaland.block.ModBlocks;
 import cl.empanadaland.item.ModItems;
+import cl.empanadaland.season.Seasons;
+import java.util.LinkedHashMap;
+import java.util.Map;
 import java.util.Set;
 import net.fabricmc.fabric.api.loot.v3.LootTableEvents;
 import net.minecraft.resources.ResourceKey;
@@ -22,6 +25,26 @@ public final class ModLoot {
 			BuiltInLootTables.PILLAGER_OUTPOST, BuiltInLootTables.ABANDONED_MINESHAFT,
 			BuiltInLootTables.SIMPLE_DUNGEON, BuiltInLootTables.WOODLAND_MANSION,
 			BuiltInLootTables.SHIPWRECK_SUPPLY, BuiltInLootTables.BURIED_TREASURE);
+
+	/** Botín extra por temporada (solo se inyecta mientras la temporada está activa). */
+	private static final Map<String, Object[][]> SEASON_LOOT = new LinkedHashMap<>();
+
+	static {
+		SEASON_LOOT.put("navidad", new Object[][] {
+			entry(ModItems.PAN_PASCUA, 8), entry(ModItems.COLA_MONO, 5), entry(ModItems.PAPAS_DUQUESAS, 6),
+			entry(ModItems.PAVO_NAVIDENO, 3), entry(ModItems.ORNAMENTO_NAVIDAD, 6),
+			entry(ModBlocks.ARBOL_NAVIDAD.asItem(), 2), entry(ModBlocks.REGALO_NAVIDAD.asItem(), 3)});
+		SEASON_LOOT.put("verano", new Object[][] {
+			entry(ModItems.MELVIN, 5), entry(ModItems.HUMITAS, 8), entry(ModItems.ENSALADA_CHILENA, 8),
+			entry(ModItems.PASTEL_CHOCLO, 4), entry(ModItems.TRAJE_BANO, 2), entry(ModItems.TABLA_SURF, 2),
+			entry(ModBlocks.QUITASOL.asItem(), 3)});
+		SEASON_LOOT.put("invierno", new Object[][] {
+			entry(ModItems.SOPAIPILLA_PASADA, 8), entry(ModItems.CAZUELA, 5), entry(ModItems.PAN_AMASADO, 8),
+			entry(ModItems.CHOCOLATE_CALIENTE, 6), entry(ModBlocks.ESTUFA_PARAFINA.asItem(), 2)});
+		SEASON_LOOT.put("vendimia", new Object[][] {
+			entry(ModItems.CALZONES_ROTOS, 8), entry(ModItems.MOSTO_UVA, 6),
+			entry(ModItems.BOTELLA_VINO_TINTO, 4), entry(ModItems.BOTELLA_VINO_BLANCO, 4)});
+	}
 
 	private ModLoot() {}
 
@@ -54,6 +77,11 @@ public final class ModLoot {
 				entry(ModBlocks.PARRILLA.asItem(), 2)
 			});
 			tableBuilder.withPool(pool);
+			// Los botines de temporada se evalúan al (re)cargar los datos: ver Empanadaland#checkSeasonChange.
+			for (Map.Entry<String, Object[][]> season : SEASON_LOOT.entrySet()) {
+				if (!Seasons.isActive(season.getKey())) continue;
+				tableBuilder.withPool(entries(LootPool.lootPool().when(LootItemRandomChanceCondition.randomChance(0.35f)), season.getValue()));
+			}
 		});
 	}
 }

@@ -24,6 +24,42 @@
     },
     "empanadaland_parrilla_rejilla": {
       "textures": "textures/blocks/empanadaland_parrilla_rejilla"
+    },
+    "empanadaland_arbol_tronco": {
+      "textures": "textures/blocks/empanadaland_arbol_tronco"
+    },
+    "empanadaland_arbol_hojas": {
+      "textures": "textures/blocks/empanadaland_arbol_hojas"
+    },
+    "empanadaland_arbol_estrella": {
+      "textures": "textures/blocks/empanadaland_arbol_estrella"
+    },
+    "empanadaland_arbol_adorno_rojo": {
+      "textures": "textures/blocks/empanadaland_arbol_adorno_rojo"
+    },
+    "empanadaland_arbol_adorno_dorado": {
+      "textures": "textures/blocks/empanadaland_arbol_adorno_dorado"
+    },
+    "empanadaland_regalo_caja": {
+      "textures": "textures/blocks/empanadaland_regalo_caja"
+    },
+    "empanadaland_regalo_cinta": {
+      "textures": "textures/blocks/empanadaland_regalo_cinta"
+    },
+    "empanadaland_quitasol_palo": {
+      "textures": "textures/blocks/empanadaland_quitasol_palo"
+    },
+    "empanadaland_quitasol_dosel": {
+      "textures": "textures/blocks/empanadaland_quitasol_dosel"
+    },
+    "empanadaland_estufa_cuerpo": {
+      "textures": "textures/blocks/empanadaland_estufa_cuerpo"
+    },
+    "empanadaland_estufa_tapa": {
+      "textures": "textures/blocks/empanadaland_estufa_tapa"
+    },
+    "empanadaland_estufa_rejilla": {
+      "textures": "textures/blocks/empanadaland_estufa_rejilla"
     }
   }
 }

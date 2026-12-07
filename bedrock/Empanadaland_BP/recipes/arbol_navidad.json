@@ -1,0 +1,31 @@
+{
+  "format_version": "1.20.10",
+  "minecraft:recipe_shaped": {
+    "description": {
+      "identifier": "empanadaland:arbol_navidad"
+    },
+    "tags": [
+      "crafting_table"
+    ],
+    "pattern": [
+      " O ",
+      "SSS",
+      " L "
+    ],
+    "key": {
+      "O": {
+        "item": "empanadaland:ornamento_navidad"
+      },
+      "S": {
+        "item": "minecraft:spruce_leaves"
+      },
+      "L": {
+        "item": "minecraft:spruce_log"
+      }
+    },
+    "result": {
+      "item": "empanadaland:arbol_navidad",
+      "count": 1
+    }
+  }
+}

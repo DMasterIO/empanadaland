@@ -1,0 +1,20 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "empanadaland:block/arbol_navidad",
+      "y": 0
+    },
+    "facing=east": {
+      "model": "empanadaland:block/arbol_navidad",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "empanadaland:block/arbol_navidad",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "empanadaland:block/arbol_navidad",
+      "y": 270
+    }
+  }
+}

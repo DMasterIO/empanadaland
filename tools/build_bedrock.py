@@ -15,19 +15,19 @@ def ing(x):
     if x.startswith("#"): return {"tag": "minecraft:" + x[1:]}
     return {"item": x}
 
-def build(bp, rp, imgs, armor_a, armor_b, icon):
+def build(bp, rp, imgs, armor_a, armor_b, icon, swim_b):
     for d in (bp, rp): shutil.rmtree(d, ignore_errors=True)
-    mods = [t[0] for t in INTERMEDIATES + EXTRAS + FOODS + DRINKS + ARMOR]
+    mods = [t[0] for t in ALL_ITEMS]
     # --- manifests
-    ver = [1, 1, 0]
+    ver = [1, 2, 0]
     wj(f"{bp}/manifest.json", {"format_version": 2,
-        "header": {"name": "Empanadaland BP 1.1.0", "description": "Behavior pack: comidas, tragos, armadura huaso y bloques chilenos.",
+        "header": {"name": "Empanadaland BP 1.2.0", "description": "Behavior pack: comidas, tragos, armadura huaso, bloques y temporadas chilenas.",
                    "uuid": U("bp-header"), "version": ver, "min_engine_version": [1, 21, 100]},
         "modules": [{"type": "data", "uuid": U("bp-data"), "version": ver},
                     {"type": "script", "language": "javascript", "uuid": U("bp-script"), "version": ver, "entry": "scripts/main.js"}],
         "dependencies": [{"uuid": U("rp-header"), "version": ver}, {"module_name": "@minecraft/server", "version": "2.0.0"}]})
     wj(f"{rp}/manifest.json", {"format_version": 2,
-        "header": {"name": "Empanadaland RP 1.1.0", "description": "Resource pack: texturas 16x16, modelos y traducciones.",
+        "header": {"name": "Empanadaland RP 1.2.0", "description": "Resource pack: texturas 16x16, modelos y traducciones.",
                    "uuid": U("rp-header"), "version": ver, "min_engine_version": [1, 21, 100]},
         "modules": [{"type": "resources", "uuid": U("rp-res"), "version": ver}],
         "dependencies": [{"uuid": U("bp-header"), "version": ver}]})
@@ -39,41 +39,42 @@ def build(bp, rp, imgs, armor_a, armor_b, icon):
         im.save(f"{rp}/textures/{'items' if sub == 'item' else 'blocks'}/{MOD_ID}_{base}.png")
     os.makedirs(f"{rp}/textures/models/armor", exist_ok=True)
     armor_a.save(f"{rp}/textures/models/armor/huaso_1.png"); armor_b.save(f"{rp}/textures/models/armor/huaso_2.png")
+    swim_b.save(f"{rp}/textures/models/armor/traje_bano_2.png")
     wj(f"{rp}/textures/item_texture.json", {"resource_pack_name": "empanadaland", "texture_name": "atlas.items",
         "texture_data": {f"{MOD_ID}_{n}": {"textures": f"textures/items/{MOD_ID}_{n}"} for n in mods}})
     wj(f"{rp}/textures/terrain_texture.json", {"resource_pack_name": "empanadaland", "texture_name": "atlas.terrain", "padding": 8, "num_mip_levels": 4,
         "texture_data": {f"{MOD_ID}_{v}": {"textures": f"textures/blocks/{MOD_ID}_{v}"} for b in BLOCK_TEXTURES.values() for v in b.values()}})
-    wj(f"{rp}/blocks.json", {"format_version": [1, 1, 0], **{f"{MOD_ID}:{b[0]}": {"sound": "wood" if b[0] != "parrilla" else "metal"} for b in BLOCKS}})
+    wj(f"{rp}/blocks.json", {"format_version": [1, 1, 0], **{f"{MOD_ID}:{b[0]}": {"sound": "wood" if b[0] not in BLOCKS_METAL else "metal"} for b in ALL_BLOCKS}})
     # --- items
     def item_base(i, cat, grp, extra):
         comps = {"minecraft:icon": {"textures": {"default": f"{MOD_ID}_{i}"}}, "minecraft:display_name": {"value": f"item.{MOD_ID}:{i}.name"}}
         comps.update(extra)
         return {"format_version": FMT, "minecraft:item": {"description": {"identifier": f"{MOD_ID}:{i}",
                 "menu_category": {"category": cat, "group": grp}}, "components": comps}}
-    for (i, *_r) in INTERMEDIATES + EXTRAS:
-        wj(f"{bp}/items/{i}.json", item_base(i, "items", "itemGroup.name.miscFood", {"minecraft:max_stack_size": 64}))
-    for (i, es, en, nut, sat, fx) in FOODS:
+    for (i, *_r) in ALL_PLAIN:
+        wj(f"{bp}/items/{i}.json", item_base(i, "items", "itemGroup.name.miscFood", {"minecraft:max_stack_size": 1 if i == "tabla_surf" else 64}))
+    for (i, es, en, nut, sat, fx) in ALL_FOODS:
         wj(f"{bp}/items/{i}.json", item_base(i, "items", "itemGroup.name.miscFood", {"minecraft:max_stack_size": 64,
             "minecraft:use_modifiers": {"use_duration": 1.6, "movement_modifier": 0.35},
             "minecraft:food": {"nutrition": nut, "saturation_modifier": sat, "can_always_eat": False}}))
-    for (i, es, en, nut, sat, fx) in DRINKS:
+    for (i, es, en, nut, sat, fx) in ALL_DRINKS:
         wj(f"{bp}/items/{i}.json", item_base(i, "items", "itemGroup.name.potion", {"minecraft:max_stack_size": 16,
             "minecraft:use_animation": "drink", "minecraft:use_modifiers": {"use_duration": 1.6, "movement_modifier": 0.35},
             "minecraft:food": {"nutrition": nut, "saturation_modifier": sat, "can_always_eat": True, "using_converts_to": "minecraft:glass_bottle"}}))
     SLOT = {"head": ("slot.armor.head", "armor_head", "helmet", "helmet_layer_visible"), "chest": ("slot.armor.chest", "armor_torso", "chestplate", "chest_layer_visible"), "legs": ("slot.armor.legs", "armor_legs", "leggings", "leg_layer_visible"), "feet": ("slot.armor.feet", "armor_feet", "boots", "boot_layer_visible")}
-    for (i, es, en, jslot, slot, prot, dur) in ARMOR:
+    for (i, es, en, jslot, slot, prot, dur) in ALL_ARMOR:
         s, ench, geo, var = SLOT[slot]
         wj(f"{bp}/items/{i}.json", item_base(i, "equipment", f"itemGroup.name.{geo}", {"minecraft:max_stack_size": 1,
             "minecraft:durability": {"max_durability": dur}, "minecraft:enchantable": {"slot": ench, "value": 12},
             "minecraft:wearable": {"slot": s, "protection": prot},
-            "minecraft:repairable": {"repair_items": [{"items": ["minecraft:leather"], "repair_amount": "context.other->query.remaining_durability + 0.25 * context.other->query.max_durability"}]}}))
+            "minecraft:repairable": {"repair_items": [{"items": ["minecraft:leather" if ARMOR_SET[i] == "huaso" else "minecraft:string"], "repair_amount": "context.other->query.remaining_durability + 0.25 * context.other->query.max_durability"}]}}))
         wj(f"{rp}/attachables/{i}.json", {"format_version": "1.10.0", "minecraft:attachable": {"description": {
             "identifier": f"{MOD_ID}:{i}", "materials": {"default": "armor", "enchanted": "armor_enchanted"},
-            "textures": {"default": "textures/models/armor/huaso_" + ("2" if slot == "legs" else "1"), "enchanted": "textures/misc/enchanted_item_glint"},
+            "textures": {"default": f"textures/models/armor/{ARMOR_SET[i]}_" + ("2" if slot == "legs" else "1"), "enchanted": "textures/misc/enchanted_item_glint"},
             "geometry": {"default": f"geometry.humanoid.armor.{geo}"}, "scripts": {"parent_setup": f"variable.{var} = 0.0;"},
             "render_controllers": ["controller.render.armor"]}}})
     # --- bloques
-    for (b, es, en) in BLOCKS:
+    for (b, es, en) in ALL_BLOCKS:
         geo = {"format_version": "1.12.0", "minecraft:geometry": [{"description": {"identifier": f"geometry.{MOD_ID}_{b}",
             "texture_width": 16, "texture_height": 16, "visible_bounds_width": 3, "visible_bounds_height": 3, "visible_bounds_offset": [0, 1, 0]},
             "bones": []}]}
@@ -87,21 +88,32 @@ def build(bp, rp, imgs, armor_a, armor_b, icon):
         for k, v in BLOCK_TEXTURES[b].items(): mi[k] = {"texture": f"{MOD_ID}_{v}", "render_method": "alpha_test"}
         sel = {"origin": [-8, 0, -8], "size": [16, 16, 16]} if b != "parrilla" else {"origin": [-7, 0, -6], "size": [14, 9.5, 12]}
         coll = {"origin": [-1, 0, -1], "size": [2, 16, 2]} if b == "bandera_chile" else (sel if b == "parrilla" else {"origin": [0, 0, 0], "size": [0, 0, 0]})
+        if b not in ("bandera_chile", "guirnalda_dieciochera", "parrilla"):   # bloques de temporada: caja = envolvente del modelo
+            els = BLOCK_MODELS[b]
+            lo = [min(e["frm"][k] for e in els) for k in range(3)]; hi = [max(e["to"][k] for e in els) for k in range(3)]
+            sel = {"origin": [lo[0] - 8, lo[1], lo[2] - 8], "size": [hi[0] - lo[0], hi[1] - lo[1], hi[2] - lo[2]]}
+            coll = sel
         comps = {"minecraft:geometry": f"geometry.{MOD_ID}_{b}", "minecraft:material_instances": mi,
                  "minecraft:selection_box": sel, "minecraft:collision_box": coll,
-                 "minecraft:destructible_by_mining": {"seconds_to_destroy": 2.0 if b == "parrilla" else 0.5},
+                 "minecraft:destructible_by_mining": {"seconds_to_destroy": 2.0 if b in BLOCKS_METAL else 0.5},
                  "minecraft:destructible_by_explosion": {"explosion_resistance": 3.0},
                  "minecraft:loot": f"loot_tables/blocks/{b}.json", "minecraft:display_name": f"tile.{MOD_ID}:{b}.name"}
+        if b in BLOCK_LIGHT: comps["minecraft:light_emission"] = BLOCK_LIGHT[b]
         if b == "parrilla":
             comps.update({"minecraft:light_emission": 7, "minecraft:tick": {"interval_range": [10, 20], "looping": True},
                           "minecraft:custom_components": [f"{MOD_ID}:parrilla_brasas"]})
         perms = [{"condition": f"q.block_state('minecraft:cardinal_direction') == '{d}'", "components": {"minecraft:transformation": {"rotation": [0, y, 0]}}}
                  for d, y in (("north", 180), ("east", 90), ("south", 0), ("west", 270))]
         wj(f"{bp}/blocks/{b}.json", {"format_version": FMT, "minecraft:block": {"description": {"identifier": f"{MOD_ID}:{b}",
-            "menu_category": {"category": "construction", "group": "itemGroup.name.decoration"} if b != "parrilla" else {"category": "items"},
+            "menu_category": {"category": "construction", "group": "itemGroup.name.decoration"} if b not in BLOCKS_METAL else {"category": "items"},
             "traits": {"minecraft:placement_direction": {"enabled_states": ["minecraft:cardinal_direction"]}}},
             "components": comps, "permutations": perms}})
-        wj(f"{bp}/loot_tables/blocks/{b}.json", {"pools": [{"rolls": 1, "entries": [{"type": "item", "name": f"{MOD_ID}:{b}"}]}]})
+        if b == "regalo_navidad":   # el regalo se "abre" al romperlo
+            wj(f"{bp}/loot_tables/blocks/{b}.json", {"pools": [{"rolls": {"min": 1, "max": 2}, "entries": [
+                {"type": "item", "name": (n if ":" in n else f"{MOD_ID}:{n}"), "weight": w,
+                 "functions": [{"function": "set_count", "count": {"min": lo, "max": hi}}]} for n, w, lo, hi in GIFT_LOOT]}]})
+        else:
+            wj(f"{bp}/loot_tables/blocks/{b}.json", {"pools": [{"rolls": 1, "entries": [{"type": "item", "name": f"{MOD_ID}:{b}"}]}]})
     # el icono de bloque (inventario) usa item_texture
     # --- recetas
     for r in RECIPES:
@@ -117,17 +129,21 @@ def build(bp, rp, imgs, armor_a, armor_b, icon):
     # --- loot de cofres (tabla propia, ver README)
     wj(f"{bp}/loot_tables/chests/empanadaland_despensa.json", {"pools": [{"rolls": {"min": 2, "max": 4}, "entries": [
         {"type": "item", "name": f"{MOD_ID}:{n}", "weight": w, "functions": [{"function": "set_count", "count": {"min": 1, "max": 3}}]} for n, w in LOOT_ITEMS]}]})
+    for sid, lst in SEASON_LOOT.items():
+        if not lst: continue
+        wj(f"{bp}/loot_tables/chests/empanadaland_{sid}.json", {"pools": [{"rolls": {"min": 2, "max": 4}, "entries": [
+            {"type": "item", "name": (n if ":" in n else f"{MOD_ID}:{n}"), "weight": w, "functions": [{"function": "set_count", "count": {"min": 1, "max": 3}}]} for n, w in lst]}]})
     # --- idiomas
     for code, idx in (("es_MX", 1), ("es_ES", 1), ("en_US", 2), ("en_GB", 2)):
         L = []
-        for t in INTERMEDIATES + EXTRAS + FOODS + DRINKS + ARMOR: L.append(f"item.{MOD_ID}:{t[0]}.name={t[idx]}")
-        for t in BLOCKS: L.append(f"tile.{MOD_ID}:{t[0]}.name={t[idx]}"); L.append(f"item.{MOD_ID}:{t[0]}.name={t[idx]}")
+        for t in ALL_ITEMS: L.append(f"item.{MOD_ID}:{t[0]}.name={t[idx]}")
+        for t in ALL_BLOCKS: L.append(f"tile.{MOD_ID}:{t[0]}.name={t[idx]}"); L.append(f"item.{MOD_ID}:{t[0]}.name={t[idx]}")
         wt(f"{rp}/texts/{code}.lang", "\n".join(L) + "\n")
     wj(f"{rp}/texts/languages.json", ["en_US", "en_GB", "es_ES", "es_MX"])
     # --- script
-    fx = {f"{MOD_ID}:{t[0]}": [[e, s * 20, a] for (e, s, a) in t[5]] for t in FOODS + DRINKS}
-    js = f'''// Empanadaland 1.1.0 - efectos de comidas/tragos, bono del conjunto huaso y brasas de la parrilla.
-import {{ world, system, EquipmentSlot }} from "@minecraft/server";
+    fx = {f"{MOD_ID}:{t[0]}": [[e, s * 20, a] for (e, s, a) in t[5]] for t in ALL_FOODS + ALL_DRINKS}
+    js = f'''// Empanadaland 1.2.0 - efectos de comidas/tragos, bono del conjunto huaso, brasas de la parrilla y temporadas chilenas.
+import {{ world, system, EquipmentSlot, ItemStack }} from "@minecraft/server";
 
 const EFFECTS = {json.dumps(fx, indent=2)};
 
@@ -163,4 +179,99 @@ system.beforeEvents.startup.subscribe(({{ blockComponentRegistry }}) => {{
   }});
 }});
 '''
+    js += SEASON_JS.replace("__SEASONS__", json.dumps([
+        {"id": a[0], "nombre": a[1], "inicio": [int(a[3][:2]), int(a[3][3:])], "fin": [int(a[4][:2]), int(a[4][3:])], "restringir": a[5], "saludo": a[6]}
+        for a in SEASONS], ensure_ascii=False, indent=2)).replace("__ITEMS__", json.dumps({f"{MOD_ID}:{k}": v for k, v in SEASON_OF.items()}, indent=2)).replace("__MOD__", MOD_ID)
     wt(f"{bp}/scripts/main.js", js)
+
+
+SEASON_JS = r"""
+// ===================== TEMPORADAS CHILENAS =====================
+// Edita las fechas aquí (mes 1-12, día) o fuérzalas en el juego con:
+//   /scriptevent __MOD__:temporada <id> <on|off|auto>     (requiere permisos de operador)
+//   /scriptevent __MOD__:temporadas                       (lista el estado)
+// "restringir": true = fuera de temporada no se pueden comer/usar/colocar sus ítems.
+// Las recetas de Bedrock no pueden condicionarse por fecha: se bloquea el USO, no el crafteo.
+const SEASONS = __SEASONS__;
+const SEASON_ITEMS = __ITEMS__;
+const BLOQUEAR_FUERA_DE_TEMPORADA = true;
+const PROP = "__MOD__:temporadas";
+
+function overrides() {
+  try { return JSON.parse(world.getDynamicProperty(PROP) ?? "{}"); } catch (_) { return {}; }
+}
+function inRange(s, now) {
+  const md = (now.getMonth() + 1) * 100 + now.getDate();
+  const a = s.inicio[0] * 100 + s.inicio[1], b = s.fin[0] * 100 + s.fin[1];
+  return a <= b ? md >= a && md <= b : md >= a || md <= b;
+}
+function isActive(s) {
+  const o = overrides()[s.id];
+  if (o === "on") return true;
+  if (o === "off") return false;
+  return inRange(s, new Date());
+}
+function available(id) {
+  const s = SEASONS.find((x) => x.id === id);
+  return !s || !s.restringir || isActive(s);
+}
+const mensajeFuera = (id) => "§e" + (SEASONS.find((x) => x.id === id)?.nombre ?? id) + ": fuera de temporada.";
+
+world.beforeEvents.itemUse.subscribe((ev) => {
+  const sea = SEASON_ITEMS[ev.itemStack?.typeId];
+  if (!BLOQUEAR_FUERA_DE_TEMPORADA || !sea || available(sea)) return;
+  ev.cancel = true;
+  const p = ev.source;
+  system.run(() => p.onScreenDisplay.setActionBar(mensajeFuera(sea)));
+});
+
+world.afterEvents.playerPlaceBlock.subscribe((ev) => {
+  const sea = SEASON_ITEMS[ev.block.typeId];
+  if (!BLOQUEAR_FUERA_DE_TEMPORADA || !sea || available(sea)) return;
+  const { dimension, block, player } = ev;
+  const loc = { x: block.location.x + 0.5, y: block.location.y + 0.5, z: block.location.z + 0.5 };
+  const id = block.typeId;
+  block.setType("minecraft:air");
+  dimension.spawnItem(new ItemStack(id, 1), loc);
+  player.onScreenDisplay.setActionBar(mensajeFuera(sea));
+});
+
+// Traje de baño (puesto) y tabla de surf (en la mano): Gracia del delfín en el agua.
+system.runInterval(() => {
+  for (const p of world.getAllPlayers()) {
+    if (!p.isInWater) continue;
+    const e = p.getComponent("minecraft:equippable");
+    if (!e) continue;
+    let amp = -1;
+    if (e.getEquipment(EquipmentSlot.Legs)?.typeId === "__MOD__:traje_bano" && available("verano")) amp = 0;
+    const held = [EquipmentSlot.Mainhand, EquipmentSlot.Offhand].some((s) => e.getEquipment(s)?.typeId === "__MOD__:tabla_surf");
+    if (held && available("verano")) amp = 1;
+    if (amp >= 0) p.addEffect("dolphins_grace", 60, { amplifier: amp, showParticles: false });
+  }
+}, 20);
+
+// Saludo de temporada al entrar al mundo.
+world.afterEvents.playerSpawn.subscribe((ev) => {
+  if (!ev.initialSpawn) return;
+  for (const s of SEASONS) if (isActive(s) && s.saludo) ev.player.sendMessage("§6[Empanadaland] §f" + s.saludo);
+});
+
+// Control para administradores.
+system.afterEvents.scriptEventReceive.subscribe((ev) => {
+  const say = (m) => (ev.sourceEntity?.sendMessage ? ev.sourceEntity.sendMessage(m) : world.sendMessage(m));
+  if (ev.id === "__MOD__:temporadas") {
+    const o = overrides();
+    for (const s of SEASONS) say(`§6${s.id}§f (${s.nombre}): ${isActive(s) ? "§aACTIVA" : "§7inactiva"}§f · modo ${o[s.id] ?? "auto"} · ${s.inicio[1]}/${s.inicio[0]} a ${s.fin[1]}/${s.fin[0]}${s.restringir ? "" : " · contenido siempre disponible"}`);
+  } else if (ev.id === "__MOD__:temporada") {
+    const [id, modo] = ev.message.trim().split(/\s+/);
+    if (!SEASONS.some((s) => s.id === id) || !["on", "off", "auto"].includes(modo)) {
+      say("§cUso: /scriptevent __MOD__:temporada <" + SEASONS.map((s) => s.id).join("|") + "> <on|off|auto>");
+      return;
+    }
+    const o = overrides();
+    if (modo === "auto") delete o[id]; else o[id] = modo;
+    world.setDynamicProperty(PROP, JSON.stringify(o));
+    say(`§aTemporada ${id}: ${modo}`);
+  }
+});
+"""

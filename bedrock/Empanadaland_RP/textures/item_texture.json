@@ -41,6 +41,12 @@
     "empanadaland_sopaipilla_cocida": {
       "textures": "textures/items/empanadaland_sopaipilla_cocida"
     },
+    "empanadaland_ornamento_navidad": {
+      "textures": "textures/items/empanadaland_ornamento_navidad"
+    },
+    "empanadaland_tabla_surf": {
+      "textures": "textures/items/empanadaland_tabla_surf"
+    },
     "empanadaland_empanada_pino": {
       "textures": "textures/items/empanadaland_empanada_pino"
     },
@@ -56,6 +62,33 @@
     "empanadaland_sopaipilla_pebre": {
       "textures": "textures/items/empanadaland_sopaipilla_pebre"
     },
+    "empanadaland_pan_pascua": {
+      "textures": "textures/items/empanadaland_pan_pascua"
+    },
+    "empanadaland_papas_duquesas": {
+      "textures": "textures/items/empanadaland_papas_duquesas"
+    },
+    "empanadaland_pavo_navideno": {
+      "textures": "textures/items/empanadaland_pavo_navideno"
+    },
+    "empanadaland_humitas": {
+      "textures": "textures/items/empanadaland_humitas"
+    },
+    "empanadaland_ensalada_chilena": {
+      "textures": "textures/items/empanadaland_ensalada_chilena"
+    },
+    "empanadaland_sopaipilla_pasada": {
+      "textures": "textures/items/empanadaland_sopaipilla_pasada"
+    },
+    "empanadaland_cazuela": {
+      "textures": "textures/items/empanadaland_cazuela"
+    },
+    "empanadaland_pan_amasado": {
+      "textures": "textures/items/empanadaland_pan_amasado"
+    },
+    "empanadaland_calzones_rotos": {
+      "textures": "textures/items/empanadaland_calzones_rotos"
+    },
     "empanadaland_piscola": {
       "textures": "textures/items/empanadaland_piscola"
     },
@@ -68,6 +101,18 @@
     "empanadaland_chupilca_del_diablo": {
       "textures": "textures/items/empanadaland_chupilca_del_diablo"
     },
+    "empanadaland_cola_mono": {
+      "textures": "textures/items/empanadaland_cola_mono"
+    },
+    "empanadaland_melvin": {
+      "textures": "textures/items/empanadaland_melvin"
+    },
+    "empanadaland_chocolate_caliente": {
+      "textures": "textures/items/empanadaland_chocolate_caliente"
+    },
+    "empanadaland_mosto_uva": {
+      "textures": "textures/items/empanadaland_mosto_uva"
+    },
     "empanadaland_chupalla": {
       "textures": "textures/items/empanadaland_chupalla"
     },
@@ -79,6 +124,9 @@
     },
     "empanadaland_espuelas": {
       "textures": "textures/items/empanadaland_espuelas"
+    },
+    "empanadaland_traje_bano": {
+      "textures": "textures/items/empanadaland_traje_bano"
     }
   }
 }
