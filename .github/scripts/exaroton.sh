@@ -11,8 +11,11 @@ SUMMARY="${GITHUB_STEP_SUMMARY:-/dev/stdout}"
 echo "::add-mask::$EXAROTON_TOKEN"
 
 api() { # metodo ruta [args curl...]
-  local m="$1" p="$2"; shift 2
-  curl -sS --fail-with-body -X "$m" -H "Authorization: Bearer $EXAROTON_TOKEN" "$@" "$API$p"
+  local m="$1" p="$2" out code; shift 2
+  out=$(mktemp)
+  code=$(curl -sS -o "$out" -w '%{http_code}' -X "$m" -H "Authorization: Bearer $EXAROTON_TOKEN" "$@" "$API$p") || { echo "::error::curl falló en $m $p" >&2; return 1; }
+  if [ "$code" -ge 400 ]; then echo "::error::exaroton $m $p -> HTTP $code: $(head -c 400 "$out")" >&2; return 1; fi
+  cat "$out"
 }
 status() { api GET "/servers/$ID" | jq -r '.data.status'; }
 wait_status() { # estado_deseado timeout_s
